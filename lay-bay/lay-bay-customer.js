@@ -2010,9 +2010,9 @@ let layBaySelectionCart = [];
 
     message("pageMessage", "Welcome. Your customer account is connected.");
 
-    createProfilePanel();
+    // Personal details and profile picture are managed on profile-settings.html.
+    // Keep the Lay-Bay dashboard focused on products, plans and deposits.
     createAccountDeletionPanel();
-    await loadAvatar();
 
     return true;
   }
