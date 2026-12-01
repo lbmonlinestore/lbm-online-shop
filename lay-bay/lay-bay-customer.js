@@ -1994,6 +1994,10 @@ let layBaySelectionCart = [];
     }
 
     currentUser = data.session.user;
+    try {
+      const saved = JSON.parse(localStorage.getItem("lbmLayBayBasketDraft:" + currentUser.id) || "[]");
+      if (Array.isArray(saved) && saved.length && !layBaySelectionCart.length) layBaySelectionCart = saved;
+    } catch (_) { /* Ignore an invalid local draft. */ }
 
     const customerName =
       currentUser.user_metadata?.full_name ||
@@ -2790,6 +2794,9 @@ let layBaySelectionCart = [];
   }
 
   function renderSelectionBasket() {
+    try {
+      if (currentUser) localStorage.setItem("lbmLayBayBasketDraft:" + currentUser.id, JSON.stringify(layBaySelectionCart));
+    } catch (storageError) { console.warn("Lay-Bay basket draft could not be saved on this device.", storageError); }
     ensureSelectionBasket();
 
     const list = $("layBaySelectionBasketList");
@@ -2952,15 +2959,17 @@ let layBaySelectionCart = [];
     method.id = "layBayCheckoutMethod";
     [
       ["", "Choose payment method"],
-      ["MTN Mobile Money", "MTN Mobile Money"],
-      ["Airtel Money", "Airtel Money"],
-      ["Zamtel Kwacha", "Zamtel Kwacha"],
-      ["Bank Transfer", "Bank Transfer"],
-      ["Other", "Other"]
+      ["Cash", "Physical cash — administrator confirms receipt"],
+      ["MTN Mobile Money", "MTN Mobile Money — coming soon"],
+      ["Airtel Money", "Airtel Money — coming soon"],
+      ["Zamtel Kwacha", "Zamtel Kwacha — coming soon"],
+      ["Bank Transfer", "Bank Transfer — coming soon"],
+      ["Other", "Other — unavailable"]
     ].forEach(([value,label]) => {
       const option = document.createElement("option");
       option.value = value;
       option.textContent = label;
+      if (value && value !== "Cash") option.disabled = true;
       method.appendChild(option);
     });
     const referenceLabel = createElement("label", "", "Transaction reference");
@@ -2995,7 +3004,7 @@ let layBaySelectionCart = [];
     });
     const paymentTotal=createElement("div","lb-checkout-payment-total","Combined payment to send: K0.00");
     paymentTotal.id="layBayCheckoutPaymentTotal";
-    const paymentNote=createElement("p","lb-muted","Make one payment for the combined amount shown. Use one transaction reference and attach one proof file. LBM verifies the transaction and credits each plan separately.");
+    const paymentNote=createElement("p","lb-muted","Your Lay-Bay basket is saved on this device while you prepare checkout. Do not close this browser before finishing. For physical cash, submit the cash order and wait for an administrator to confirm actual receipt. MTN, Airtel and bank payments will be enabled only after automatic provider verification is connected.");
     layBayCheckoutPanel.append(heading,intro,lines,paymentTotal,paymentNote,methodLabel,method,referenceLabel,reference,proofLabel,proof,status,submit,back);
     $("layBaySelectionBasket").appendChild(layBayCheckoutPanel);
     return layBayCheckoutPanel;
@@ -3091,10 +3100,12 @@ let layBaySelectionCart = [];
     const checkoutItems=getLayBayCheckoutLines();
     if (!checkoutItems.length) { status.textContent="Your basket is empty."; return; }
     const method=$("layBayCheckoutMethod")?.value;
-    const reference=$("layBayCheckoutReference")?.value.trim();
+    let reference=$("layBayCheckoutReference")?.value.trim();
+    if (method === "Cash") reference = "CASH-PENDING-" + (window.crypto?.randomUUID ? window.crypto.randomUUID() : Date.now().toString(36));
     const proofFile=$("layBayCheckoutProof")?.files?.[0] || null;
     if (!method) { status.textContent="Choose a payment method."; return; }
-    if (!reference || reference.length<3) { status.textContent="Enter the actual transaction reference."; return; }
+    if (method !== "Cash" && (!reference || reference.length<3)) { status.textContent="Choose an available payment method and enter its actual transaction reference."; return; }
+    if (method !== "Cash") { status.textContent="This payment method is unavailable until secure automatic provider verification is connected."; return; }
     if (proofFile && (!["image/jpeg","image/png","image/webp","application/pdf"].includes(proofFile.type) || proofFile.size>5*1024*1024)) {
       status.textContent="Payment proof must be JPG, PNG, WEBP or PDF and no larger than 5 MB."; return;
     }
@@ -3139,6 +3150,7 @@ let layBaySelectionCart = [];
       // displayed failure or cause the uploaded proof to be deleted.
       const count=Number(data?.checkout_lines||items.length);
       layBaySelectionCart=[];
+      try { if (currentUser) localStorage.removeItem("lbmLayBayBasketDraft:" + currentUser.id); } catch (_) {}
       const launcher=$("layBayBasketLauncher");
       if(launcher){launcher.textContent="Lay-Bay Basket (0)";launcher.classList.remove("visible");}
       $("layBaySelectionBasketList").textContent="Your basket is now empty.";
@@ -3151,7 +3163,7 @@ let layBaySelectionCart = [];
       $("layBayCheckoutMethod").value="";
       $("layBayCheckoutReference").value="";
       $("layBayCheckoutProof").value="";
-      status.textContent="Checkout submitted successfully. One combined payment of "+money(combinedPayment)+" has been allocated across "+count+" separate product-specific plan(s). All deposits are awaiting LBM verification. Your plan balances remain separate; receipts are generated after approval.";
+      status.textContent=method==="Cash" ? "Your Lay-Bay cash checkout has been saved. The deposit and plans remain pending until an LBM administrator confirms that the physical cash has actually been received. Do not close this page until you have saved your confirmation details." : "Checkout submitted successfully. One combined payment of "+money(combinedPayment)+" has been allocated across "+count+" separate product-specific plan(s). Your payment is awaiting verification.";
       status.style.padding="14px";
       status.style.border="1px solid #8b702c";
       status.style.borderRadius="10px";
