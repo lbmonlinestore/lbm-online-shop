@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080808">
+<title>Profile Settings | LBM Lay-Bay</title><link rel="stylesheet" href="lay-bay.css">
+<style>
+body{background:#080808;color:#eee}.topbar{background:#080808;border-bottom:1px solid #D4AF37}.brand span,.back-link,a{color:#D4AF37}
+main{max-width:760px;margin:28px auto;padding:16px}.panel{background:#151515;border:1px solid #51451f;border-radius:12px;padding:20px;margin:16px 0}
+h1,h2{color:#D4AF37}label{display:block;margin:14px 0 6px;color:#ddd}input{width:100%;padding:12px;border:1px solid #666;border-radius:7px;background:#080808;color:#fff;box-sizing:border-box}
+button{background:#D4AF37;color:#080808;border:0;border-radius:7px;padding:11px 15px;font-weight:800;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.5;cursor:wait}.muted{font-size:13px;color:#aaa;line-height:1.5}.message{min-height:20px;font-size:13px;margin-top:12px;color:#D4AF37}.avatar-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+#avatar{width:105px;height:105px;object-fit:cover;border-radius:50%;border:2px solid #D4AF37;background:#222}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.danger{background:#8b2525;color:#fff}
+</style>
+</head>
+<body>
+<header class="topbar"><a href="dashboard.html" class="brand">LBM <span>LAY-BAY</span></a><a href="dashboard.html" class="back-link">← Back to Dashboard</a></header>
+<main>
+<section class="panel"><h1>Profile Settings</h1><p class="muted">Update your personal information here. These settings are separate from the Lay-Bay product catalogue and savings dashboard.</p></section>
+<section class="panel"><h2>Personal Information</h2>
+<label for="fullName">Full name</label><input id="fullName" type="text" maxlength="80" autocomplete="name">
+<label for="phone">Phone number</label><input id="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="e.g. 097...">
+<label for="username">Lay-Bay username</label><input id="username" type="text" maxlength="20" pattern="[A-Za-z]{3,20}" autocomplete="username">
+<p class="muted">Usernames can be changed once every 60 days. Use 3–20 letters only.</p>
+<label for="email">Account email</label><input id="email" type="email" readonly>
+<p class="muted">Email address is shown for reference. Email changes require account verification.</p>
+<button id="saveProfile" type="button">Save Personal Information</button><div id="profileMessage" class="message" role="status" aria-live="polite"></div>
+</section>
+<section class="panel"><h2>Profile Picture</h2><div class="avatar-row"><img id="avatar" alt="Your profile picture"><div><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><p class="muted">JPG, PNG or WEBP. Maximum 5 MB. Your picture is private and visible to you when signed in.</p><div class="actions"><button id="uploadAvatar" type="button">Upload Picture</button><button id="removeAvatar" class="danger" type="button">Remove Picture</button></div></div></div><div id="avatarMessage" class="message" role="status" aria-live="polite"></div></section>
+<section class="panel"><h2>Password &amp; Security</h2><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"><button id="changePassword" type="button">Update Password</button><div id="passwordMessage" class="message" role="status" aria-live="polite"></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="profile-settings.js"></script>
+</body></html>
