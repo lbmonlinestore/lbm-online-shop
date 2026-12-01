@@ -146,8 +146,8 @@ html.lbm-dark-theme body .assistant-page input,html.lbm-dark-theme body .assista
 html.lbm-light-theme body .assistant-page input,html.lbm-light-theme body .assistant-page select{background:#fff!important;color:#202020!important}
 
 /* Specific surfaces for the independently styled guide and returns pages. */
-html.lbm-dark-theme body main>section,html.lbm-dark-theme body main>.card{background:#171717!important;color:#f5f0e3!important;border-color:#514a3a!important}
-html.lbm-light-theme body main>section,html.lbm-light-theme body main>.card{background:#fff!important;color:#202020!important;border-color:#ded8ca!important}
+html.lbm-dark-theme body.lbm-customer-guide-page main>section,html.lbm-dark-theme body.lbm-returns-page main>.card{background:#171717!important;color:#f5f0e3!important;border-color:#514a3a!important}
+html.lbm-light-theme body.lbm-customer-guide-page main>section,html.lbm-light-theme body.lbm-returns-page main>.card{background:#fff!important;color:#202020!important;border-color:#ded8ca!important}
 html.lbm-dark-theme body .intro,html.lbm-dark-theme body .hero{background:#111!important;color:#f5f0e3!important}
 html.lbm-light-theme body .intro,html.lbm-light-theme body .hero{background:#eeeae0!important;color:#202020!important}
 html.lbm-dark-theme body .intro p,html.lbm-dark-theme body .hero p{color:#ddd6c9!important}
