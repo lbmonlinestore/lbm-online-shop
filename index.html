@@ -767,13 +767,21 @@ body.lbm-light-theme .lbm-greeting-area{background:#fff;color:#171717;border-col
  .payment-section{padding:30px 5%}
  .contact{padding:28px 5%}
 }
+
+.home-catalogue-preview{width:min(1200px,94%);margin:18px auto 28px}
+.home-catalogue-preview details{border:1px solid #51431d;border-radius:9px;background:#111;color:#eee;padding:13px 15px}
+.home-catalogue-preview summary{cursor:pointer;color:#D4AF37;font-weight:800;display:flex;justify-content:space-between;gap:12px}
+.home-catalogue-preview summary span{font-size:11px;color:#aaa;font-weight:500}
+.catalogue-preview-note{font-size:12px;color:#bcb4a3;line-height:1.5}
+body.lbm-light-theme .home-catalogue-preview details{background:#fff;color:#171717}
+body.lbm-light-theme .catalogue-preview-note{color:#555}
 </style>
 
 </head>
 
 <body>
 
-    <div class="site-header-stack" id="site-header-stack">
+    <div class="site-header-stack" id="site-header-stack" class="lbm-homepage">
 
     <header class="topbar">
         <div class="lbm-header-brand-row">
@@ -784,18 +792,7 @@ body.lbm-light-theme .lbm-greeting-area{background:#fff;color:#171717;border-col
             <button class="lbm-menu-toggle" id="lbm-menu-toggle" type="button" aria-label="Open store menu" aria-controls="lbm-department-menu" aria-expanded="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
             </button>
-        <div class="lbm-search-panel lbm-header-search" role="search">
-            <label class="search-label" for="lbm-product-search">Search LBM products</label>
-            <div class="lbm-search-box">
-                <span class="lbm-search-icon" aria-hidden="true">⌕</span>
-                <input type="search" id="lbm-product-search"
-                       placeholder="Search products" aria-label="Search products"
-                       autocomplete="off">
-                <button type="button" id="lbm-clear-search"
-                        aria-label="Clear search" hidden>×</button>
-            </div>
-            <p id="lbm-search-results" aria-live="polite">Browse our latest products</p>
-        </div>
+        <div class="lbm-home-browse-prompt">Choose a category below to browse products.</div>
 
 
         <div class="header-actions">
@@ -856,7 +853,7 @@ body.lbm-light-theme .lbm-greeting-area{background:#fff;color:#171717;border-col
                 <h1>Look Good.<br><span>Feel Great.</span></h1>
                 <p class="hero-description">Discover clothing, footwear and accessories selected to bring confidence to every look.</p>
                 <div class="hero-actions">
-                    <a href="#products" class="hero-primary-action">SHOP THE COLLECTION <span>→</span></a>
+                    <a href="#category-title" class="hero-primary-action">EXPLORE CATEGORIES <span>→</span></a>
                     <a href="lay-bay/index.html" class="hero-secondary-action">EXPLORE LBM LAY-BAY</a>
                 </div>
                 <p class="hero-small-note">Shop today. Choose a payment option that works for you.</p>
@@ -892,49 +889,21 @@ body.lbm-light-theme .lbm-greeting-area{background:#fff;color:#171717;border-col
             </div>
         </section>
 
-        <section class="lbm-quick-filters" aria-label="Quick shopping filters">
-            <div class="lbm-quick-filters-heading">
-                <span class="section-label">FIND IT FASTER</span>
-                <strong>SHOP BY STYLE</strong>
-            </div>
-            <div class="lbm-quick-filter-row">
-                <button type="button" class="lbm-quick-filter" data-lbm-search-term="suit">Men's Suits</button>
-                <button type="button" class="lbm-quick-filter" data-lbm-search-term="ladies suit">Ladies' Suits</button>
-                <button type="button" class="lbm-quick-filter" data-lbm-search-term="shirt">Office Shirts</button>
-                <button type="button" class="lbm-quick-filter" data-lbm-search-term="dress">Dresses</button>
-                <button type="button" class="lbm-quick-filter" data-lbm-search-term="slipper">Slippers</button>
-                <button type="button" class="lbm-quick-filter" data-lbm-search-term="kids">Kids' Sets</button>
-            </div>
-        </section>
+        
 
 
 
 
 
-        <section class="collection-heading" id="products">
+        <section class="home-catalogue-preview" aria-label="Optional catalogue preview">
+  <details>
+    <summary>Optional catalogue preview <span>Open only when needed</span></summary>
+    <p class="catalogue-preview-note">Customers should use the category pages above to browse the store. This expandable section is retained for quick catalogue checks.</p>
+    <div class="product-grid" id="product-list"><p>Loading catalogue preview...</p></div>
+  </details>
+</section>
 
-            <p class="section-label">
-                THE LBM COLLECTION
-            </p>
-
-            <h2>NEW ARRIVALS &amp; FEATURED PRODUCTS</h2>
-
-            <p>
-                Explore our latest fashion selections.
-            </p>
-
-        </section>
-
-        <section class="products">
-
-            
-            <div class="product-grid" id="product-list">
-                <p>Loading products...</p>
-            </div>
-
-        </section>
-
-        <section class="cart-section" id="cart-section">
+<section class="cart-section" id="cart-section">
 
             <div class="cart-header">
 
