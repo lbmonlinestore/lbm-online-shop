@@ -694,135 +694,86 @@
 
   function renderLayBayProducts() {
     const list = document.getElementById("lbProductList");
-
     if (!list) return;
-
-    if (!layBayProducts.length) {
-      list.textContent = "No products were found.";
-      return;
-    }
+    if (!layBayProducts.length) { list.textContent = "No products were found."; return; }
 
     list.innerHTML = layBayProducts.map(product => {
       const enabled = product.lay_bay_enabled === true;
-
-      const normalPrice = Number(product.price || 0);
-      const layBayPrice = getLayBayPrice(product);
-      const stock = getProductStock(product);
-
+      const normal = Number(product.price || 0);
+      const displayed = getLayBayPrice(product);
+      const custom = product.lay_bay_exception_price !== null && product.lay_bay_exception_price !== undefined;
       const productId = String(product.id);
       const busy = productBusyIds.has(productId);
-
-      const statusText = enabled
-        ? "Lay-Bay enabled"
-        : "Lay-Bay disabled";
-
-      const statusColor = enabled ? "#16803c" : "#a33";
-
       return `
-        <article style="
-          border:1px solid #ccc;
-          border-radius:10px;
-          padding:14px;
-          margin:12px 0;
-        ">
-
-          <div style="
-            display:flex;
-            flex-wrap:wrap;
-            justify-content:space-between;
-            gap:10px;
-          ">
-
-            <div style="flex:1;min-width:180px">
-
-              <h4 style="margin:0 0 10px">
-                ${lbEscape(getProductName(product))}
-              </h4>
-
-              <p style="margin:5px 0">
-                <strong>Normal price:</strong>
-                ${lbEscape(lbMoney(normalPrice))}
-              </p>
-
-              <p style="margin:8px 0">
-                <strong>Lay-Bay price (22% increase):</strong>
-                ${lbEscape(lbMoney(layBayPrice))}
-              </p>
-
-              <p style="margin:5px 0">
-                <strong>Stock:</strong>
-                ${lbEscape(stock)}
-              </p>
-
-              <p style="
-                margin:8px 0;
-                font-weight:bold;
-                color:${statusColor};
-              ">
-                ${lbEscape(statusText)}
-              </p>
-
-              ${
-                stock <= 0
-                  ? `<p style="font-size:12px;color:#a33">
-                       Out of stock. New plans cannot be created until
-                       stock is available.
-                     </p>`
-                  : ""
-              }
-
-            </div>
-
-            <div style="
-              display:flex;
-              align-items:center;
-              min-width:130px;
-            ">
-
-              <button
-                type="button"
-                data-lb-product-toggle="${lbEscape(productId)}"
-                data-lb-enabled="${enabled ? "true" : "false"}"
-                ${busy ? "disabled" : ""}
-                style="
-                  padding:10px 14px;
-                  border:0;
-                  border-radius:7px;
-                  cursor:pointer;
-                  background:${enabled ? "#a33" : "#16803c"};
-                  color:white;
-                  opacity:${busy ? "0.6" : "1"};
-                "
-              >
-                ${
-                  busy
-                    ? "Saving..."
-                    : enabled
-                      ? "Disable Lay-Bay"
-                      : "Enable Lay-Bay"
-                }
-              </button>
-
-            </div>
-
+        <article style="border:1px solid #ccc;border-radius:10px;padding:14px;margin:12px 0">
+          <h4>${lbEscape(getProductName(product))}</h4>
+          <p><strong>Normal price:</strong> ${lbEscape(lbMoney(normal))}</p>
+          <p><strong>Current Lay-Bay price:</strong> ${lbEscape(displayed>0?lbMoney(displayed):"Not configured")}</p>
+          <p><strong>Pricing mode:</strong> ${custom?"Admin-approved custom price":"Standard automatic 22%"}</p>
+          ${custom?'<p><strong>Reason:</strong> '+lbEscape(product.lay_bay_exception_reason||"Not recorded")+'</p>':""}
+          <p><strong>Stock:</strong> ${lbEscape(getProductStock(product))} · ${enabled?"Lay-Bay enabled":"Lay-Bay disabled"}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin-top:12px">
+            <label>Pricing mode
+              <select data-lb-price-mode="${lbEscape(productId)}" style="width:100%;padding:10px">
+                <option value="standard" ${custom?"":"selected"}>Automatic 22%</option>
+                <option value="custom" ${custom?"selected":""}>Custom Lay-Bay price</option>
+              </select>
+            </label>
+            <label>Custom Lay-Bay price (ZMW)
+              <input type="number" min="0.01" step="0.01" data-lb-custom-price="${lbEscape(productId)}" value="${custom?lbEscape(product.lay_bay_exception_price):""}" placeholder="${lbEscape((normal*1.22).toFixed(2))}" style="width:100%;padding:10px">
+            </label>
           </div>
-
-        </article>
-      `;
+          <label>Reason for custom price (required for custom pricing)
+            <input type="text" maxlength="300" data-lb-price-reason="${lbEscape(productId)}" value="${custom?lbEscape(product.lay_bay_exception_reason||""):""}" placeholder="Explain why this price differs from the standard 22%" style="width:100%;padding:10px">
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button type="button" data-lb-save-price="${lbEscape(productId)}" ${busy?"disabled":""}>Save Pricing</button>
+            <button type="button" data-lb-product-toggle="${lbEscape(productId)}" data-lb-enabled="${enabled?"true":"false"}" ${busy?"disabled":""} style="background:${enabled?"#a33":"#16803c"};color:#fff">${enabled?"Disable Lay-Bay":"Enable Lay-Bay"}</button>
+          </div>
+        </article>`;
     }).join("");
 
-    list.querySelectorAll("[data-lb-product-toggle]").forEach(button => {
-      button.addEventListener("click", function () {
-        const productId = button.dataset.lbProductToggle;
-        const currentlyEnabled =
-          button.dataset.lbEnabled === "true";
+    list.querySelectorAll("[data-lb-save-price]").forEach(button=>button.addEventListener("click",()=>saveLayBayPricing(button.dataset.lbSavePrice)));
+    list.querySelectorAll("[data-lb-product-toggle]").forEach(button=>button.addEventListener("click",()=>setLayBayProductAvailability(button.dataset.lbProductToggle,button.dataset.lbEnabled!=="true")));
+    list.querySelectorAll("[data-lb-price-mode]").forEach(select=>select.addEventListener("change",()=>{
+      const id=select.dataset.lbPriceMode;
+      const custom=select.value==="custom";
+      const price=list.querySelector('[data-lb-custom-price="'+id+'"]');
+      const reason=list.querySelector('[data-lb-price-reason="'+id+'"]');
+      if(price)price.disabled=!custom;
+      if(reason)reason.disabled=!custom;
+    }));
+    list.querySelectorAll("[data-lb-price-mode]").forEach(select=>select.dispatchEvent(new Event("change")));
+  }
 
-        setLayBayProductAvailability(
-          productId,
-          !currentlyEnabled
-        );
-      });
-    });
+  async function saveLayBayPricing(productId) {
+    const db=getAdminDb(), product=layBayProducts.find(p=>String(p.id)===String(productId));
+    if(!db||!product||productBusyIds.has(String(productId)))return;
+    const mode=document.querySelector('[data-lb-price-mode="'+productId+'"]')?.value||"standard";
+    const customPriceInput=document.querySelector('[data-lb-custom-price="'+productId+'"]');
+    const reasonInput=document.querySelector('[data-lb-price-reason="'+productId+'"]');
+    const customPrice=Number(customPriceInput?.value);
+    const reason=String(reasonInput?.value||"").trim();
+    const admin=getAdminUser();
+    const normal=Number(product.price||0);
+    let update;
+    if(mode==="custom"){
+      if(!Number.isFinite(customPrice)||customPrice<=normal){alert("The custom Lay-Bay price must be greater than the normal shop price.");return;}
+      if(!reason){alert("Enter the reason for this custom Lay-Bay price.");return;}
+      if(!admin?.id){alert("Administrator session is missing. Sign in again.");return;}
+      update={lay_bay_exception_price:Number(customPrice.toFixed(2)),lay_bay_exception_reason:reason,lay_bay_exception_approved_by:admin.id,lay_bay_exception_approved_at:new Date().toISOString()};
+    }else{
+      update={lay_bay_exception_price:null,lay_bay_exception_reason:null,lay_bay_exception_approved_by:null,lay_bay_exception_approved_at:null};
+    }
+    productBusyIds.add(String(productId));renderLayBayProducts();
+    try{
+      const {data,error}=await db.from("products").update(update).eq("id",productId).select("*");
+      if(error)throw error;if(!data?.length)throw new Error("No product was updated. Check administrator permissions.");
+      layBayProducts=layBayProducts.map(p=>String(p.id)===String(productId)?data[0]:p);
+      const status=document.getElementById("lbProductMessage");
+      if(status)status.textContent=mode==="custom"?"Custom Lay-Bay price saved and approved.":"Standard automatic 22% Lay-Bay pricing restored.";
+    }catch(error){alert("Could not save Lay-Bay pricing: "+error.message);}
+    finally{productBusyIds.delete(String(productId));renderLayBayProducts();}
   }
 
   // =========================================
