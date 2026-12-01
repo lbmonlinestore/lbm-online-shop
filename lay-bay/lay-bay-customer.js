@@ -2960,10 +2960,10 @@ let layBaySelectionCart = [];
     [
       ["", "Choose payment method"],
       ["Cash", "Physical cash — administrator confirms receipt"],
-      ["MTN Mobile Money", "MTN Mobile Money — coming soon"],
-      ["Airtel Money", "Airtel Money — coming soon"],
-      ["Zamtel Kwacha", "Zamtel Kwacha — coming soon"],
-      ["Bank Transfer", "Bank Transfer — coming soon"],
+      ["MTN Mobile Money", "MTN MoMo — +260 969 034 955 (Bernard Mwansa) — verification pending"],
+      ["Airtel Money", "Airtel Money — +260 975 004 041 (Bernard Mwansa) / +260 571 662 060 (Langson Malama) — verification pending"],
+      ["Zamtel Kwacha", "Zamtel Kwacha — recipient details and verification pending"],
+      ["Bank Transfer", "Bank Transfer — bank details and verification pending"],
       ["Other", "Other — unavailable"]
     ].forEach(([value,label]) => {
       const option = document.createElement("option");
@@ -3004,7 +3004,7 @@ let layBaySelectionCart = [];
     });
     const paymentTotal=createElement("div","lb-checkout-payment-total","Combined payment to send: K0.00");
     paymentTotal.id="layBayCheckoutPaymentTotal";
-    const paymentNote=createElement("p","lb-muted","Your Lay-Bay basket is saved on this device while you prepare checkout. Do not close this browser before finishing. For physical cash, submit the cash order and wait for an administrator to confirm actual receipt. MTN, Airtel and bank payments will be enabled only after automatic provider verification is connected.");
+    const paymentNote=createElement("p","lb-muted","Your Lay-Bay basket is saved on this device while you prepare checkout. Do not close this browser before finishing. MTN MoMo recipient: +260 969 034 955 — Bernard Mwansa. Airtel Money recipients: +260 975 004 041 — Bernard Mwansa, or +260 571 662 060 — Langson Malama. Zamtel recipient details and bank account details are still to be supplied. Electronic payment options remain unavailable for submission until secure automatic provider verification is connected; a reference or uploaded receipt alone does not prove payment. Physical cash remains subject to administrator confirmation of actual receipt.");
     layBayCheckoutPanel.append(heading,intro,lines,paymentTotal,paymentNote,methodLabel,method,referenceLabel,reference,proofLabel,proof,status,submit,back);
     $("layBaySelectionBasket").appendChild(layBayCheckoutPanel);
     return layBayCheckoutPanel;
