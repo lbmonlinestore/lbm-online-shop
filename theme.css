@@ -72,9 +72,7 @@ html.lbm-dark-theme body :is(input,textarea)::placeholder{
  color:#bdb7aa!important;opacity:1!important;
 }
 html.lbm-dark-theme body select option{background:#202020;color:#fff}
-html.lbm-dark-theme body :is(button,.btn,.cta,.button){
- color:#17130a;
-}
+html.lbm-dark-theme body :is(.cta,.lbm-feature-button){color:#17130a!important;}
 html.lbm-dark-theme body :is(.error,.form-error,.validation-error,.alert-error,[role="alert"]){
  background:#451f23;color:#ffe0e2;
 }
@@ -119,7 +117,7 @@ html.lbm-dark-theme body .lbm-feature-accordion-title{color:#f2d46e!important}
 html.lbm-dark-theme body :is(.policy,.note){background:#302817!important;color:#f5e8c4!important;border-color:#b8962e!important}
 html.lbm-dark-theme body :is(.message.error,.error,[role="alert"]){background:#451f23!important;color:#ffe0e2!important}
 html.lbm-dark-theme body :is(.message.success,.success){background:#173b28!important;color:#dcffe6!important}
-html.lbm-dark-theme body :is(button,.btn,.button,.cta,.lbm-feature-button){color:#17130a}
+html.lbm-dark-theme body :is(.cta,.lbm-feature-button){color:#17130a!important}
 html.lbm-light-theme body{background:#f7f5ef!important;color:#202020!important;color-scheme:light}
 html.lbm-light-theme body :is(main,section,article,.card,.panel,.lbm-feature-section,.lbm-feature-accordion,.result-details,.product-preview){color:#202020}
 html.lbm-light-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,.muted,.text-muted,.help-text,.form-text,.field-note,.description,.subtitle,.status-message,.lbm-feature-date,.lbm-feature-accordion-hint){color:#4b4b4b}
@@ -134,7 +132,7 @@ html.lbm-light-theme body .lbm-feature-accordion-title{color:#674b12!important}
 html.lbm-light-theme body :is(.policy,.note){background:#fff7df!important;color:#4b3b17!important;border-color:#b8962e!important}
 html.lbm-light-theme body :is(.message.error,.error,[role="alert"]){background:#fff0f0!important;color:#8e2020!important}
 html.lbm-light-theme body :is(.message.success,.success){background:#eaf8ee!important;color:#176b32!important}
-html.lbm-light-theme body :is(button,.btn,.button,.cta,.lbm-feature-button){color:#17130a}
+html.lbm-light-theme body :is(.cta,.lbm-feature-button){color:#17130a!important}
 html.lbm-dark-theme body :is(button,input,select,textarea,a,summary):focus-visible,html.lbm-light-theme body :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid #d4af37!important;outline-offset:3px!important}
 html.lbm-dark-theme body .assistant-page{background:#080808!important;color:#f5f0e3!important}
 html.lbm-light-theme body .assistant-page{background:#f7f5ef!important;color:#202020!important}
