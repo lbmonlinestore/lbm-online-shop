@@ -734,6 +734,33 @@ body.lbm-light-theme{background:#f7f5ef!important;color:#171717!important}body.l
 .lbm-greeting-area p:last-child{margin:0;color:#d3cbb8;font-size:12px;line-height:1.5}
 body.lbm-light-theme .lbm-greeting-area{background:#fff;color:#171717;border-color:#d4af37}body.lbm-light-theme .lbm-greeting-area p:last-child{color:#555}
 </style>
+
+<style id="lbm-homepage-findability">
+/* Focused homepage UX refinement: put shopping actions ahead of repeated explanations. */
+.hero-image-section{max-height:330px;overflow:hidden}
+.hero-model-photo{display:block;width:100%;height:clamp(190px,28vw,330px);max-height:330px;object-fit:cover;object-position:center 35%}
+.hero-fresh{padding-top:28px;padding-bottom:28px}
+.hero-fresh h1{font-size:clamp(36px,4.5vw,58px)}
+.home-categories{padding-top:34px;padding-bottom:28px}
+.lbm-quick-filters{padding-top:12px;padding-bottom:24px}
+.collection-heading{padding-top:28px;padding-bottom:8px}
+.products{padding-top:12px}
+.laybay-promo{padding-top:30px;padding-bottom:30px}
+.payment-section{padding-top:38px;padding-bottom:38px}
+.contact{padding-top:36px;padding-bottom:36px}
+@media(max-width:650px){
+ .hero-image-section{max-height:215px}
+ .hero-model-photo{height:215px;max-height:215px;object-position:center 32%}
+ .hero-fresh{padding:25px 6%}
+ .home-categories{padding:26px 5% 22px}
+ .lbm-quick-filters{padding:8px 5% 20px}
+ .collection-heading{padding:24px 5% 8px}
+ .laybay-promo{padding:24px 5%}
+ .payment-section{padding:30px 5%}
+ .contact{padding:28px 5%}
+}
+</style>
+
 </head>
 
 <body>
@@ -807,47 +834,14 @@ body.lbm-light-theme .lbm-greeting-area{background:#fff;color:#171717;border-col
 
     <main>
 
-        <section class="lbm-greeting-area" aria-label="Welcome message">
-    <p class="lbm-greeting-title" id="lbm-greeting-title">Welcome to LBM Online Store</p>
-    <p id="lbm-greeting-message">Style, convenience and confidence — all in one place.</p>
-</section>
-
+        
 <section class="hero-image-section" id="home" aria-label="LBM featured fashion photograph">
             <img id="lbm-hero-image" class="hero-model-photo"
                  src="assets/lbm-hero-lifestyle.jpg"
                  alt="LBM fashion models wearing LBM Online Store T-shirts">
         </section>
 
-        <section class="lbm-welcome-guide" aria-labelledby="lbm-welcome-title">
-            <div class="lbm-welcome-intro">
-                <p class="section-label">WELCOME TO LBM ONLINE STORE</p>
-                <h2 id="lbm-welcome-title">Your Style. Your Choice. Your Convenience.</h2>
-                <p>Discover fashionable clothing, footwear and accessories for men, women and children. Explore our collections and enjoy convenient online shopping across Zambia.</p>
-            </div>
-            <details class="lbm-welcome-details">
-                <summary><span>WANT TO KNOW MORE ABOUT LBM?</span><b aria-hidden="true">+</b></summary>
-                <div class="lbm-welcome-details-content">
-                    <h3>WHAT WE OFFER</h3>
-                    <p>Explore men's wear, women's wear, kids' wear, shoes, slippers and fashion accessories. View product photos, descriptions, prices and available sizes and colours.</p>
-                    <h3>HOW TO SHOP WITH US</h3>
-                    <ol>
-                        <li>Browse our collections or search for a product.</li>
-                        <li>Select your preferred item, pictures, sizes and colours where available.</li>
-                        <li>Add your selections to the shopping cart.</li>
-                        <li>Review your items, options, quantities and total.</li>
-                        <li>Proceed to checkout and provide your contact and delivery details.</li>
-                        <li>Submit your order and follow the payment and confirmation instructions.</li>
-                        <li>Arrange delivery or collection with our team.</li>
-                    </ol>
-                    <h3>MORE WAYS TO SHOP</h3>
-                    <p><strong>LBM Lay-Bay:</strong> Structured payment arrangements for eligible products, subject to the applicable terms. <strong>WhatsApp Ordering:</strong> Contact us directly for ordering assistance. <strong>Customer Support:</strong> Get help with products, orders and shopping enquiries.</p>
-                    <h3>SHOP WITH CONFIDENCE</h3>
-                    <p>Review product details, prices, payment and delivery arrangements, and our Returns &amp; Exchanges information before ordering.</p>
-                    <p class="lbm-welcome-thanks"><strong>Thank you for choosing LBM Online Store.</strong><br>Making Fashion Shopping Convenient Across Zambia.</p>
-                </div>
-            </details>
-        </section>
-
+        
         <section class="hero hero-fresh" aria-label="LBM welcome">
             <div class="hero-content hero-fresh-content">
                 <p class="hero-label">LBM ONLINE SHOP · STYLE FOR EVERY DAY</p>
@@ -975,21 +969,7 @@ body.lbm-light-theme .lbm-greeting-area{background:#fff;color:#171717;border-col
 
         </section>
 
-        <section class="lbm-spotlight-banners" aria-label="Featured fashion collections">
-            <a class="lbm-spotlight-banner lbm-formal-banner" href="#products" data-lbm-search-term="suit">
-                <span>THE FORMAL EDIT</span>
-                <strong>Executive Suits &amp; Office Shirts</strong>
-                <small>Look sharp for work and special occasions.</small>
-                <b>SHOP FORMAL →</b>
-            </a>
-            <a class="lbm-spotlight-banner lbm-casual-banner" href="#products" data-lbm-search-term="dress">
-                <span>EVERYDAY STYLE</span>
-                <strong>Fashion for Every Day</strong>
-                <small>Explore dresses, tops and comfortable footwear.</small>
-                <b>SHOP CASUAL →</b>
-            </a>
-        </section>
-
+        
                 <section class="laybay-promo">
             <div class="laybay-promo-copy">
                 <p class="section-label">A SMARTER WAY TO SHOP</p>
@@ -1000,25 +980,8 @@ body.lbm-light-theme .lbm-greeting-area{background:#fff;color:#171717;border-col
             <div class="laybay-promo-mark" aria-hidden="true"><span>LBM</span><strong>LAY-BAY</strong><small>YOUR PRODUCT. YOUR PLAN.</small></div>
         </section>
 
-                <section class="benefits-strip" aria-label="Why shop with LBM">
-            <div><b>01</b><span><strong>SHOP WITH EASE</strong><small>Browse from anywhere in Zambia</small></span></div>
-            <div><b>02</b><span><strong>PAY YOUR WAY</strong><small>Mobile money and WhatsApp support</small></span></div>
-            <div><b>03</b><span><strong>LBM LAY-BAY</strong><small>Spread payments on eligible items</small></span></div>
-        </section>
-
-        <section class="how-laybay-help" aria-label="Shopping help">
-            <div class="home-section-heading">
-                <p class="section-label">SIMPLE. CLEAR. CONVENIENT.</p>
-                <h2>YOUR LBM SHOPPING JOURNEY</h2>
-                <p>Everything you need to shop with confidence.</p>
-            </div>
-            <div class="journey-cards">
-                <article><span>01</span><h3>Explore the shop</h3><p>Browse the collection and choose the items you love.</p><a href="#products">Browse products →</a></article>
-                <article><span>02</span><h3>Choose how to pay</h3><p>Checkout through WhatsApp or explore eligible LBM Lay-Bay products.</p><a href="lay-bay/index.html">Discover Lay-Bay →</a></article>
-                <article><span>03</span><h3>We are here to help</h3><p>Get assistance with products, orders, returns and exchanges.</p><a href="technical-assistant.html">Visit the help assistant →</a></article>
-            </div>
-        </section>
-
+                
+        
         <details class="lbm-faq-section" id="faq">
             <summary class="lbm-faq-toggle" aria-controls="lbm-faq-content">
                 <span class="lbm-faq-toggle-copy">
