@@ -14,6 +14,18 @@ async function load(){
  if(settingError)throw settingError;if(productsError)throw productsError;
  let categories=[];try{categories=JSON.parse(setting?.setting_value||"[]");}catch(_){}
  if(!Array.isArray(categories)||!categories.length)return;
+ const params=new URLSearchParams(location.search);
+ const requestedSlug=params.get("category");
+ if(requestedSlug){
+  const selected=categories.find(item=>(item.slug||slug(item.name))===requestedSlug);
+  if(selected){
+   const heading=document.getElementById("department-title");
+   const description=document.getElementById("department-description");
+   if(heading)heading.textContent=selected.name;
+   if(description)description.textContent=selected.description||"Explore products in this category.";
+   document.title=selected.name+" | LBM Online Store";
+  }
+ }
  const counts={};(products||[]).forEach(p=>{const key=String(p.category||"").toLowerCase();counts[key]=(counts[key]||0)+1;});
  const cards=document.querySelector(".category-tiles.lbm-department-grid");
  if(cards)cards.innerHTML=categories.map((c,index)=>{
