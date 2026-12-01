@@ -331,3 +331,7 @@ html.lbm-dark-theme .lb-theme-toggle{display:inline-flex;align-items:center;just
 html.lbm-light-theme .lb-theme-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid #b18a2b;border-radius:999px;background:#fff!important;color:#80621d!important;font-size:12px;font-weight:800;white-space:nowrap}
 .lb-theme-toggle:focus-visible{outline:2px solid #D4AF37;outline-offset:3px}
 @media(max-width:600px){.lb-theme-toggle{min-height:36px!important;padding:7px 10px!important;font-size:11px!important}}
+
+/* Keep the profile control as the final item at the far right of every Lay-Bay header. */
+.lb-header-account{order:999!important;margin-left:0!important;flex:0 0 auto!important}
+.topbar .lb-row,.topbar .lb-catalogue-actions{display:flex;align-items:center;gap:10px}
