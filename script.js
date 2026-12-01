@@ -741,8 +741,12 @@ function searchProducts(searchTerm) {
     const categorySlug = String(params.get("category") || "").trim().toLowerCase();
     const categoryOf = product => String(product.category || "").trim().toLowerCase();
     const productName = product => String(product.name || "").trim().toLowerCase();
+    const slugify = value => String(value || "").toLowerCase().normalize("NFKD")
+        .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const isBag = product => /\\b(bag|handbag|purse)\\b/.test(productName(product));
-    const selectedCategory = storeCategories.find(category => String(category.slug || "").toLowerCase() === categorySlug);
+    const selectedCategory = storeCategories.find(category =>
+        String(category.slug || slugify(category.name)).toLowerCase() === categorySlug
+    );
     const legacyRules = {
         men: product => ["men's clothing", "men's shoes"].includes(categoryOf(product)),
         women: product => categoryOf(product) === "women's clothing",
@@ -752,8 +756,15 @@ function searchProducts(searchTerm) {
         accessories: product => categoryOf(product) === "accessories" && !isBag(product)
     };
     let baseProducts = products;
-    if (selectedCategory) baseProducts = products.filter(product => categoryOf(product) === String(selectedCategory.name).trim().toLowerCase());
-    else if (legacyRules[department]) baseProducts = products.filter(legacyRules[department]);
+    if (categorySlug) {
+        baseProducts = selectedCategory
+            ? products.filter(product => categoryOf(product) === String(selectedCategory.name).trim().toLowerCase())
+            : [];
+    } else if (legacyRules[department]) {
+        baseProducts = products.filter(legacyRules[department]);
+    } else if (document.body.classList.contains("lbm-category-page")) {
+        baseProducts = [];
+    }
     if (!query) return baseProducts;
     if (!queryWords.length) return [];
     return baseProducts.map(product => {
