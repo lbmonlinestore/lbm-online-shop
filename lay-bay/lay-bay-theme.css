@@ -357,7 +357,7 @@ html.lbm-dark-theme body a:not(.lb-product-card a):not(.lb-customer-avatar) {
 html.lbm-dark-theme body :is(.lb-panel,.lb-stat,.lb-card,.panel,.hero-card,.steps article,.lb-product-card,.payment-instructions) {
  color:#f5f0e3!important;
 }
-html.lbm-dark-theme body :is(.lb-panel,.lb-stat,.lb-card,.panel,.hero-card,.steps article,.lb-product-card) :is(p,li,small,label,strong,span,div) {
+html.lbm-dark-theme body :is(.lb-panel,.lb-stat,.lb-card,.panel,.hero-card,.steps article,.lb-product-card) :is(p,li,small,label,strong,div) {
  color:inherit;
 }
 html.lbm-dark-theme body :is(input,select,textarea,.login-input,.field input) {
