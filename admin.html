@@ -567,9 +567,14 @@ mergeButton?.addEventListener("click",async()=>{
  mergeButton.disabled=true;mergeButton.textContent="Merging...";
  let productsMoved=false;
  try{
-  const move=await db.from("products").update({category:target.name}).eq("category",source.name);
-  if(move.error)throw move.error;
-  productsMoved=true;
+  const selectedProducts=await db.from("products").select("id").eq("category",source.name);
+  if(selectedProducts.error)throw selectedProducts.error;
+  const productIds=(selectedProducts.data||[]).map(product=>product.id);
+  if(productIds.length){
+   const move=await db.from("products").update({category:target.name}).in("id",productIds);
+   if(move.error)throw move.error;
+  }
+  productsMoved=productIds.length>0;
   const updatedCategories=storeCategories.filter(c=>c.id!==source.id).map(c=>c.id===target.id?{
    ...c,description:c.description||source.description||"",image_url:c.image_url||source.image_url||null
   }:c);
@@ -582,7 +587,7 @@ mergeButton?.addEventListener("click",async()=>{
   showMessage(msg,"Merged '"+source.name+"' into '"+target.name+"'. "+sourceCount+" product(s) are now assigned to the retained category.","success");
  }catch(error){
   if(productsMoved){
-   const rollback=await db.from("products").update({category:source.name}).eq("category",target.name);
+   const rollback=await db.from("products").update({category:source.name}).in("id",productIds);
    if(rollback.error)console.error("Category merge rollback failed:",rollback.error);
   }
   showMessage(msg,"Merge could not be completed: "+(error.message||"Unknown error")+". Check the category and product lists before trying again.","error");
