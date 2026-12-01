@@ -30,6 +30,7 @@ body{background:#080808;color:#f6f1e5}.department-header{background:#080808;bord
 body.lbm-light-theme{background:#f7f5ef;color:#171717}body.lbm-light-theme .department-header{background:#fff}body.lbm-light-theme .department-intro h1{color:#171717}body.lbm-light-theme .department-intro p{color:#555}
 @media(max-width:390px){.department-tools{gap:5px}.department-tools .cart-button{width:32px;height:32px}.department-account a,.department-account button{width:30px;height:32px}.department-brand{font-size:26px}}
 </style>
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body class="lbm-category-page">
 <header class="department-header">
@@ -57,13 +58,11 @@ body.lbm-light-theme{background:#f7f5ef;color:#171717}body.lbm-light-theme .depa
  const fallback=names[key]||names.men;
  function apply(title,description){document.title=title+" | LBM Online Store";document.getElementById("department-title").textContent=title;document.getElementById("department-description").textContent=description||"Explore products in this category.";}
  apply(fallback[0],fallback[1]);
- const button=document.getElementById("lbm-theme-toggle");
- function theme(mode){document.body.classList.toggle("lbm-light-theme",mode==="light");button.textContent=mode==="light"?"☾ Dark":"☀ Light";}
- let saved="dark";try{saved=localStorage.getItem("lbmColourTheme")||"dark"}catch(e){}theme(saved);
- button.addEventListener("click",()=>{const next=document.body.classList.contains("lbm-light-theme")?"dark":"light";theme(next);try{localStorage.setItem("lbmColourTheme",next)}catch(e){}});
+
  if(categorySlug&&window.supabase){const client=window.supabase.createClient("https://toovotqrcsulhgdrcsmn.supabase.co","sb_publishable_aNXeSFItUW9hhq2iJ19tug_fvrvoXbg");client.from("site_settings").select("setting_value").eq("setting_key","store_categories").maybeSingle().then(({data,error})=>{if(error)throw error;const list=JSON.parse(data?.setting_value||"[]");const item=(Array.isArray(list)?list:[]).find(c=>c.slug===categorySlug);if(item)apply(item.name,item.description);}).catch(e=>console.warn("Category details unavailable:",e));}
 })();
 </script>
 <script src="category-storefront.js?v=20261201" defer></script>
+<script src="theme.js"></script>
 <script src="script.js?v=20261118-2"></script>
 </body></html>

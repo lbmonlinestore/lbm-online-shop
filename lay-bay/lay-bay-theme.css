@@ -301,3 +301,37 @@ main>section:first-child.lb-panel{
  .topbar{background:#fff!important}
  .lb-product-card:hover{transform:none}
 }
+
+
+/* Shared dark theme overrides, activated by the Lay-Bay theme control. */
+html.lbm-dark-theme{background:#080808!important;color-scheme:dark}
+html.lbm-dark-theme body{background:#080808!important;color:#f3f0e8!important;background-image:none!important}
+html.lbm-dark-theme .topbar{background:#080808!important;color:#f3f0e8!important;border-bottom:1px solid rgba(212,175,55,.4)!important;box-shadow:0 8px 24px rgba(0,0,0,.25)!important}
+html.lbm-dark-theme .brand,html.lbm-dark-theme .topbar .brand{color:#f3f0e8!important}
+html.lbm-dark-theme .brand span,html.lbm-dark-theme .topbar .brand span,html.lbm-dark-theme .back-link{color:#D4AF37!important}
+html.lbm-dark-theme a{color:#D4AF37}
+html.lbm-dark-theme h1,html.lbm-dark-theme h2,html.lbm-dark-theme h3,html.lbm-dark-theme h4{color:#D4AF37!important}
+html.lbm-dark-theme main{color:#f3f0e8!important}
+html.lbm-dark-theme .lb-panel,html.lbm-dark-theme .lb-stat,html.lbm-dark-theme .lb-card,html.lbm-dark-theme .panel,html.lbm-dark-theme .hero-card,html.lbm-dark-theme .steps article,html.lbm-dark-theme .lb-product-card{background:#171717!important;color:#f3f0e8!important;border:1px solid rgba(212,175,55,.28)!important;box-shadow:0 10px 28px rgba(0,0,0,.28)!important}
+html.lbm-dark-theme .lb-muted,html.lbm-dark-theme .muted,html.lbm-dark-theme .section-intro,html.lbm-dark-theme .lb-product-stock,html.lbm-dark-theme .field-note{color:#bdb7a9!important}
+html.lbm-dark-theme input,html.lbm-dark-theme select,html.lbm-dark-theme textarea,html.lbm-dark-theme .login-input,html.lbm-dark-theme .field input{background:#080808!important;color:#fff!important;border:1px solid #65562b!important}
+html.lbm-dark-theme label{color:#e6dfcf!important}
+html.lbm-dark-theme button,html.lbm-dark-theme .lb-button,html.lbm-dark-theme .btn,html.lbm-dark-theme .lb-product-card a{background:linear-gradient(135deg,#e5c76b,#b8962e)!important;color:#080808!important;border:1px solid #D4AF37!important}
+html.lbm-dark-theme footer{background:#111!important;color:#bdb7a9!important;border-top:1px solid rgba(212,175,55,.18)!important}
+html.lbm-dark-theme footer a{color:#D4AF37!important}
+html.lbm-dark-theme .catalogue-heading{background:linear-gradient(125deg,rgba(212,175,55,.13),#171613 62%,#111)!important;border-color:rgba(212,175,55,.4)!important}
+html.lbm-dark-theme #layBaySearch{background:#080808!important;color:#fff!important;border-color:#65562b!important}
+html.lbm-dark-theme .lb-product-card h2{color:#f3f0e8!important}
+html.lbm-dark-theme .lb-product-price,html.lbm-dark-theme .receiving-number,html.lbm-dark-theme .lb-stat strong{color:#e5c76b!important}
+html.lbm-dark-theme .lb-progress{background:#34302a!important}
+html.lbm-dark-theme .payment-instructions{background:#211d10!important;border-color:rgba(212,175,55,.45)!important;color:#f3f0e8!important}
+html.lbm-dark-theme .payment-warning{color:#f0d889!important}
+html.lbm-dark-theme .lb-customer-avatar{background:#201c10!important;color:#D4AF37!important;border-color:#D4AF37!important}
+html.lbm-dark-theme .lb-theme-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid #D4AF37;border-radius:999px;background:transparent!important;color:#D4AF37!important;font-size:12px;font-weight:800;white-space:nowrap}
+html.lbm-light-theme .lb-theme-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid #b18a2b;border-radius:999px;background:#fff!important;color:#80621d!important;font-size:12px;font-weight:800;white-space:nowrap}
+.lb-theme-toggle:focus-visible{outline:2px solid #D4AF37;outline-offset:3px}
+@media(max-width:600px){.lb-theme-toggle{min-height:36px!important;padding:7px 10px!important;font-size:11px!important}}
+
+/* Keep the profile control as the final item at the far right of every Lay-Bay header. */
+.lb-header-account{order:999!important;margin-left:0!important;flex:0 0 auto!important}
+.topbar .lb-row,.topbar .lb-catalogue-actions{display:flex;align-items:center;gap:10px}
