@@ -472,3 +472,11 @@ html.lbm-light-theme body :is(.lb-success,.success,.form-success,[data-state="su
  background:#eaf7ed!important;
  color:#185b2d!important;
 }
+
+/* Preserve each button's own foreground palette after text contrast overrides. */
+html.lbm-dark-theme body button *,
+html.lbm-light-theme body button *,
+html.lbm-dark-theme body [role="button"] *,
+html.lbm-light-theme body [role="button"] * {
+ color:inherit!important;
+}
