@@ -32,6 +32,7 @@
     footer a{color:#D4AF37}
     @media(max-width:420px){#layBayProducts{gap:9px}.lb-product-card{padding:8px}.lb-product-card img{height:130px}.lb-product-price{font-size:15px}}
   </style>
+  <link rel="stylesheet" href="lay-bay-theme.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="lay-bay-catalogue.js" defer></script>
 </head>
@@ -42,6 +43,7 @@
     <a class="guide" href="../customer-guide.html#lay-bay">Lay-Bay Guide &amp; Terms</a>
     <a href="login.html">Login</a>
     <a href="signup.html">Create Account</a>
+    <span id="lbCustomerAvatarMount" class="lb-header-account" hidden></span>
   </div>
 </header>
 <main>
@@ -58,5 +60,6 @@
   </section>
 </main>
 <footer>© <span id="lbYear">2026</span> LBM Online Shop · <a href="../customer-guide.html#lay-bay">Lay-Bay customer information</a></footer>
+<script src="customer-header.js"></script>
 </body>
 </html>
