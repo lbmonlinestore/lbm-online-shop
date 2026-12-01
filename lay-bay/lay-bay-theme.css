@@ -430,3 +430,45 @@ html.lbm-light-theme body :is(button,input,select,textarea,a,summary):focus-visi
  outline:2px solid #80621d!important;
  outline-offset:3px!important;
 }
+
+
+/* Light-mode surface pairing: prevent dark inline-styled Lay-Bay cards
+   from remaining dark while their text switches to the light palette. */
+html.lbm-light-theme body,
+html.lbm-light-theme body main {
+ background:#f7f5ef!important;
+ color:#202020!important;
+}
+html.lbm-light-theme body .topbar {
+ background:#ffffff!important;
+ color:#202020!important;
+ border-bottom-color:#b18b35!important;
+}
+html.lbm-light-theme body :is(.hero-card,.panel,.lb-panel,.lb-card,.lb-stat,.steps article,.lb-product-card,.payment-instructions) {
+ background:#ffffff!important;
+ color:#202020!important;
+ border-color:#d8d1c3!important;
+}
+html.lbm-light-theme body :is(.hero-card,.panel,.lb-panel,.lb-card,.lb-stat,.steps article,.lb-product-card,.payment-instructions) :is(h1,h2,h3,h4,h5,h6) {
+ color:#755817!important;
+}
+html.lbm-light-theme body :is(.hero-card,.panel,.lb-panel,.lb-card,.lb-stat,.steps article,.lb-product-card,.payment-instructions) :is(p,li,small,label,strong,em) {
+ color:#414141!important;
+}
+html.lbm-light-theme body :is(input,select,textarea) {
+ background:#ffffff!important;
+ color:#202020!important;
+ border-color:#8d877d!important;
+}
+html.lbm-light-theme body :is(input,textarea)::placeholder {
+ color:#626262!important;
+ opacity:1!important;
+}
+html.lbm-light-theme body :is(.lb-error,.error,.form-error,.validation-error,[role="alert"]) {
+ background:#fff0f0!important;
+ color:#8b1f28!important;
+}
+html.lbm-light-theme body :is(.lb-success,.success,.form-success,[data-state="success"]) {
+ background:#eaf7ed!important;
+ color:#185b2d!important;
+}
