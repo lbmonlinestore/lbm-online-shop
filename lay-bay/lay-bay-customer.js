@@ -4279,7 +4279,8 @@ let layBaySelectionCart = [];
       ? Number((Number(selectedPlan.lay_bay_price_snapshot) * 0.5).toFixed(2))
       : 0;
     const method = $("paymentMethod")?.value.trim();
-    const reference = $("paymentReference")?.value.trim();
+    let reference = $("paymentReference")?.value.trim();
+    if(method==="Cash") reference="CASH-PENDING-"+(window.crypto?.randomUUID?window.crypto.randomUUID():Date.now().toString(36));
     const proof = $("paymentProof")?.value.trim();
 
     if (
@@ -4287,7 +4288,7 @@ let layBaySelectionCart = [];
       !Number.isFinite(amount) ||
       amount <= 0 ||
       !method ||
-      !reference
+      (method!=="Cash" && !reference)
     ) {
       message(
         "depositMessage",
@@ -4312,6 +4313,9 @@ let layBaySelectionCart = [];
       return;
     }
 
+    const cfg=await (window.getLbmPaymentConfig?window.getLbmPaymentConfig():Promise.resolve(window.LBM_PAYMENT_DEFAULTS||{}));
+    const enabled={"Cash":cfg.cash?.enabled!==false,"MTN Mobile Money":cfg.mtn?.enabled===true,"Airtel Money":cfg.airtel?.enabled===true,"Zamtel Kwacha":cfg.zamtel?.enabled===true,"Bank Transfer":cfg.bank?.enabled===true};
+    if(!enabled[method]){message("depositMessage","This payment method is disabled by LBM. Please choose another method.",false);return;}
     const button = $("submitDepositBtn");
 
     setButton(button, true, "Submitting...");
