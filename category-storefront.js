@@ -4,7 +4,7 @@ const URL="https://toovotqrcsulhgdrcsmn.supabase.co";
 const KEY="sb_publishable_aNXeSFItUW9hhq2iJ19tug_fvrvoXbg";
 if(!window.supabase)return;
 const db=window.supabase.createClient(URL,KEY);
-function slug(name){return String(name||"").trim().toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+function slug(name){return String(name||"").trim().toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
 async function load(){
  const [{data:setting,error:settingError},{data:products,error:productsError}]=await Promise.all([
@@ -17,7 +17,7 @@ async function load(){
  const params=new URLSearchParams(location.search);
  const requestedSlug=params.get("category");
  if(requestedSlug){
-  const selected=categories.find(item=>(item.slug||slug(item.name))===requestedSlug);
+  const selected=categories.find(item=>String(item.slug||slug(item.name))===requestedSlug);
   if(selected){
    const heading=document.getElementById("department-title");
    const description=document.getElementById("department-description");
