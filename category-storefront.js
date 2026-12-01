@@ -41,7 +41,7 @@ async function load(){
  }
  const departmentMenu=document.querySelector(".department-menu");
  if(departmentMenu){
-  departmentMenu.innerHTML=categories.map(c=>'<a href="department.html?category='+encodeURIComponent(c.slug||slug(c.name))+'">'+safe(c.name)+'</a>').join("");
+  departmentMenu.innerHTML=categories.map(c=>'<a href="department.html?category='+encodeURIComponent(c.slug||slug(c.name))+'">'+safe(c.name)+'</a>').join("")+'<a href="lay-bay/index.html">LBM Lay-Bay</a>';
  }
  const footer=document.querySelector(".lbm-footer-accordions details");
  if(footer){const container=footer.querySelector("div");if(container)container.innerHTML=categories.map(c=>'<a href="department.html?category='+encodeURIComponent(c.slug||slug(c.name))+'">'+safe(c.name)+'</a>').join("");}
