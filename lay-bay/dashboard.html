@@ -391,8 +391,9 @@
 
       const warning = document.createElement("p");
       warning.className = "payment-warning";
-      warning.textContent =
-        "After payment, enter the actual transaction reference below. Your deposit must be verified by LBM.";
+      warning.textContent = selected === "Cash"
+        ? "Your deposit remains pending until an LBM administrator confirms actual cash receipt."
+        : "Your deposit remains pending until LBM verifies the actual transaction. A reference or screenshot alone is not proof of payment.";
 
       instructions.append(heading, message, warning);
     }
