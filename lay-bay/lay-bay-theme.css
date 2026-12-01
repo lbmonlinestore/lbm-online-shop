@@ -44,3 +44,5 @@ footer a{color:var(--lb-gold)!important}
  .lb-catalogue-actions{gap:7px}
 }
 @media(prefers-reduced-motion:reduce){.lb-customer-avatar{transition:none}}
+
+[hidden],.lb-header-account[hidden]{display:none!important}
