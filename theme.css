@@ -43,3 +43,61 @@ body.lbm-dark-theme input,body.lbm-dark-theme select,body.lbm-dark-theme textare
 body.lbm-dark-theme footer,body.lbm-dark-theme .footer{background:#080808!important;color:#aaa!important}
 body.lbm-dark-theme .department-intro h1,body.lbm-dark-theme .payment-card h3,body.lbm-dark-theme .product-card h2,body.lbm-dark-theme .product-card h3{color:#f5f0e3!important}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
+
+
+/* =====================================================
+   LBM SHARED PAGE CONTRAST OVERRIDES
+   Customer guide, returns, departments and other pages
+   loading theme.css.
+===================================================== */
+html.lbm-dark-theme,body.lbm-dark-theme{
+ color-scheme:dark!important;background:#080808!important;color:#f5f0e3!important;
+}
+html.lbm-dark-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,span,.muted,.text-muted,.help-text,.form-text,.field-note,.description,.subtitle,.status-message){
+ color:#ddd6c9;
+}
+html.lbm-dark-theme body :is(h1,h2,h3,h4,h5,h6){
+ color:#f2d46e!important;
+}
+html.lbm-dark-theme body a:not(.btn):not(.cta):not(.button){
+ color:#f2d46e;
+}
+html.lbm-dark-theme body :is(section,article,.card,.panel,.contact-card,.faq-item,.result-details,.form-card,.department-intro){
+ color:#f5f0e3;
+}
+html.lbm-dark-theme body :is(input,select,textarea){
+ background:#202020!important;color:#fff!important;border-color:#81775f!important;
+}
+html.lbm-dark-theme body :is(input,textarea)::placeholder{
+ color:#bdb7aa!important;opacity:1!important;
+}
+html.lbm-dark-theme body select option{background:#202020;color:#fff}
+html.lbm-dark-theme body :is(button,.btn,.cta,.button){
+ color:#17130a;
+}
+html.lbm-dark-theme body :is(.error,.form-error,.validation-error,.alert-error,[role="alert"]){
+ background:#451f23;color:#ffe0e2;
+}
+html.lbm-dark-theme body :is(.success,.form-success,.alert-success){
+ background:#173b28;color:#dcffe6;
+}
+html.lbm-dark-theme body :is(button,input,select,textarea,a,summary):focus-visible{
+ outline:2px solid #f2d46e;outline-offset:3px;
+}
+html.lbm-dark-theme body :is(th,td,hr){border-color:#514a3a}
+html.lbm-light-theme,body.lbm-light-theme{
+ color-scheme:light!important;background:#f7f5ef!important;color:#202020!important;
+}
+html.lbm-light-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,span,.muted,.text-muted,.help-text,.form-text,.field-note,.description,.subtitle,.status-message){
+ color:#4b4b4b;
+}
+html.lbm-light-theme body :is(h1,h2,h3,h4,h5,h6){color:#755817!important}
+html.lbm-light-theme body a:not(.btn):not(.cta):not(.button){color:#805f17}
+html.lbm-light-theme body :is(input,select,textarea){
+ background:#fff!important;color:#202020!important;border-color:#aaa49a!important;
+}
+html.lbm-light-theme body :is(input,textarea)::placeholder{color:#686868!important;opacity:1!important}
+html.lbm-light-theme body select option{background:#fff;color:#202020}
+html.lbm-light-theme body :is(button,input,select,textarea,a,summary):focus-visible{
+ outline:2px solid #80621d;outline-offset:3px;
+}
