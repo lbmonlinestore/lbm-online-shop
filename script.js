@@ -3256,9 +3256,9 @@ async function startShop() {
 
     installProductSearch();
 
-    await Promise.all([
+    await loadStoreCategories();
 
-        loadStoreCategories(),
+    await Promise.all([
 
         loadProducts(),
 
