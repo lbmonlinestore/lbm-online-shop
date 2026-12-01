@@ -344,33 +344,32 @@
 
     instructions.classList.remove("lb-hidden");
 
-    if (selected === "Airtel Money") {
+    if (selected === "MTN Mobile Money") {
       const heading = document.createElement("h3");
-      heading.textContent = "LBM Airtel Money Receiving Account";
-
-      const label = document.createElement("p");
-      label.textContent = "Send your Lay-Bay payment to:";
-
-      const number = document.createElement("span");
+      heading.textContent = "LBM MTN MoMo Receiving Account";
+      const number = document.createElement("p");
       number.className = "receiving-number";
-      number.textContent = "0975004041";
-
+      number.textContent = "+260 969 034 955";
       const account = document.createElement("p");
-      account.textContent = "Before confirming the transfer, check that the recipient details displayed by Airtel Money are correct.";
-
-      const steps = document.createElement("p");
-      steps.textContent =
-        "Send your Lay-Bay payment to the LBM Airtel Money number shown above. Keep the transaction confirmation and enter its reference below.";
-
+      account.textContent = "Account name: Bernard Mwansa";
       const warning = document.createElement("p");
       warning.className = "payment-warning";
-      warning.textContent =
-        "Keep your transaction confirmation. Your deposit will remain pending until LBM verifies the payment.";
+      warning.textContent = "Use the exact amount due. Your Lay-Bay deposit remains pending until LBM verifies the actual transaction. A reference or screenshot alone is not proof of payment.";
+      instructions.append(heading, number, account, warning);
 
-      instructions.append(
-        heading, label, number, account, steps, warning
-      );
-
+    } else if (selected === "Airtel Money") {
+      const heading = document.createElement("h3");
+      heading.textContent = "LBM Airtel Money Receiving Accounts";
+      const first = document.createElement("p");
+      first.className = "receiving-number";
+      first.textContent = "+260 975 004 041 — Bernard Mwansa";
+      const second = document.createElement("p");
+      second.className = "receiving-number";
+      second.textContent = "+260 571 662 060 — Langson Malama";
+      const warning = document.createElement("p");
+      warning.className = "payment-warning";
+      warning.textContent = "Use either listed recipient and the exact amount due. Your Lay-Bay deposit remains pending until LBM verifies the actual transaction. A reference or screenshot alone is not proof of payment.";
+      instructions.append(heading, first, second, warning);
     } else {
       const heading = document.createElement("h3");
       heading.textContent = selected + " Payment Instructions";
