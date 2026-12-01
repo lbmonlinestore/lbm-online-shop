@@ -98,6 +98,26 @@ const checkoutButton = document.getElementById("checkout-button");
 
 let products = [];
 let cart = [];
+let storeCategories = [];
+
+async function loadStoreCategories() {
+    const { data, error } = await supabaseClient
+        .from("site_settings")
+        .select("setting_value")
+        .eq("setting_key", "store_categories")
+        .maybeSingle();
+    if (error) {
+        console.warn("Store categories could not load:", error.message);
+        storeCategories = [];
+        return;
+    }
+    try {
+        const parsed = JSON.parse(data?.setting_value || "[]");
+        storeCategories = Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+        storeCategories = [];
+    }
+}
 
 let productImageIndices = {};
 
@@ -710,59 +730,32 @@ function searchProducts(searchTerm) {
     const query = normaliseSearchText(searchTerm);
     const params = new URLSearchParams(window.location.search);
     const department = String(params.get("department") || "").trim().toLowerCase();
-
-    const categoryOf = product =>
-        String(product.category || "").trim().toLowerCase();
-
-    const productName = product =>
-        String(product.name || "").trim().toLowerCase();
-
-    const isBag = product =>
-        /\b(bag|handbag|purse)\b/.test(productName(product));
-
-    const departmentRules = {
-        men: product =>
-            ["men's clothing", "men's shoes"].includes(categoryOf(product)),
-
-        women: product =>
-            categoryOf(product) === "women's clothing",
-
-        kids: product =>
-            ["kids' clothing", "children's clothing", "kids clothing"].includes(categoryOf(product)),
-
-        footwear: product =>
-            ["men's shoes", "women's shoes", "kids' shoes", "shoes"].includes(categoryOf(product)),
-
-        bags: product =>
-            categoryOf(product) === "accessories" && isBag(product),
-
-        accessories: product =>
-            categoryOf(product) === "accessories" && !isBag(product)
+    const categorySlug = String(params.get("category") || "").trim().toLowerCase();
+    const categoryOf = product => String(product.category || "").trim().toLowerCase();
+    const productName = product => String(product.name || "").trim().toLowerCase();
+    const isBag = product => /\\b(bag|handbag|purse)\\b/.test(productName(product));
+    const selectedCategory = storeCategories.find(category =>
+        String(category.slug || "").toLowerCase() === categorySlug
+    );
+    const legacyRules = {
+        men: product => ["men's clothing", "men's shoes"].includes(categoryOf(product)),
+        women: product => categoryOf(product) === "women's clothing",
+        kids: product => ["kids' clothing", "children's clothing", "kids clothing"].includes(categoryOf(product)),
+        footwear: product => ["men's shoes", "women's shoes", "kids' shoes", "shoes"].includes(categoryOf(product)),
+        bags: product => categoryOf(product) === "accessories" && isBag(product),
+        accessories: product => categoryOf(product) === "accessories" && !isBag(product)
     };
-
-    const rule = departmentRules[department];
-
-    const baseProducts = rule
-        ? products.filter(rule)
-        : products;
-
+    let baseProducts = products;
+    if (selectedCategory) {
+        baseProducts = products.filter(product => categoryOf(product) === String(selectedCategory.name).trim().toLowerCase());
+    } else if (legacyRules[department]) {
+        baseProducts = products.filter(legacyRules[department]);
+    }
     if (!query) return baseProducts;
-
     return baseProducts.filter(product => {
-        const searchableFields = [
-            product.name,
-            product.brand,
-            product.category,
-            product.description,
-            product.sku
-        ];
-
-        const searchableText = searchableFields
+        const searchableText = [product.name, product.brand, product.category, product.description, product.sku]
             .filter(value => value !== null && value !== undefined)
-            .map(value => String(value))
-            .join(" ")
-            .toLowerCase();
-
+            .map(String).join(" ").toLowerCase();
         return searchableText.includes(query);
     });
 }
@@ -3264,6 +3257,8 @@ async function startShop() {
     installProductSearch();
 
     await Promise.all([
+
+        loadStoreCategories(),
 
         loadProducts(),
 
