@@ -726,17 +726,23 @@ function normaliseSearchText(value) {
 }
 
 
+function normaliseSearchWords(value) {
+    return String(value ?? "").toLowerCase().normalize("NFD")
+        .replace(/[\\u0300-\\u036f]/g, "").replace(/&/g, " and ")
+        .replace(/[^a-z0-9]+/g, " ").trim().split(/\\s+/).filter(Boolean);
+}
+
 function searchProducts(searchTerm) {
     const query = normaliseSearchText(searchTerm);
+    const stopWords = new Set(["a", "an", "and", "are", "do", "for", "have", "i", "im", "in", "is", "it", "looking", "me", "my", "of", "on", "please", "the", "to", "want", "with", "you", "your"]);
+    const queryWords = [...new Set(normaliseSearchWords(query).filter(word => !stopWords.has(word)))];
     const params = new URLSearchParams(window.location.search);
     const department = String(params.get("department") || "").trim().toLowerCase();
     const categorySlug = String(params.get("category") || "").trim().toLowerCase();
     const categoryOf = product => String(product.category || "").trim().toLowerCase();
     const productName = product => String(product.name || "").trim().toLowerCase();
     const isBag = product => /\\b(bag|handbag|purse)\\b/.test(productName(product));
-    const selectedCategory = storeCategories.find(category =>
-        String(category.slug || "").toLowerCase() === categorySlug
-    );
+    const selectedCategory = storeCategories.find(category => String(category.slug || "").toLowerCase() === categorySlug);
     const legacyRules = {
         men: product => ["men's clothing", "men's shoes"].includes(categoryOf(product)),
         women: product => categoryOf(product) === "women's clothing",
@@ -746,20 +752,17 @@ function searchProducts(searchTerm) {
         accessories: product => categoryOf(product) === "accessories" && !isBag(product)
     };
     let baseProducts = products;
-    if (selectedCategory) {
-        baseProducts = products.filter(product => categoryOf(product) === String(selectedCategory.name).trim().toLowerCase());
-    } else if (legacyRules[department]) {
-        baseProducts = products.filter(legacyRules[department]);
-    }
+    if (selectedCategory) baseProducts = products.filter(product => categoryOf(product) === String(selectedCategory.name).trim().toLowerCase());
+    else if (legacyRules[department]) baseProducts = products.filter(legacyRules[department]);
     if (!query) return baseProducts;
-    return baseProducts.filter(product => {
-        const searchableText = [product.name, product.brand, product.category, product.description, product.sku]
-            .filter(value => value !== null && value !== undefined)
-            .map(String).join(" ").toLowerCase();
-        return searchableText.includes(query);
-    });
+    if (!queryWords.length) return [];
+    return baseProducts.map(product => {
+        const name = productName(product);
+        const nameWords = new Set(normaliseSearchWords(name));
+        const matches = queryWords.filter(word => nameWords.has(word)).length;
+        return { product, score: (name.includes(query) ? 100 : 0) + matches };
+    }).filter(item => item.score > 0).sort((x, y) => y.score - x.score).map(item => item.product);
 }
-
 function updateSearchResults(resultCount, searchTerm) {
 
     const results = document.getElementById(
