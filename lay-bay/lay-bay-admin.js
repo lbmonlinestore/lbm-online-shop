@@ -757,22 +757,35 @@
     const reason=String(reasonInput?.value||"").trim();
     const admin=getAdminUser();
     const normal=Number(product.price||0);
-    let update;
-    if(mode==="custom"){
-      if(!Number.isFinite(customPrice)||customPrice<=normal){alert("The custom Lay-Bay price must be greater than the normal shop price.");return;}
-      if(!reason){alert("Enter the reason for this custom Lay-Bay price.");return;}
-      if(!admin?.id){alert("Administrator session is missing. Sign in again.");return;}
-      update={lay_bay_exception_price:Number(customPrice.toFixed(2)),lay_bay_exception_reason:reason,lay_bay_exception_approved_by:admin.id,lay_bay_exception_approved_at:new Date().toISOString()};
-    }else{
-      update={lay_bay_exception_price:null,lay_bay_exception_reason:null,lay_bay_exception_approved_by:null,lay_bay_exception_approved_at:null};
-    }
     productBusyIds.add(String(productId));renderLayBayProducts();
     try{
-      const {data,error}=await db.from("products").update(update).eq("id",productId).select("*");
-      if(error)throw error;if(!data?.length)throw new Error("No product was updated. Check administrator permissions.");
-      layBayProducts=layBayProducts.map(p=>String(p.id)===String(productId)?data[0]:p);
+      let savedProduct;
+      if(mode==="custom"){
+        if(!Number.isFinite(customPrice)||customPrice<=normal){throw new Error("The custom Lay-Bay price must be greater than the normal shop price.");}
+        if(!reason){throw new Error("Enter the reason for this custom Lay-Bay price.");}
+        if(!admin?.id){throw new Error("Administrator session is missing. Sign in again.");}
+        const {error}=await db.rpc("approve_lay_bay_price_exception",{
+          p_product_id:Number(productId),
+          p_exception_price:Number(customPrice.toFixed(2)),
+          p_reason:reason
+        });
+        if(error)throw error;
+        const refreshed=await db.from("products").select("*").eq("id",productId).single();
+        if(refreshed.error)throw refreshed.error;
+        savedProduct=refreshed.data;
+      }else{
+        const {data,error}=await db.from("products").update({
+          lay_bay_exception_price:null,
+          lay_bay_exception_reason:null,
+          lay_bay_exception_approved_by:null,
+          lay_bay_exception_approved_at:null
+        }).eq("id",productId).select("*");
+        if(error)throw error;if(!data?.length)throw new Error("No product was updated. Check administrator permissions.");
+        savedProduct=data[0];
+      }
+      layBayProducts=layBayProducts.map(p=>String(p.id)===String(productId)?savedProduct:p);
       const status=document.getElementById("lbProductMessage");
-      if(status)status.textContent=mode==="custom"?"Custom Lay-Bay price saved and approved.":"Standard automatic 22% Lay-Bay pricing restored.";
+      if(status)status.textContent=mode==="custom"?"Custom Lay-Bay price saved and audit-recorded.":"Standard automatic 22% Lay-Bay pricing restored.";
     }catch(error){alert("Could not save Lay-Bay pricing: "+error.message);}
     finally{productBusyIds.delete(String(productId));renderLayBayProducts();}
   }
