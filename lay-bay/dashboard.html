@@ -167,6 +167,7 @@
       .lb-panel, .lb-stat, .lb-card { padding: 13px; }
     }
   </style>
+  <link rel="stylesheet" href="lay-bay-theme.css">
 </head>
 
 <body>
@@ -177,7 +178,7 @@
   </a>
 
   <div class="lb-row">
-    <a href="profile-settings.html" class="back-link">Profile Settings</a>
+    <span id="lbCustomerAvatarMount" class="lb-header-account" hidden></span>
     <a href="../index.html" class="back-link">Shop</a>
     <button id="logoutBtn" type="button">Logout</button>
   </div>
@@ -390,6 +391,7 @@
 </script>
 
 <!-- Main Lay-Bay customer functionality -->
+<script src="customer-header.js"></script>
 <script src="lay-bay-customer.js"></script>
 
 <script src="../lbm-customer-behaviour-analytics.js?v=1" defer></script>
