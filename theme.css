@@ -166,3 +166,11 @@ html.lbm-light-theme body :is(button,input,select,textarea,a,summary):focus-visi
  outline:2px solid #d4af37!important;
  outline-offset:3px!important;
 }
+
+/* Preserve each button's own foreground palette after text contrast overrides. */
+html.lbm-dark-theme body button *,
+html.lbm-light-theme body button *,
+html.lbm-dark-theme body [role="button"] *,
+html.lbm-light-theme body [role="button"] * {
+ color:inherit!important;
+}
