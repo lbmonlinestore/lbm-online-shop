@@ -735,6 +735,10 @@ body.lbm-light-theme{background:#f7f5ef!important;color:#171717!important}body.l
 body.lbm-light-theme .lbm-greeting-area{background:#fff;color:#171717;border-color:#d4af37}body.lbm-light-theme .lbm-greeting-area p:last-child{color:#555}
 </style>
 
+<style>
+.cart-header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.clear-cart-button{border:1px solid #9b3333;border-radius:6px;padding:9px 12px;background:#211010;color:#f1b6b6;font-size:12px;font-weight:800;cursor:pointer}
+</style>
 <style id="lbm-homepage-findability">
 /* Focused homepage UX refinement: put shopping actions ahead of repeated explanations. */
 .hero-image-section{max-height:330px;overflow:hidden}
@@ -932,9 +936,10 @@ body.lbm-light-theme .lbm-greeting-area{background:#fff;color:#171717;border-col
 
                 <h2>YOUR SHOPPING CART</h2>
 
-                <button id="close-cart" class="close-cart" type="button">
-                    Close ×
-                </button>
+                <div class="cart-header-actions">
+                    <button id="clear-cart-button" class="clear-cart-button" type="button">Clear cart</button>
+                    <button id="close-cart" class="close-cart" type="button">Close ×</button>
+                </div>
 
             </div>
 
@@ -964,15 +969,7 @@ body.lbm-light-theme .lbm-greeting-area{background:#fff;color:#171717;border-col
         </section>
 
         
-                <section class="laybay-promo">
-            <div class="laybay-promo-copy">
-                <p class="section-label">A SMARTER WAY TO SHOP</p>
-                <h2>Get what you love.<br><span>Pay over time.</span></h2>
-                <p>Choose an eligible product and follow its LBM Lay-Bay payment plan. Your selected product and plan details stay clear from the start.</p>
-                <a href="lay-bay/index.html" class="laybay-promo-button">SHOP WITH LAY-BAY <span>→</span></a>
-            </div>
-            <div class="laybay-promo-mark" aria-hidden="true"><span>LBM</span><strong>LAY-BAY</strong><small>YOUR PRODUCT. YOUR PLAN.</small></div>
-        </section>
+                
 
                 
         
