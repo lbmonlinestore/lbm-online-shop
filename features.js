@@ -62,6 +62,17 @@
                 margin-bottom: 12px;
             }
 
+            .lbm-feature-accordion{padding:0;overflow:hidden}
+            .lbm-feature-accordion-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;cursor:pointer;color:#f5f0e3;font-weight:800}
+            .lbm-feature-accordion-summary::-webkit-details-marker{display:none}
+            .lbm-feature-accordion-summary::after{content:"＋";font-size:22px;color:#d4af37;flex:0 0 auto}
+            .lbm-feature-accordion[open]>.lbm-feature-accordion-summary::after{content:"−"}
+            .lbm-feature-accordion-title{font-size:clamp(17px,2.6vw,21px);color:#d4af37}
+            .lbm-feature-accordion-hint{margin-left:auto;color:#bdb7a9;font-size:12px;font-weight:500;text-align:right}
+            .lbm-feature-accordion-content{padding:0 22px 22px}
+            .lbm-feature-accordion-content>p:first-child{margin-top:0}
+            @media(max-width:560px){.lbm-feature-accordion-summary{padding:17px 15px;gap:8px;flex-wrap:wrap}.lbm-feature-accordion-hint{order:3;width:100%;text-align:left;margin:0}.lbm-feature-accordion-content{padding:0 15px 17px}}
+
             .lbm-feature-section p {
                 line-height: 1.7;
             }
@@ -350,14 +361,10 @@
                 </section>
             </div>
 
-            <section class="lbm-feature-section" id="lbm-reviews">
-
-                <h2>⭐ Customer Reviews</h2>
-
-                <p>
-                    Your feedback helps us improve our products
-                    and services.
-                </p>
+            <details class="lbm-feature-section lbm-feature-accordion" id="lbm-reviews">
+                <summary class="lbm-feature-accordion-summary"><span class="lbm-feature-accordion-title">⭐ Customer Reviews</span><span class="lbm-feature-accordion-hint">View reviews and leave feedback</span></summary>
+                <div class="lbm-feature-accordion-content">
+                <p>Your feedback helps us improve our products and services.</p>
 
                 <div id="lbm-reviews-list">
                     <p>Loading customer reviews...</p>
@@ -403,15 +410,13 @@
                     ></div>
 
                 </form>
+                </div>
+            </details>
 
-            </section>
-
-            <section class="lbm-feature-section" id="lbm-return-policy">
-
-                <h2>↩️ Returns & Exchanges</h2>
-
-                <p>
-                    At LBM Online Store, customer satisfaction matters to us.
+            <details class="lbm-feature-section lbm-feature-accordion" id="lbm-return-policy">
+                <summary class="lbm-feature-accordion-summary"><span class="lbm-feature-accordion-title">↩️ Returns &amp; Exchanges</span><span class="lbm-feature-accordion-hint">View the 3-day policy and request process</span></summary>
+                <div class="lbm-feature-accordion-content">
+                <p>At LBM Online Store, customer satisfaction matters to us.
                     Customers may submit a return or exchange request
                     within <strong>3 days after delivery</strong>.
                 </p>
@@ -433,8 +438,8 @@
                 >
                     Submit / Track Return or Exchange
                 </a>
-
-            </section>
+                </div>
+            </details>
         `;
 
         const footer = document.querySelector("footer");

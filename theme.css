@@ -72,9 +72,7 @@ html.lbm-dark-theme body :is(input,textarea)::placeholder{
  color:#bdb7aa!important;opacity:1!important;
 }
 html.lbm-dark-theme body select option{background:#202020;color:#fff}
-html.lbm-dark-theme body :is(button,.btn,.cta,.button){
- color:#17130a;
-}
+html.lbm-dark-theme body :is(.cta,.lbm-feature-button){color:#17130a!important;}
 html.lbm-dark-theme body :is(.error,.form-error,.validation-error,.alert-error,[role="alert"]){
  background:#451f23;color:#ffe0e2;
 }
@@ -103,74 +101,66 @@ html.lbm-light-theme body :is(button,input,select,textarea,a,summary):focus-visi
 }
 
 
-/* =====================================================
-   LBM FINAL CONTRAST GUARANTEE
-   Overrides legacy inline foreground declarations on
-   pages using theme.css. Keep this block last.
-===================================================== */
-html.lbm-dark-theme body :is(h1,h2,h3,h4,h5,h6,.title,.section-title,.page-title,.heading) {
- color:#f2d46e!important;
-}
-html.lbm-dark-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,span,strong,em,b,i,th,td,caption,div:not([class*="icon"]),.description,.subtitle,.muted,.text-muted,.help-text,.form-text,.field-note,.status-message) {
- color:#e5dfd3!important;
-}
-html.lbm-dark-theme body a,
-html.lbm-dark-theme body a:visited {
- color:#f2d46e!important;
-}
-html.lbm-dark-theme body :is(input,select,textarea) {
- color:#ffffff!important;
- background-color:#202020!important;
- border-color:#81775f!important;
-}
-html.lbm-dark-theme body :is(input,textarea)::placeholder {
- color:#c6c0b5!important;
- opacity:1!important;
-}
-html.lbm-dark-theme body select option {
- color:#ffffff!important;background:#202020!important;
-}
-html.lbm-dark-theme body :is(button,.btn,.button,[role="button"]) {
- text-shadow:none;
-}
-html.lbm-dark-theme body :is(.alert,.notice,.message,.error,.success,[role="alert"],[role="status"]) {
- color:#f5f0e3!important;
-}
-html.lbm-light-theme body :is(h1,h2,h3,h4,h5,h6,.title,.section-title,.page-title,.heading) {
- color:#674b12!important;
-}
-html.lbm-light-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,span,strong,em,b,i,th,td,caption,div:not([class*="icon"]),.description,.subtitle,.muted,.text-muted,.help-text,.form-text,.field-note,.status-message) {
- color:#303030!important;
-}
-html.lbm-light-theme body a,
-html.lbm-light-theme body a:visited {
- color:#74520d!important;
-}
-html.lbm-light-theme body :is(input,select,textarea) {
- color:#202020!important;
- background-color:#ffffff!important;
- border-color:#8b857b!important;
-}
-html.lbm-light-theme body :is(input,textarea)::placeholder {
- color:#5e5e5e!important;
- opacity:1!important;
-}
-html.lbm-light-theme body select option {
- color:#202020!important;background:#ffffff!important;
-}
-html.lbm-light-theme body :is(.alert,.notice,.message,.error,.success,[role="alert"],[role="status"]) {
- color:#242424!important;
-}
-html.lbm-dark-theme body :is(button,input,select,textarea,a,summary):focus-visible,
-html.lbm-light-theme body :is(button,input,select,textarea,a,summary):focus-visible {
- outline:2px solid #d4af37!important;
- outline-offset:3px!important;
-}
+/* LBM ACCESSIBLE THEME OVERRIDES — shared public pages.
+   Keep semantic status colours and button foregrounds intact. */
+html.lbm-dark-theme body{background:#080808!important;color:#f5f0e3!important;color-scheme:dark}
+html.lbm-dark-theme body :is(main,section,article,.card,.panel,.lbm-feature-section,.lbm-feature-accordion,.result-details,.product-preview){color:#f5f0e3}
+html.lbm-dark-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,.muted,.text-muted,.help-text,.form-text,.field-note,.description,.subtitle,.status-message,.lbm-feature-date,.lbm-feature-accordion-hint){color:#ddd6c9}
+html.lbm-dark-theme body :is(h1,h2,h3,h4,h5,h6){color:#f2d46e}
+html.lbm-dark-theme body a:not(.btn):not(.cta):not(.button){color:#f2d46e}
+html.lbm-dark-theme body :is(input,select,textarea){background:#202020!important;color:#fff!important;border-color:#81775f!important}
+html.lbm-dark-theme body :is(input,textarea)::placeholder{color:#c6c0b5!important;opacity:1}
+html.lbm-dark-theme body select option{background:#202020;color:#fff}
+html.lbm-dark-theme body :is(.lbm-feature-section,.lbm-review-card,.lbm-announcement-card,.card,.result-details){background:#171717!important;border-color:#514a3a!important}
+html.lbm-dark-theme body .lbm-feature-accordion-summary{color:#f5f0e3!important}
+html.lbm-dark-theme body .lbm-feature-accordion-title{color:#f2d46e!important}
+html.lbm-dark-theme body :is(.policy,.note){background:#302817!important;color:#f5e8c4!important;border-color:#b8962e!important}
+html.lbm-dark-theme body :is(.message.error,.error,[role="alert"]){background:#451f23!important;color:#ffe0e2!important}
+html.lbm-dark-theme body :is(.message.success,.success){background:#173b28!important;color:#dcffe6!important}
+html.lbm-dark-theme body :is(.cta,.lbm-feature-button){color:#17130a!important}
+html.lbm-light-theme body{background:#f7f5ef!important;color:#202020!important;color-scheme:light}
+html.lbm-light-theme body :is(main,section,article,.card,.panel,.lbm-feature-section,.lbm-feature-accordion,.result-details,.product-preview){color:#202020}
+html.lbm-light-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,.muted,.text-muted,.help-text,.form-text,.field-note,.description,.subtitle,.status-message,.lbm-feature-date,.lbm-feature-accordion-hint){color:#4b4b4b}
+html.lbm-light-theme body :is(h1,h2,h3,h4,h5,h6){color:#674b12}
+html.lbm-light-theme body a:not(.btn):not(.cta):not(.button){color:#74520d}
+html.lbm-light-theme body :is(input,select,textarea){background:#fff!important;color:#202020!important;border-color:#8b857b!important}
+html.lbm-light-theme body :is(input,textarea)::placeholder{color:#5e5e5e!important;opacity:1}
+html.lbm-light-theme body select option{background:#fff;color:#202020}
+html.lbm-light-theme body :is(.lbm-feature-section,.lbm-review-card,.lbm-announcement-card,.card,.result-details){background:#fff!important;border-color:#ded8ca!important}
+html.lbm-light-theme body .lbm-feature-accordion-summary{color:#202020!important}
+html.lbm-light-theme body .lbm-feature-accordion-title{color:#674b12!important}
+html.lbm-light-theme body :is(.policy,.note){background:#fff7df!important;color:#4b3b17!important;border-color:#b8962e!important}
+html.lbm-light-theme body :is(.message.error,.error,[role="alert"]){background:#fff0f0!important;color:#8e2020!important}
+html.lbm-light-theme body :is(.message.success,.success){background:#eaf8ee!important;color:#176b32!important}
+html.lbm-light-theme body :is(.cta,.lbm-feature-button){color:#17130a!important}
+html.lbm-dark-theme body :is(button,input,select,textarea,a,summary):focus-visible,html.lbm-light-theme body :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid #d4af37!important;outline-offset:3px!important}
+html.lbm-dark-theme body .assistant-page{background:#080808!important;color:#f5f0e3!important}
+html.lbm-light-theme body .assistant-page{background:#f7f5ef!important;color:#202020!important}
+html.lbm-dark-theme body .assistant-page :is(.chat-card,.chat-messages,.chat-input-area){background:#171717!important;color:#f5f0e3!important}
+html.lbm-light-theme body .assistant-page :is(.chat-card,.chat-messages,.chat-input-area){background:#fff!important;color:#202020!important}
+html.lbm-dark-theme body .assistant-page :is(p,.assistant-subtitle){color:#ddd6c9!important}
+html.lbm-light-theme body .assistant-page :is(p,.assistant-subtitle){color:#4b4b4b!important}
+html.lbm-dark-theme body .assistant-page input,html.lbm-dark-theme body .assistant-page select{background:#202020!important;color:#fff!important}
+html.lbm-light-theme body .assistant-page input,html.lbm-light-theme body .assistant-page select{background:#fff!important;color:#202020!important}
 
-/* Preserve each button's own foreground palette after text contrast overrides. */
-html.lbm-dark-theme body button *,
-html.lbm-light-theme body button *,
-html.lbm-dark-theme body [role="button"] *,
-html.lbm-light-theme body [role="button"] * {
- color:inherit!important;
-}
+/* Specific surfaces for the independently styled guide and returns pages. */
+html.lbm-dark-theme body.lbm-customer-guide-page main>section,html.lbm-dark-theme body.lbm-returns-page main>.card{background:#171717!important;color:#f5f0e3!important;border-color:#514a3a!important}
+html.lbm-light-theme body.lbm-customer-guide-page main>section,html.lbm-light-theme body.lbm-returns-page main>.card{background:#fff!important;color:#202020!important;border-color:#ded8ca!important}
+html.lbm-dark-theme body .intro,html.lbm-dark-theme body .hero{background:#111!important;color:#f5f0e3!important}
+html.lbm-light-theme body .intro,html.lbm-light-theme body .hero{background:#eeeae0!important;color:#202020!important}
+html.lbm-dark-theme body .intro p,html.lbm-dark-theme body .hero p{color:#ddd6c9!important}
+html.lbm-light-theme body .intro p,html.lbm-light-theme body .hero p{color:#4b4b4b!important}
+html.lbm-dark-theme body .contact-card{background:#111!important;color:#f5f0e3!important}
+html.lbm-light-theme body .contact-card{background:#eeeae0!important;color:#202020!important}
+html.lbm-dark-theme body .contact-card h2,html.lbm-light-theme body .contact-card h2{color:#d4af37!important}
+html.lbm-dark-theme body .contact-card a{color:#f2d46e!important}
+html.lbm-light-theme body .contact-card a{color:#74520d!important}
+html.lbm-dark-theme body .payment-card{background:#171717!important;color:#f5f0e3!important}
+html.lbm-light-theme body .payment-card{background:#fff!important;color:#202020!important}
+html.lbm-dark-theme body .payment-card h3{color:#f5f0e3!important}
+html.lbm-light-theme body .payment-card h3{color:#202020!important}
+html.lbm-dark-theme body .payment-card p,html.lbm-dark-theme body .payment-card small{color:#ddd6c9!important}
+html.lbm-light-theme body .payment-card p,html.lbm-light-theme body .payment-card small{color:#4b4b4b!important}
+.lbm-payment-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important}
+.lbm-payment-options .payment-card{min-height:175px;overflow-wrap:anywhere}
+.lbm-payment-options .payment-card small{font-size:11px;font-weight:700}

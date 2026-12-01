@@ -1,11 +1,14 @@
 
-const CACHE_NAME = "lbm-online-store-v5-header-refresh-20261118";
+const CACHE_NAME = "lbm-online-store-v6-theme-payments-20261202";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./style.css",
   "./script.js",
+  "./theme.css",
+  "./bank-transfer.js",
+  "./features.js",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"

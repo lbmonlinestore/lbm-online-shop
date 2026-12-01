@@ -30,7 +30,7 @@ body{background:#080808;color:#f6f1e5}.department-header{background:#080808;bord
 body.lbm-light-theme{background:#f7f5ef;color:#171717}body.lbm-light-theme .department-header{background:#fff}body.lbm-light-theme .department-intro h1{color:#171717}body.lbm-light-theme .department-intro p{color:#555}
 @media(max-width:390px){.department-tools{gap:5px}.department-tools .cart-button{width:32px;height:32px}.department-account a,.department-account button{width:30px;height:32px}.department-brand{font-size:26px}}
 </style>
-  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="theme.css?v=20261202">
 </head>
 <body class="lbm-category-page">
 <header class="department-header">
@@ -62,8 +62,8 @@ body.lbm-light-theme{background:#f7f5ef;color:#171717}body.lbm-light-theme .depa
  if(categorySlug&&window.supabase){const client=window.supabase.createClient("https://toovotqrcsulhgdrcsmn.supabase.co","sb_publishable_aNXeSFItUW9hhq2iJ19tug_fvrvoXbg");client.from("site_settings").select("setting_value").eq("setting_key","store_categories").maybeSingle().then(({data,error})=>{if(error)throw error;const list=JSON.parse(data?.setting_value||"[]");const item=(Array.isArray(list)?list:[]).find(c=>c.slug===categorySlug);if(item)apply(item.name,item.description);}).catch(e=>console.warn("Category details unavailable:",e));}
 })();
 </script>
-<script src="category-storefront.js?v=20261201" defer></script>
-<script src="theme.js"></script>
+<script src="category-storefront.js?v=20261202" defer></script>
+<script src="theme.js?v=20261202-shared-payments"></script>
 <script src="script.js?v=20261118-2"></script>
-<script src="bank-transfer.js?v=20261201-payment-first"></script>
+<script src="bank-transfer.js?v=20261202-payment-options"></script>
 </body></html>
