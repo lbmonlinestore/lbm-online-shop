@@ -106,7 +106,11 @@
 
   function getLayBayPrice(product) {
     const normal = Number(product?.price || 0);
-    const configured = Number(product?.lay_bay_price);
+    // Disabled products have lay_bay_price = NULL by design.
+    // Their database-calculated standard price is the preview used before enabling.
+    const configured = Number(
+      product?.lay_bay_price ?? product?.lay_bay_standard_price
+    );
 
     // The database trigger owns the 22% markup.
     // The admin screen must display the stored price, not recalculate it.
