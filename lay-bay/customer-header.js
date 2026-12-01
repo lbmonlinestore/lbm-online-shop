@@ -31,6 +31,7 @@
   }
   mount.replaceChildren(avatar);
   mount.hidden=false;
+  document.querySelectorAll(".lb-catalogue-actions a[href=\"login.html\"],.lb-catalogue-actions a[href=\"signup.html\"]").forEach(function(link){link.hidden=true;});
   mount.querySelectorAll("a").forEach(a=>a.addEventListener("click",function(){a.setAttribute("aria-label","Opening your Lay-Bay profile settings");}));
  }).catch(function(error){console.warn("Lay-Bay customer avatar could not be loaded:",error);});
 })();
