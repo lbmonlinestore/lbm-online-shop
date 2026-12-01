@@ -18,7 +18,7 @@
   var actions=header.querySelector(".lb-row,.lb-catalogue-actions");
   var button=document.createElement("button");
   button.type="button";button.className="lb-theme-toggle";button.setAttribute("data-lb-theme-toggle","");
-  button.textContent="☀ Light";button.style.marginLeft="auto";
+  button.textContent="☀ Light";button.style.marginLeft="auto";button.style.order="998";
   if(actions){
    if(mount){actions.insertBefore(button,mount);actions.appendChild(mount);}
    else actions.insertBefore(button,actions.lastElementChild||null);
