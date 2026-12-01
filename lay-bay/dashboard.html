@@ -332,9 +332,17 @@
 (function () {
   const method = document.getElementById("paymentMethod");
   const instructions = document.getElementById("paymentInstructions");
-
   if (!method || !instructions) return;
-
+  const paymentConfigPromise=window.getLbmPaymentConfig?window.getLbmPaymentConfig():Promise.resolve(window.LBM_PAYMENT_DEFAULTS||{});
+  paymentConfigPromise.then(function(cfg){
+    window._lbmDashboardPaymentConfig=cfg;
+    method.innerHTML='<option value="">Choose method</option>';
+    if(cfg.cash?.enabled!==false)method.add(new Option("Physical Cash","Cash"));
+    if(cfg.mtn?.enabled)method.add(new Option("MTN Mobile Money","MTN Mobile Money"));
+    if(cfg.airtel?.enabled)method.add(new Option("Airtel Money","Airtel Money"));
+    if(cfg.zamtel?.enabled)method.add(new Option("Zamtel Kwacha","Zamtel Kwacha"));
+    if(cfg.bank?.enabled)method.add(new Option("Bank Transfer","Bank Transfer"));
+  });
   method.addEventListener("change", function () {
     const selected = method.value;
 
@@ -350,9 +358,9 @@
       heading.textContent = "LBM MTN MoMo Receiving Account";
       const number = document.createElement("p");
       number.className = "receiving-number";
-      number.textContent = "+260 969 034 955";
+      number.textContent = window._lbmDashboardPaymentConfig?.mtn?.number || "+260 969 034 955";
       const account = document.createElement("p");
-      account.textContent = "Account name: Bernard Mwansa";
+      account.textContent = "Account name: "+(window._lbmDashboardPaymentConfig?.mtn?.name || "Bernard Mwansa");
       const warning = document.createElement("p");
       warning.className = "payment-warning";
       warning.textContent = "Use the exact amount due. Your Lay-Bay deposit remains pending until LBM verifies the actual transaction. A reference or screenshot alone is not proof of payment.";
@@ -363,21 +371,23 @@
       heading.textContent = "LBM Airtel Money Receiving Accounts";
       const first = document.createElement("p");
       first.className = "receiving-number";
-      first.textContent = "+260 975 004 041 — Bernard Mwansa";
+      first.textContent = (window._lbmDashboardPaymentConfig?.airtel?.recipients?.[0]?.number || "+260 975 004 041")+" — "+(window._lbmDashboardPaymentConfig?.airtel?.recipients?.[0]?.name || "Bernard Mwansa");
       const second = document.createElement("p");
       second.className = "receiving-number";
-      second.textContent = "+260 571 662 060 — Langson Malama";
+      second.textContent = (window._lbmDashboardPaymentConfig?.airtel?.recipients?.[1]?.number || "+260 571 662 060")+" — "+(window._lbmDashboardPaymentConfig?.airtel?.recipients?.[1]?.name || "Langson Malama");
       const warning = document.createElement("p");
       warning.className = "payment-warning";
       warning.textContent = "Use either listed recipient and the exact amount due. Your Lay-Bay deposit remains pending until LBM verifies the actual transaction. A reference or screenshot alone is not proof of payment.";
       instructions.append(heading, first, second, warning);
     } else {
+      const cfg=window._lbmDashboardPaymentConfig||{};
       const heading = document.createElement("h3");
       heading.textContent = selected + " Payment Instructions";
-
       const message = document.createElement("p");
-      message.textContent =
-        "Please obtain the correct LBM receiving-account details for this payment method before sending money. Do not send payment to an unconfirmed number or account.";
+      if(selected==="Cash")message.textContent="Physical cash must be handed to LBM and confirmed by an administrator before the deposit is approved.";
+      else if(selected==="Zamtel Kwacha")message.textContent="Zamtel recipient: "+(cfg.zamtel?.recipient||"Details not supplied.");
+      else if(selected==="Bank Transfer")message.textContent="Bank: "+[cfg.bank?.bankName,cfg.bank?.accountName,cfg.bank?.accountNumber,cfg.bank?.branch].filter(Boolean).join(" · ");
+      else message.textContent="Please obtain confirmed LBM receiving details before sending money.";
 
       const warning = document.createElement("p");
       warning.className = "payment-warning";
