@@ -1396,6 +1396,14 @@ function updateCart() {
 
                         </div>
 
+                        <button
+                            type="button"
+                            data-action="remove"
+                            data-key="${escapeHTML(item.cartKey)}"
+                            aria-label="Remove ${escapeHTML(item.name)} from cart"
+                            style="margin-top:8px;padding:7px 10px;border:1px solid #8b3030;border-radius:5px;background:#241010;color:#f2b4b4;font-size:11px;font-weight:700;cursor:pointer;"
+                        >Remove item</button>
+
                     </div>
 
                     <strong>
@@ -1496,9 +1504,14 @@ function createImagePreview() {
                 </p>
                 <p id="lbm-preview-selected-count"
                     class="lbm-preview-selected-count">0 pictures selected</p>
-                <button type="button" id="lbm-preview-add-selected" disabled>
-                    ADD SELECTED PICTURES TO CART
-                </button>
+                <div class="lbm-preview-selection-actions">
+                    <button type="button" id="lbm-preview-cancel-selection">
+                        CANCEL SELECTION
+                    </button>
+                    <button type="button" id="lbm-preview-add-selected" disabled>
+                        ADD SELECTED PICTURES TO CART
+                    </button>
+                </div>
             </div>
 
         </div>
@@ -1540,6 +1553,15 @@ function createImagePreview() {
             if (!Number.isInteger(imageIndex)) return;
 
             togglePictureSelection(imageIndex);
+        });
+
+    document.getElementById("lbm-preview-cancel-selection")
+        .addEventListener("click", () => {
+            if (previewProductId) {
+                selectedPreviewImages.delete(previewProductId);
+                selectedPictureOptions.delete(previewProductId);
+            }
+            closeImagePreview();
         });
 
     document.getElementById("lbm-preview-add-selected")
@@ -3123,6 +3145,14 @@ document.addEventListener("click", function(event) {
     else if (action === "decrease") {
 
         changeCartLineQuantity(key, -1);
+
+    }
+
+    else if (action === "remove") {
+
+        cart = cart.filter(item => item.cartKey !== key);
+        saveCart();
+        updateCart();
 
     }
 
