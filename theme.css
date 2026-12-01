@@ -53,7 +53,7 @@ body.lbm-dark-theme .department-intro h1,body.lbm-dark-theme .payment-card h3,bo
 html.lbm-dark-theme,body.lbm-dark-theme{
  color-scheme:dark!important;background:#080808!important;color:#f5f0e3!important;
 }
-html.lbm-dark-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,span,.muted,.text-muted,.help-text,.form-text,.field-note,.description,.subtitle,.status-message){
+html.lbm-dark-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,.muted,.text-muted,.help-text,.form-text,.field-note,.description,.subtitle,.status-message){
  color:#ddd6c9;
 }
 html.lbm-dark-theme body :is(h1,h2,h3,h4,h5,h6){
@@ -88,7 +88,7 @@ html.lbm-dark-theme body :is(th,td,hr){border-color:#514a3a}
 html.lbm-light-theme,body.lbm-light-theme{
  color-scheme:light!important;background:#f7f5ef!important;color:#202020!important;
 }
-html.lbm-light-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,span,.muted,.text-muted,.help-text,.form-text,.field-note,.description,.subtitle,.status-message){
+html.lbm-light-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,.muted,.text-muted,.help-text,.form-text,.field-note,.description,.subtitle,.status-message){
  color:#4b4b4b;
 }
 html.lbm-light-theme body :is(h1,h2,h3,h4,h5,h6){color:#755817!important}
