@@ -52,7 +52,7 @@ body.image-viewer-open{overflow:hidden}
 <div id="loginMessage" class="message hidden"></div></section>
 <main id="dashboard" class="hidden"><div id="mainMessage" class="message hidden"></div>
 <div class="tabs" id="mainTabs">
-<button class="active" data-tab="overview">Overview</button><button data-tab="websiteAnalytics">Website Analytics</button><button data-tab="products">Manage Products</button><button data-tab="orders">Manage Orders</button><button data-tab="reviews">Customer Reviews</button><button data-tab="announcements">Announcements</button><button data-tab="background">Manage Background</button><button data-tab="social">Manage Social Media</button>
+<button class="active" data-tab="overview">Overview</button><button data-tab="websiteAnalytics">Website Analytics</button><button data-tab="products">Manage Products</button><button type="button" data-tab="categories">Manage Categories</button><button data-tab="orders">Manage Orders</button><button data-tab="reviews">Customer Reviews</button><button data-tab="announcements">Announcements</button><button data-tab="background">Manage Background</button><button data-tab="social">Manage Social Media</button>
 </div>
 <section id="overviewTab" class="tab-content"><div class="panel"><h2>Shop Analytics</h2><div class="stats">
 <div class="stat"><p>Total Products</p><strong id="totalProducts">0</strong></div><div class="stat"><p>Total Orders</p><strong id="totalOrders">0</strong></div><div class="stat"><p>Total Sales</p><strong id="totalSales">K0.00</strong></div><div class="stat"><p>Pending Orders</p><strong id="pendingOrders">0</strong></div></div><br><button id="refreshAnalytics">Refresh Analytics</button></div>
@@ -94,6 +94,20 @@ body.image-viewer-open{overflow:hidden}
 <button id="saveButton" type="submit" style="width:100%">Save Product</button><button type="button" id="cancelEdit" class="secondary hidden" style="width:100%;margin-top:8px">Cancel Editing</button></form><div id="productMessage" class="message hidden"></div></div>
 <div class="panel"><h2>Product Instructions</h2><p style="line-height:1.8;font-size:14px">1. Enter product details.<br><br>2. Choose Custom Sizes if the product has sizes, or No Sizes if it does not.<br><br>3. Enter one size or colour per line. You may use any text and punctuation.<br><br>4. Select photographs from your phone Gallery.<br><br>5. Press Save Product.<br><br>6. Photographs upload to Supabase Storage.<br><br>7. The product is saved to the shop database.</p><br><p class="small">When editing, existing photographs are retained unless removed. To add, edit or delete a size or colour, add, change or remove its line.</p></div></div>
 <div class="panel"><h2>All Products</h2><button id="refreshProducts" class="secondary">Refresh Products</button><div id="productList" class="empty">Loading products...</div></div></section>
+<section id="categoriesTab" class="tab-content hidden">
+<div class="grid"><div class="panel"><h2 id="categoryFormHeading">Add Store Category</h2>
+<form id="categoryForm"><input type="hidden" id="categoryId">
+<label>Category Name</label><input id="categoryName" required maxlength="60" placeholder="e.g. Men's Clothing">
+<label>Short Description</label><textarea id="categoryDescription" rows="3" maxlength="180" placeholder="Short description shown below the category name"></textarea>
+<label>Category Representative Picture</label><input id="categoryImageFile" type="file" accept="image/jpeg,image/png,image/webp">
+<p class="upload-note">JPG, PNG or WEBP. Maximum 5 MB. Existing picture remains unless replaced or removed.</p>
+<img id="categoryImagePreview" class="preview" alt="Category image preview" style="display:none">
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="categoryRemoveImage" style="width:auto"> Remove current category picture</label>
+<div id="categoryMessage" class="message hidden" role="status"></div>
+<button id="saveCategory" class="success" type="submit" style="width:100%">Save Category</button>
+<button id="cancelCategoryEdit" class="secondary hidden" type="button" style="width:100%;margin-top:8px">Cancel Editing</button></form></div>
+<div class="panel"><h2>Category Management</h2><p class="small">Add, rename, describe, replace pictures or delete categories. Products assigned to a category must be reassigned before that category can be deleted.</p>
+<button id="refreshCategories" type="button" class="secondary">Refresh Categories</button><div id="categoryList" class="empty">Loading categories...</div></div></div></section>
 <section id="ordersTab" class="tab-content hidden"><div class="panel"><h2>Customer Orders</h2><button id="refreshOrders" class="secondary">Refresh Orders</button><div id="ordersList" class="empty">Loading orders...</div></div></section>
 <section id="reviewsTab" class="tab-content hidden"><div class="panel"><h2>Customer Reviews Management</h2><p class="small">Review submissions before they appear publicly. Only approved reviews are visible to customers.</p>
 <div class="tabs filter-tabs"><button type="button" class="active" data-review-filter="Pending">Pending</button><button type="button" data-review-filter="Approved">Approved</button><button type="button" data-review-filter="Rejected">Rejected</button><button type="button" data-review-filter="All">All Reviews</button></div>
@@ -140,7 +154,7 @@ async function enterDashboard(user){
  try{await checkAdmin(user);}
  catch(error){currentUser=null;dashboard.classList.add("hidden");loginSection.classList.remove("hidden");$("logoutButton").classList.add("hidden");await db.auth.signOut();showMessage(loginMessage,error.message,"error");return;}
  currentUser=user;loginSection.classList.add("hidden");dashboard.classList.remove("hidden");$("logoutButton").classList.remove("hidden");hideMessage(loginMessage);
- const tasks=[["products",loadProducts],["orders",loadOrders],["background",loadBackground],["homepage hero photo",loadHeroImage],["social links",loadSocialLinks]];
+ const tasks=[["products",loadProducts],["orders",loadOrders],["background",loadBackground],["homepage hero photo",loadHeroImage],["social links",loadSocialLinks],["store categories",loadStoreCategories]];
  const results=await Promise.allSettled(tasks.map(([,fn])=>fn()));
  const failed=results.map((r,i)=>r.status==="rejected"?tasks[i][0]+": "+(r.reason?.message||r.reason):null).filter(Boolean);
  if(failed.length)showMessage(mainMessage,"You are signed in, but some dashboard information could not load: "+failed.join(" | "),"error");
@@ -152,7 +166,7 @@ db.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT"){currentUser=null;dash
 restoreSession();
 
 /* SECTION 3 — TABS */
-function activateTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab-content").forEach(s=>s.classList.toggle("hidden",s.id!==name+"Tab"));if(name==="reviews")loadAdminReviews();if(name==="announcements")loadAdminAnnouncements();if(name==="returns")loadReturns();if(name==="websiteAnalytics"&&window.loadLbmWebsiteAnalytics)window.loadLbmWebsiteAnalytics();}
+function activateTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab-content").forEach(s=>s.classList.toggle("hidden",s.id!==name+"Tab"));if(name==="categories")loadStoreCategories().catch(e=>showMessage(mainMessage,e.message,"error"));if(name==="reviews")loadAdminReviews();if(name==="announcements")loadAdminAnnouncements();if(name==="returns")loadReturns();if(name==="websiteAnalytics"&&window.loadLbmWebsiteAnalytics)window.loadLbmWebsiteAnalytics();}
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>activateTab(b.dataset.tab)));
 
 /* SECTION 4 — PRODUCT IMAGE HELPERS */
@@ -482,6 +496,43 @@ table("lbmBDaily",["Date","Visitors","Page views"],(d.daily||[]).map(x=>[x.date,
 }catch(e){console.error("LBM behaviour analytics:",e);message("Could not load behaviour analytics: "+e.message,true);}finally{refresh.disabled=false;refresh.textContent="Refresh Behaviour";}}
 refresh.addEventListener("click",load);period.addEventListener("change",load);window.loadLbmBehaviourAnalytics=load;const old=window.loadLbmWebsiteAnalytics;window.loadLbmWebsiteAnalytics=async function(){if(old)await old();await load();};
 })();
+
+
+/* CATEGORY MANAGEMENT — category settings are stored in site_settings. */
+let storeCategories = [];
+let categoryImageFile = null;
+const categoryForm = $("categoryForm");
+const categoryImageInput = $("categoryImageFile");
+const categoryImagePreview = $("categoryImagePreview");
+function categorySlug(value){return String(value||"").trim().toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+function categoryImagePath(url){try{const p=new URL(url),m="/storage/v1/object/public/product-images/";const i=p.pathname.indexOf(m);return i>=0?decodeURIComponent(p.pathname.slice(i+m.length)):null;}catch(_){return null;}}
+async function removeCategoryImage(url){const path=categoryImagePath(url);if(!path||!path.startsWith("categories/"))return;const {error}=await db.storage.from(BUCKET).remove([path]);if(error)throw error;}
+async function loadStoreCategories(){
+ const {data,error}=await db.from("site_settings").select("setting_value").eq("setting_key","store_categories").maybeSingle();if(error)throw error;
+ let parsed=[];try{parsed=JSON.parse(data?.setting_value||"[]");}catch(_){}storeCategories=Array.isArray(parsed)?parsed:[];
+ const select=$("productCategory");if(select){const selected=select.value;select.innerHTML='<option value="">Select category</option>'+storeCategories.map(c=>'<option value="'+escapeHTML(c.name)+'">'+escapeHTML(c.name)+'</option>').join("");if(storeCategories.some(c=>c.name===selected))select.value=selected;}
+ renderStoreCategories();
+}
+function renderStoreCategories(){
+ const box=$("categoryList");if(!box)return;if(!storeCategories.length){box.textContent="No categories have been created yet.";return;}box.innerHTML="";
+ storeCategories.forEach(category=>{const row=document.createElement("div");row.className="product";const img=document.createElement("img");img.alt=category.name+" category";img.src=category.image_url||"";if(!category.image_url)img.style.display="none";img.onerror=()=>img.style.display="none";
+ const info=document.createElement("div");info.className="product-info";const title=document.createElement("strong");title.textContent=category.name;const desc=document.createElement("p");desc.textContent=category.description||"No description";const meta=document.createElement("p");meta.className="small";meta.textContent=(category.product_count||0)+" assigned product(s)";
+ const actions=document.createElement("div");actions.className="actions";const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.onclick=()=>editStoreCategory(category.id);const del=document.createElement("button");del.type="button";del.textContent="Delete";del.className="danger";del.onclick=()=>deleteStoreCategory(category.id);actions.append(edit,del);info.append(title,desc,meta,actions);row.append(img,info);box.append(row);});
+}
+async function saveStoreCategories(){const {error}=await db.from("site_settings").upsert({setting_key:"store_categories",setting_value:JSON.stringify(storeCategories),updated_by:currentUser?.id||null},{onConflict:"setting_key"});if(error)throw error;await loadStoreCategories();}
+function resetCategoryForm(){categoryForm.reset();$("categoryId").value="";$("categoryFormHeading").textContent="Add Store Category";$("saveCategory").textContent="Save Category";$("cancelCategoryEdit").classList.add("hidden");categoryImageFile=null;categoryImagePreview.style.display="none";categoryImagePreview.removeAttribute("src");hideMessage($("categoryMessage"));}
+function editStoreCategory(id){const c=storeCategories.find(x=>x.id===id);if(!c)return;$("categoryId").value=c.id;$("categoryName").value=c.name;$("categoryDescription").value=c.description||"";$("categoryFormHeading").textContent="Edit Category";$("saveCategory").textContent="Update Category";$("cancelCategoryEdit").classList.remove("hidden");$("categoryRemoveImage").checked=false;categoryImageFile=null;categoryImageInput.value="";if(c.image_url){categoryImagePreview.src=c.image_url;categoryImagePreview.style.display="block";}else{categoryImagePreview.removeAttribute("src");categoryImagePreview.style.display="none";}$("categoryForm").scrollIntoView({behavior:"smooth",block:"start"});}
+categoryImageInput?.addEventListener("change",()=>{const file=categoryImageInput.files?.[0]||null;if(!file){categoryImageFile=null;return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){showMessage($("categoryMessage"),"Choose JPG, PNG or WEBP up to 5 MB.","error");categoryImageInput.value="";return;}categoryImageFile=file;categoryImagePreview.src=URL.createObjectURL(file);categoryImagePreview.style.display="block";});
+categoryForm?.addEventListener("submit",async event=>{event.preventDefault();const button=$("saveCategory");button.disabled=true;button.textContent="Saving...";try{
+ const id=$("categoryId").value||crypto.randomUUID(),name=$("categoryName").value.trim(),description=$("categoryDescription").value.trim();if(!name)throw new Error("Enter a category name.");if(storeCategories.some(c=>c.id!==id&&c.name.toLowerCase()===name.toLowerCase()))throw new Error("A category with that name already exists.");
+ const old=storeCategories.find(c=>c.id===id);let imageUrl=$("categoryRemoveImage").checked?null:(old?.image_url||null);
+ if(categoryImageFile){const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[categoryImageFile.type];const path="categories/"+categorySlug(name)+"-"+Date.now()+"."+ext;const up=await db.storage.from(BUCKET).upload(path,categoryImageFile,{upsert:false,contentType:categoryImageFile.type,cacheControl:"3600"});if(up.error)throw up.error;imageUrl=db.storage.from(BUCKET).getPublicUrl(up.data.path).data.publicUrl;}
+ const updated={id,name,slug:categorySlug(name),description,image_url:imageUrl,product_count:old?.product_count||0};if(old)storeCategories=storeCategories.map(c=>c.id===id?updated:c);else storeCategories.push(updated);
+ await saveStoreCategories();if(old?.image_url&&old.image_url!==imageUrl)await removeCategoryImage(old.image_url);resetCategoryForm();showMessage(mainMessage,"Category saved successfully.","success");
+ }catch(error){showMessage($("categoryMessage"),error.message||"Could not save category.","error");}finally{button.disabled=false;button.textContent=$("categoryId").value?"Update Category":"Save Category";}});
+$("cancelCategoryEdit")?.addEventListener("click",resetCategoryForm);
+$("refreshCategories")?.addEventListener("click",()=>loadStoreCategories().catch(e=>showMessage(mainMessage,e.message,"error")));
+async function deleteStoreCategory(id){const c=storeCategories.find(x=>x.id===id);if(!c)return;const {count,error}=await db.from("products").select("id",{count:"exact",head:true}).eq("category",c.name);if(error){showMessage(mainMessage,error.message,"error");return;}if(count>0){alert("This category still has "+count+" product(s). Reassign those products before deleting it.");return;}if(!confirm("Delete category '"+c.name+"'?"))return;try{storeCategories=storeCategories.filter(x=>x.id!==id);await saveStoreCategories();if(c.image_url)await removeCategoryImage(c.image_url);showMessage(mainMessage,"Category deleted.","success");}catch(error){showMessage(mainMessage,error.message,"error");}}
 
 /* END OF ADMIN DASHBOARD */
 </script>
