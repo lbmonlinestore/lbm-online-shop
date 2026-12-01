@@ -959,7 +959,20 @@ html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!imp
 
                 
         
-        <section class="lbm-customer-guide-strip" aria-label="Customer information">
+        <section class="payment-section" id="payment-methods" aria-labelledby="payment-methods-title">
+  <h2 id="payment-methods-title">PAYMENT METHODS</h2>
+  <p class="payment-intro">Choose from LBM's listed payment methods. Electronic payment confirmation remains subject to secure provider verification.</p>
+  <div class="payment-methods lbm-payment-options">
+    <article class="payment-card mtn-card"><h3>MTN MoMo</h3><p><strong>+260 969 034 955</strong></p><p>Account name: Bernard Mwansa</p><small>Order payment verification pending</small></article>
+    <article class="payment-card airtel-card"><h3>Airtel Money</h3><p><strong>+260 975 004 041</strong></p><p>Account name: Bernard Mwansa</p><p><strong>+260 571 662 060</strong></p><p>Account name: Langson Malama</p><small>Order payment verification pending</small></article>
+    <article class="payment-card zamtel-card"><h3>Zamtel Kwacha</h3><p>Recipient details to be supplied</p><small>Not yet enabled</small></article>
+    <article class="payment-card"><h3>Bank Transfer</h3><p>Bank account details to be supplied</p><small>Not yet enabled</small></article>
+    <article class="payment-card"><h3>Physical Cash</h3><p>Cash on delivery / agreed collection</p><small>LBM confirms actual receipt</small></article>
+  </div>
+  <p class="payment-note">Never treat a payment screenshot, SMS or customer-entered reference alone as proof of payment. Do not send money to any recipient not listed here without confirming directly with LBM.</p>
+</section>
+
+<section class="lbm-customer-guide-strip" aria-label="Customer information">
   <a href="customer-guide.html">Need ordering, payment, delivery or Lay-Bay information? Open the Customer Guide →</a>
 </section>
 
@@ -1130,9 +1143,9 @@ html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!imp
     }).catch(error=>console.warn("LBM hero image setting could not load:",error));
 })();
 </script>
-    <script src="script.js?v=20261118-header-refresh"></script>
-    <script src="bank-transfer.js?v=20261202-payment-options"></script>
-    <script src="features.js?v=20261118-header-refresh"></script>
+    <script src="script.js?v=20261202-theme"></script>
+    <script src="bank-transfer.js?v=20261202-payment-options-2"></script>
+    <script src="features.js?v=20261202-accordions"></script>
 
     <script>
         if ("serviceWorker" in navigator) {
