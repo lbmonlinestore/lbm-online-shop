@@ -7,6 +7,7 @@
   var mode=value==="light"?"light":"dark";
   document.documentElement.classList.toggle("lbm-light-theme",mode==="light");
   document.documentElement.classList.toggle("lbm-dark-theme",mode==="dark");
+  document.documentElement.style.colorScheme=mode;
   if(document.body){
    document.body.classList.toggle("lbm-light-theme",mode==="light");
    document.body.classList.toggle("lbm-dark-theme",mode==="dark");
