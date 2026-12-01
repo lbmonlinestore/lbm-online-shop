@@ -1,0 +1,45 @@
+/* LBM public storefront theme layer. Admin dashboard intentionally excluded. */
+:root{--lbm-page:#080808;--lbm-surface:#151515;--lbm-surface-2:#211e17;--lbm-ink:#f5f0e3;--lbm-muted:#bdb7a9;--lbm-line:rgba(212,175,55,.3);--lbm-gold:#D4AF37}
+body{transition:background-color .2s ease,color .2s ease}
+.lbm-theme-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 13px;border:1px solid var(--lbm-gold);border-radius:22px;background:transparent;color:var(--lbm-gold);font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
+.lbm-theme-toggle:focus-visible{outline:2px solid var(--lbm-gold);outline-offset:3px}
+body.lbm-light-theme{background:#f7f5ef!important;color:#202020!important;color-scheme:light}
+body.lbm-light-theme header,body.lbm-light-theme .topbar,body.lbm-light-theme .site-header-stack .topbar,body.lbm-light-theme .department-header{background:#fff!important;color:#202020!important;border-color:#e8dfc8!important}
+body.lbm-light-theme header a,body.lbm-light-theme .topbar a,body.lbm-light-theme nav a{color:#80621d}
+body.lbm-light-theme .site-header-stack .topbar .brand,body.lbm-light-theme .department-brand{color:#9b7723!important}
+body.lbm-light-theme .site-header-stack .topbar .brand span{color:#555!important}
+body.lbm-light-theme .lbm-header-tools-row .lbm-search-box,body.lbm-light-theme .lbm-search-box,body.lbm-light-theme .department-tools .lbm-search-box{background:#fff!important;border-color:#d8c58e!important}
+body.lbm-light-theme #lbm-product-search,body.lbm-light-theme .lbm-header-search #lbm-product-search{color:#222!important}
+body.lbm-light-theme #lbm-product-search::placeholder{color:#777!important}
+body.lbm-light-theme .lbm-clear-search,body.lbm-light-theme #lbm-clear-search{background:#eee!important;color:#333!important}
+body.lbm-light-theme .hero-fresh,body.lbm-light-theme .hero-image-section{background:#fff!important;color:#202020!important}
+body.lbm-light-theme .hero-fresh h1,body.lbm-light-theme .hero-fresh h1 span,body.lbm-light-theme .hero-fresh .hero-description{color:#202020!important}
+body.lbm-light-theme .hero-fresh .hero-label{color:#98731d!important}
+body.lbm-light-theme .lbm-greeting-area,body.lbm-light-theme .lbm-welcome-guide,body.lbm-light-theme .collection-heading,body.lbm-light-theme .products,body.lbm-light-theme .home-section-heading{color:#202020!important}
+body.lbm-light-theme .lbm-greeting-area{background:#fff!important;border-color:#e6dcc0!important}
+body.lbm-light-theme .lbm-greeting-area p:last-child{color:#555!important}
+body.lbm-light-theme .payment-section,body.lbm-light-theme .home-categories,body.lbm-light-theme .lbm-quick-filters,body.lbm-light-theme .laybay-promo,body.lbm-light-theme .contact,body.lbm-light-theme .department-products{background:#f2f0e9!important;color:#202020!important}
+body.lbm-light-theme .payment-card,body.lbm-light-theme .product-card,body.lbm-light-theme .category-card,body.lbm-light-theme .filter-card,body.lbm-light-theme .department-products .product-card,body.lbm-light-theme .cart-section,body.lbm-light-theme .modal-content,body.lbm-light-theme .lbm-search-results,body.lbm-light-theme .search-results{background:#fff!important;color:#202020!important;border-color:#e6dfce!important}
+body.lbm-light-theme .payment-card h3,body.lbm-light-theme .product-card h2,body.lbm-light-theme .product-card h3,body.lbm-light-theme .department-intro h1{color:#202020!important}
+body.lbm-light-theme .payment-card p,body.lbm-light-theme .department-intro p,body.lbm-light-theme .product-card p{color:#666!important}
+body.lbm-light-theme .department-intro .eyebrow{color:#98731d!important}
+body.lbm-light-theme .department-menu a{background:#fff!important;border-color:#e3d7b8!important;color:#80621d!important}
+body.lbm-light-theme input,body.lbm-light-theme select,body.lbm-light-theme textarea{background:#fff!important;color:#202020!important;border-color:#d8d2c5!important}
+body.lbm-light-theme input::placeholder,body.lbm-light-theme textarea::placeholder{color:#888!important}
+body.lbm-light-theme .lbm-customer-guide-strip{background:#f2f0e9!important;border-color:#e6dcc0!important}
+body.lbm-light-theme .lbm-customer-guide-strip a{color:#604914!important}
+body.lbm-light-theme footer,body.lbm-light-theme .footer{background:#eeeae0!important;color:#666!important;border-color:#e2dac9!important}
+body.lbm-light-theme footer a,body.lbm-light-theme .footer a{color:#80621d!important}
+body.lbm-light-theme .department-theme,body.lbm-light-theme .lbm-theme-toggle{background:#fff!important;color:#80621d!important}
+body.lbm-light-theme .cart-button{background:#d4af37!important;color:#171717!important}
+body.lbm-light-theme .department-account a,body.lbm-light-theme .department-account button{background:#fff!important;color:#80621d!important}
+body.lbm-light-theme .lbm-assistant-panel{background:#fff!important;color:#202020!important}
+body.lbm-light-theme .lbm-assistant-restore{background:#fff!important;color:#80621d!important}
+body.lbm-dark-theme{background:#080808!important;color:#f5f0e3!important;color-scheme:dark}
+body.lbm-dark-theme header,body.lbm-dark-theme .topbar,body.lbm-dark-theme .department-header{background:#080808!important;color:#f5f0e3!important;border-color:rgba(212,175,55,.35)!important}
+body.lbm-dark-theme .hero-fresh,body.lbm-dark-theme .payment-section,body.lbm-dark-theme .home-categories,body.lbm-dark-theme .lbm-quick-filters,body.lbm-dark-theme .laybay-promo,body.lbm-dark-theme .contact,body.lbm-dark-theme .department-products{background:#101010!important;color:#f5f0e3!important}
+body.lbm-dark-theme .product-card,body.lbm-dark-theme .category-card,body.lbm-dark-theme .payment-card,body.lbm-dark-theme .cart-section,body.lbm-dark-theme .modal-content{background:#171717!important;color:#f5f0e3!important;border-color:rgba(212,175,55,.25)!important}
+body.lbm-dark-theme input,body.lbm-dark-theme select,body.lbm-dark-theme textarea{background:#111!important;color:#fff!important;border-color:#51431d!important}
+body.lbm-dark-theme footer,body.lbm-dark-theme .footer{background:#080808!important;color:#aaa!important}
+body.lbm-dark-theme .department-intro h1,body.lbm-dark-theme .payment-card h3,body.lbm-dark-theme .product-card h2,body.lbm-dark-theme .product-card h3{color:#f5f0e3!important}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
