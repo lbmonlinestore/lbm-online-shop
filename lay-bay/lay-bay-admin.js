@@ -1093,7 +1093,7 @@
                     type="button"
                     data-lb-approve="${lbEscape(deposit.id)}"
                   >
-                    Approve deposit
+                    ${String(deposit.payment_method || "").toLowerCase() === "cash" ? "Confirm Cash Received & Approve" : "Approve Deposit"}
                   </button>
 
                   <button
@@ -1167,8 +1167,12 @@
       }
     }
 
+    const selectedDeposit = layBayDeposits.find(d => String(d.id) === String(depositId));
+    const isCash = String(selectedDeposit?.payment_method || "").toLowerCase() === "cash";
     const confirmation = decision === "approve"
-      ? "Approve this deposit? The customer's Lay-Bay ledger will be credited."
+      ? (isCash
+          ? "Confirm that the physical cash amount of " + lbMoney(selectedDeposit.amount, selectedDeposit.currency) + " has actually been received. Only confirm if the money is physically in LBM's possession. The customer's Lay-Bay ledger will then be credited."
+          : "Approve this deposit only after verifying the transaction against the actual payment records. The customer's Lay-Bay ledger will be credited.")
       : "Reject this deposit?";
 
     if (!confirm(confirmation)) return;
