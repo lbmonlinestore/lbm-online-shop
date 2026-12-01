@@ -174,10 +174,14 @@ let layBaySelectionCart = [];
   // =======================================================
 
   function productPrice(product) {
-    const normal = Number(product.price);
-    const layBay = Number(product.lay_bay_price);
+    const normal = Number(product?.price);
+    // The database trigger calculates the 22% standard price.
+    // Use that stored value when lay_bay_price is null; never add 22% in the browser.
+    const storedPrice = product?.lay_bay_price ?? product?.lay_bay_standard_price;
+    const layBay = Number(storedPrice);
 
     if (
+      product?.lay_bay_enabled !== true ||
       !Number.isFinite(normal) ||
       normal <= 0 ||
       !Number.isFinite(layBay) ||
@@ -1317,6 +1321,13 @@ let layBaySelectionCart = [];
       "lb-gallery-selection-message"
     );
 
+    const cancelButton = createElement(
+      "button",
+      "lb-gallery-cancel",
+      "Cancel Selection"
+    );
+    cancelButton.type = "button";
+
     const addButton = createElement(
       "button",
       "",
@@ -1329,6 +1340,7 @@ let layBaySelectionCart = [];
       selectionHeading,
       selectionNote,
       pictureOptions,
+      cancelButton,
       addButton,
       selectionMessage
     );
@@ -1370,6 +1382,12 @@ let layBaySelectionCart = [];
       "click",
       closeProductGallery
     );
+
+    cancelButton.addEventListener("click", () => {
+      gallerySelectedImageIndexes = [];
+      galleryImageOptions = {};
+      closeProductGallery();
+    });
 
     previous.addEventListener("click", () =>
       showGalleryImage(galleryIndex - 1)
@@ -2705,6 +2723,12 @@ let layBaySelectionCart = [];
     // the product catalogue container.
     document.body.appendChild(section);
 
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && section.classList.contains("open")) {
+        closeSelectionBasket();
+      }
+    });
+
     return section;
   }
 
@@ -2715,6 +2739,7 @@ let layBaySelectionCart = [];
     // Match the main shop cart exactly: opening the cart itself creates
     // the dimmed viewport overlay; no scrolling or Back action is needed.
     section.classList.add("open");
+    section.setAttribute("aria-hidden", "false");
     backdrop?.classList.add("open");
 
     section.style.position = "fixed";
@@ -2748,8 +2773,19 @@ let layBaySelectionCart = [];
     section.scrollTop = 0;
   }
   function closeSelectionBasket() {
-    $("layBaySelectionBasket")?.classList.remove("open");
-    $("layBayBasketBackdrop")?.classList.remove("open");
+    const section = $("layBaySelectionBasket");
+    const backdrop = $("layBayBasketBackdrop");
+
+    if (section) {
+      section.classList.remove("open");
+      // openSelectionBasket sets display:block inline; remove it explicitly
+      // or the drawer remains visible after its close/cancel control is tapped.
+      section.style.display = "none";
+      section.setAttribute("aria-hidden", "true");
+      section.removeAttribute("aria-modal");
+    }
+
+    backdrop?.classList.remove("open");
     document.body.style.overflow = "";
   }
 
@@ -3155,10 +3191,12 @@ let layBaySelectionCart = [];
 
     container.innerHTML = "";
 
-    if (!products.length) {
+    const eligibleProducts = products.filter(productEligible);
+
+    if (!eligibleProducts.length) {
       message(
         "productsMessage",
-        "No products were found in the main LBM catalogue."
+        "No products are currently enabled and in stock for Lay-Bay. Please check again soon or contact LBM."
       );
       return;
     }
@@ -3166,7 +3204,7 @@ let layBaySelectionCart = [];
     createSelectionStyles();
     ensureSelectionBasket();
 
-    products.forEach(product => {
+    eligibleProducts.forEach(product => {
       const card = createElement(
         "article",
         "lb-card lb-product"
@@ -3269,15 +3307,10 @@ let layBaySelectionCart = [];
 
     renderSelectionBasket();
 
-    const enabledCount = products.filter(
-      productEligible
-    ).length;
-
     message(
       "productsMessage",
-      "Showing all " + products.length +
-      " main-store products. " +
-      enabledCount + " currently available for Lay-Bay."
+      "Showing " + eligibleProducts.length +
+      " eligible, in-stock Lay-Bay product(s)."
     );
   }
 
