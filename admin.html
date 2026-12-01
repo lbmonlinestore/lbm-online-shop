@@ -107,7 +107,16 @@ body.image-viewer-open{overflow:hidden}
 <button id="saveCategory" class="success" type="submit" style="width:100%">Save Category</button>
 <button id="cancelCategoryEdit" class="secondary hidden" type="button" style="width:100%;margin-top:8px">Cancel Editing</button></form></div>
 <div class="panel"><h2>Category Management</h2><p class="small">Add, rename, describe, replace pictures or delete categories. Products assigned to a category must be reassigned before that category can be deleted.</p>
-<button id="refreshCategories" type="button" class="secondary">Refresh Categories</button><div id="categoryList" class="empty">Loading categories...</div></div></div></section>
+<button id="refreshCategories" type="button" class="secondary">Refresh Categories</button>
+<div style="border:1px solid #dbe3ee;border-radius:9px;padding:14px;margin:14px 0;background:#f8fafd">
+<h3 style="margin-bottom:6px">Merge Categories</h3>
+<p class="small">Move every product from one category into another, then remove the redundant category. The destination category is retained.</p>
+<label for="mergeSourceCategory">Category to merge (source)</label><select id="mergeSourceCategory"><option value="">Select category to merge</option></select>
+<label for="mergeTargetCategory">Keep this category (destination)</label><select id="mergeTargetCategory"><option value="">Select category to keep</option></select>
+<button id="mergeCategoriesButton" type="button" class="success" style="width:100%">Merge Selected Categories</button>
+<div id="mergeCategoryMessage" class="message hidden" role="status" aria-live="polite"></div>
+</div>
+<div id="categoryList" class="empty">Loading categories...</div></div></div></section>
 <section id="ordersTab" class="tab-content hidden"><div class="panel"><h2>Customer Orders</h2><button id="refreshOrders" class="secondary">Refresh Orders</button><div id="ordersList" class="empty">Loading orders...</div></div></section>
 <section id="reviewsTab" class="tab-content hidden"><div class="panel"><h2>Customer Reviews Management</h2><p class="small">Review submissions before they appear publicly. Only approved reviews are visible to customers.</p>
 <div class="tabs filter-tabs"><button type="button" class="active" data-review-filter="Pending">Pending</button><button type="button" data-review-filter="Approved">Approved</button><button type="button" data-review-filter="Rejected">Rejected</button><button type="button" data-review-filter="All">All Reviews</button></div>
@@ -517,6 +526,7 @@ async function loadStoreCategories(){
  renderStoreCategories();
 }
 function renderStoreCategories(){
+ refreshMergeCategoryOptions();
  const box=$("categoryList");if(!box)return;if(!storeCategories.length){box.textContent="No categories have been created yet.";return;}box.innerHTML="";
  storeCategories.forEach(category=>{const row=document.createElement("div");row.className="product";const img=document.createElement("img");img.alt=category.name+" category";img.src=category.image_url||"";if(!category.image_url)img.style.display="none";img.onerror=()=>img.style.display="none";
  const info=document.createElement("div");info.className="product-info";const title=document.createElement("strong");title.textContent=category.name;const desc=document.createElement("p");desc.textContent=category.description||"No description";const meta=document.createElement("p");meta.className="small";meta.textContent=(category.product_count||0)+" assigned product(s)";
@@ -537,6 +547,48 @@ categoryForm?.addEventListener("submit",async event=>{event.preventDefault();con
 $("cancelCategoryEdit")?.addEventListener("click",resetCategoryForm);
 $("refreshCategories")?.addEventListener("click",()=>loadStoreCategories().catch(e=>showMessage(mainMessage,e.message,"error")));
 async function deleteStoreCategory(id){const c=storeCategories.find(x=>x.id===id);if(!c)return;const {count,error}=await db.from("products").select("id",{count:"exact",head:true}).eq("category",c.name);if(error){showMessage(mainMessage,error.message,"error");return;}if(count>0){alert("This category still has "+count+" product(s). Reassign those products before deleting it.");return;}if(!confirm("Delete category '"+c.name+"'?"))return;try{storeCategories=storeCategories.filter(x=>x.id!==id);await saveStoreCategories();if(c.image_url)await removeCategoryImage(c.image_url);showMessage(mainMessage,"Category deleted.","success");}catch(error){showMessage(mainMessage,error.message,"error");}}
+function refreshMergeCategoryOptions(){
+ const source=$("mergeSourceCategory"),target=$("mergeTargetCategory");if(!source||!target)return;
+ const previousSource=source.value,previousTarget=target.value;
+ const options=storeCategories.map(c=>'<option value="'+escapeHTML(c.id)+'">'+escapeHTML(c.name)+'</option>').join("");
+ source.innerHTML='<option value="">Select category to merge</option>'+options;
+ target.innerHTML='<option value="">Select category to keep</option>'+options;
+ if(storeCategories.some(c=>c.id===previousSource))source.value=previousSource;
+ if(storeCategories.some(c=>c.id===previousTarget))target.value=previousTarget;
+}
+const mergeButton=$("mergeCategoriesButton");
+mergeButton?.addEventListener("click",async()=>{
+ const sourceId=$("mergeSourceCategory").value,targetId=$("mergeTargetCategory").value,msg=$("mergeCategoryMessage");
+ const source=storeCategories.find(c=>c.id===sourceId),target=storeCategories.find(c=>c.id===targetId);
+ if(!source||!target){showMessage(msg,"Select both the category to merge and the category to keep.","error");return;}
+ if(source.id===target.id){showMessage(msg,"Choose two different categories.","error");return;}
+ const sourceCount=Number(source.product_count||0);
+ if(!confirm("Merge '"+source.name+"' into '"+target.name+"'?\n\n"+sourceCount+" product(s) will be moved. '"+source.name+"' will then be removed. This cannot be undone automatically."))return;
+ mergeButton.disabled=true;mergeButton.textContent="Merging...";
+ let productsMoved=false;
+ try{
+  const move=await db.from("products").update({category:target.name}).eq("category",source.name);
+  if(move.error)throw move.error;
+  productsMoved=true;
+  const updatedCategories=storeCategories.filter(c=>c.id!==source.id).map(c=>c.id===target.id?{
+   ...c,description:c.description||source.description||"",image_url:c.image_url||source.image_url||null
+  }:c);
+  const save=await db.from("site_settings").upsert({setting_key:"store_categories",setting_value:JSON.stringify(updatedCategories),updated_by:currentUser?.id||null},{onConflict:"setting_key"});
+  if(save.error)throw save.error;
+  const sourceImageWasAdopted=!target.image_url&&!!source.image_url;
+  storeCategories=updatedCategories;
+  await loadStoreCategories();
+  if(source.image_url&&!sourceImageWasAdopted)await removeCategoryImage(source.image_url).catch(error=>console.warn("Merged category image cleanup skipped:",error));
+  showMessage(msg,"Merged '"+source.name+"' into '"+target.name+"'. "+sourceCount+" product(s) are now assigned to the retained category.","success");
+ }catch(error){
+  if(productsMoved){
+   const rollback=await db.from("products").update({category:source.name}).eq("category",target.name);
+   if(rollback.error)console.error("Category merge rollback failed:",rollback.error);
+  }
+  showMessage(msg,"Merge could not be completed: "+(error.message||"Unknown error")+". Check the category and product lists before trying again.","error");
+ }finally{mergeButton.disabled=false;mergeButton.textContent="Merge Selected Categories";}
+});
+
 
 /* END OF ADMIN DASHBOARD */
 </script>
