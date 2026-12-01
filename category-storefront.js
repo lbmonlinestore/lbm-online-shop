@@ -23,9 +23,13 @@ async function load(){
  }).join("");
  const menu=document.getElementById("lbm-department-menu");
  if(menu){
-  const kicker=menu.querySelector(".lbm-menu-kicker");
-  menu.querySelectorAll("[data-managed-category]").forEach(node=>node.remove());
-  categories.forEach(c=>{const link=document.createElement("a");link.className="lbm-menu-link";link.dataset.managedCategory="true";link.href="department.html?category="+encodeURIComponent(c.slug||slug(c.name));link.textContent=c.name;menu.insertBefore(link,kicker?.nextSibling||menu.firstChild);});
+  menu.querySelectorAll('a[href*="department.html?department="], [data-managed-category]').forEach(node=>node.remove());
+  const divider=menu.querySelector(".lbm-menu-divider");
+  categories.forEach(c=>{const link=document.createElement("a");link.className="lbm-menu-link";link.dataset.managedCategory="true";link.href="department.html?category="+encodeURIComponent(c.slug||slug(c.name));link.textContent=c.name;menu.insertBefore(link,divider||null);});
+ }
+ const departmentMenu=document.querySelector(".department-menu");
+ if(departmentMenu){
+  departmentMenu.innerHTML=categories.map(c=>'<a href="department.html?category='+encodeURIComponent(c.slug||slug(c.name))+'">'+safe(c.name)+'</a>').join("");
  }
  const footer=document.querySelector(".lbm-footer-accordions details");
  if(footer){const container=footer.querySelector("div");if(container)container.innerHTML=categories.map(c=>'<a href="department.html?category='+encodeURIComponent(c.slug||slug(c.name))+'">'+safe(c.name)+'</a>').join("");}
