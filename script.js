@@ -728,8 +728,8 @@ function normaliseSearchText(value) {
 
 function normaliseSearchWords(value) {
     return String(value ?? "").toLowerCase().normalize("NFD")
-        .replace(/[\\u0300-\\u036f]/g, "").replace(/&/g, " and ")
-        .replace(/[^a-z0-9]+/g, " ").trim().split(/\\s+/).filter(Boolean);
+        .replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ")
+        .replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean);
 }
 
 function searchProducts(searchTerm) {
@@ -742,8 +742,8 @@ function searchProducts(searchTerm) {
     const categoryOf = product => String(product.category || "").trim().toLowerCase();
     const productName = product => String(product.name || "").trim().toLowerCase();
     const slugify = value => String(value || "").toLowerCase().normalize("NFKD")
-        .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const isBag = product => /\\b(bag|handbag|purse)\\b/.test(productName(product));
+        .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const isBag = product => /\b(bag|handbag|purse)\b/.test(productName(product));
     const selectedCategory = storeCategories.find(category =>
         String(category.slug || slugify(category.name)).toLowerCase() === categorySlug
     );
