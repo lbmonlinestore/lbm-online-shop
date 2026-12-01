@@ -98,6 +98,26 @@ const checkoutButton = document.getElementById("checkout-button");
 
 let products = [];
 let cart = [];
+let storeCategories = [];
+
+async function loadStoreCategories() {
+    const { data, error } = await supabaseClient
+        .from("site_settings")
+        .select("setting_value")
+        .eq("setting_key", "store_categories")
+        .maybeSingle();
+    if (error) {
+        console.warn("Store categories could not load:", error.message);
+        storeCategories = [];
+        return;
+    }
+    try {
+        const parsed = JSON.parse(data?.setting_value || "[]");
+        storeCategories = Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+        storeCategories = [];
+    }
+}
 
 let productImageIndices = {};
 
@@ -706,67 +726,54 @@ function normaliseSearchText(value) {
 }
 
 
-function searchProducts(searchTerm) {
-    const query = normaliseSearchText(searchTerm);
-    const params = new URLSearchParams(window.location.search);
-    const department = String(params.get("department") || "").trim().toLowerCase();
-
-    const categoryOf = product =>
-        String(product.category || "").trim().toLowerCase();
-
-    const productName = product =>
-        String(product.name || "").trim().toLowerCase();
-
-    const isBag = product =>
-        /\b(bag|handbag|purse)\b/.test(productName(product));
-
-    const departmentRules = {
-        men: product =>
-            ["men's clothing", "men's shoes"].includes(categoryOf(product)),
-
-        women: product =>
-            categoryOf(product) === "women's clothing",
-
-        kids: product =>
-            ["kids' clothing", "children's clothing", "kids clothing"].includes(categoryOf(product)),
-
-        footwear: product =>
-            ["men's shoes", "women's shoes", "kids' shoes", "shoes"].includes(categoryOf(product)),
-
-        bags: product =>
-            categoryOf(product) === "accessories" && isBag(product),
-
-        accessories: product =>
-            categoryOf(product) === "accessories" && !isBag(product)
-    };
-
-    const rule = departmentRules[department];
-
-    const baseProducts = rule
-        ? products.filter(rule)
-        : products;
-
-    if (!query) return baseProducts;
-
-    return baseProducts.filter(product => {
-        const searchableFields = [
-            product.name,
-            product.brand,
-            product.category,
-            product.description,
-            product.sku
-        ];
-
-        const searchableText = searchableFields
-            .filter(value => value !== null && value !== undefined)
-            .map(value => String(value))
-            .join(" ")
-            .toLowerCase();
-
-        return searchableText.includes(query);
-    });
+function normaliseSearchWords(value) {
+    return String(value ?? "").toLowerCase().normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ")
+        .replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean);
 }
 
+function searchProducts(searchTerm) {
+    const query = normaliseSearchText(searchTerm);
+    const stopWords = new Set(["a", "an", "and", "are", "do", "for", "have", "i", "im", "in", "is", "it", "looking", "me", "my", "of", "on", "please", "the", "to", "want", "with", "you", "your"]);
+    const queryWords = [...new Set(normaliseSearchWords(query).filter(word => !stopWords.has(word)))];
+    const params = new URLSearchParams(window.location.search);
+    const department = String(params.get("department") || "").trim().toLowerCase();
+    const categorySlug = String(params.get("category") || "").trim().toLowerCase();
+    const categoryOf = product => String(product.category || "").trim().toLowerCase();
+    const productName = product => String(product.name || "").trim().toLowerCase();
+    const slugify = value => String(value || "").toLowerCase().normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const isBag = product => /\b(bag|handbag|purse)\b/.test(productName(product));
+    const selectedCategory = storeCategories.find(category =>
+        String(category.slug || slugify(category.name)).toLowerCase() === categorySlug
+    );
+    const legacyRules = {
+        men: product => ["men's clothing", "men's shoes"].includes(categoryOf(product)),
+        women: product => categoryOf(product) === "women's clothing",
+        kids: product => ["kids' clothing", "children's clothing", "kids clothing"].includes(categoryOf(product)),
+        footwear: product => ["men's shoes", "women's shoes", "kids' shoes", "shoes"].includes(categoryOf(product)),
+        bags: product => categoryOf(product) === "accessories" && isBag(product),
+        accessories: product => categoryOf(product) === "accessories" && !isBag(product)
+    };
+    let baseProducts = products;
+    if (categorySlug) {
+        baseProducts = selectedCategory
+            ? products.filter(product => categoryOf(product) === String(selectedCategory.name).trim().toLowerCase())
+            : [];
+    } else if (legacyRules[department]) {
+        baseProducts = products.filter(legacyRules[department]);
+    } else if (document.body.classList.contains("lbm-category-page")) {
+        baseProducts = [];
+    }
+    if (!query) return baseProducts;
+    if (!queryWords.length) return [];
+    return baseProducts.map(product => {
+        const name = productName(product);
+        const nameWords = new Set(normaliseSearchWords(name));
+        const matches = queryWords.filter(word => nameWords.has(word)).length;
+        return { product, score: (name.includes(query) ? 100 : 0) + matches };
+    }).filter(item => item.score > 0).sort((x, y) => y.score - x.score).map(item => item.product);
+}
 function updateSearchResults(resultCount, searchTerm) {
 
     const results = document.getElementById(
@@ -1396,6 +1403,14 @@ function updateCart() {
 
                         </div>
 
+                        <button
+                            type="button"
+                            data-action="remove"
+                            data-key="${escapeHTML(item.cartKey)}"
+                            aria-label="Remove ${escapeHTML(item.name)} from cart"
+                            style="margin-top:8px;padding:7px 10px;border:1px solid #8b3030;border-radius:5px;background:#241010;color:#f2b4b4;font-size:11px;font-weight:700;cursor:pointer;"
+                        >Remove item</button>
+
                     </div>
 
                     <strong>
@@ -1496,9 +1511,14 @@ function createImagePreview() {
                 </p>
                 <p id="lbm-preview-selected-count"
                     class="lbm-preview-selected-count">0 pictures selected</p>
-                <button type="button" id="lbm-preview-add-selected" disabled>
-                    ADD SELECTED PICTURES TO CART
-                </button>
+                <div class="lbm-preview-selection-actions">
+                    <button type="button" id="lbm-preview-cancel-selection">
+                        CANCEL SELECTION
+                    </button>
+                    <button type="button" id="lbm-preview-add-selected" disabled>
+                        ADD SELECTED PICTURES TO CART
+                    </button>
+                </div>
             </div>
 
         </div>
@@ -1540,6 +1560,15 @@ function createImagePreview() {
             if (!Number.isInteger(imageIndex)) return;
 
             togglePictureSelection(imageIndex);
+        });
+
+    document.getElementById("lbm-preview-cancel-selection")
+        .addEventListener("click", () => {
+            if (previewProductId) {
+                selectedPreviewImages.delete(previewProductId);
+                selectedPictureOptions.delete(previewProductId);
+            }
+            closeImagePreview();
         });
 
     document.getElementById("lbm-preview-add-selected")
@@ -3126,6 +3155,14 @@ document.addEventListener("click", function(event) {
 
     }
 
+    else if (action === "remove") {
+
+        cart = cart.filter(item => item.cartKey !== key);
+        saveCart();
+        updateCart();
+
+    }
+
     else if (action === "preview-image") {
 
         previewProductImage(id);
@@ -3174,6 +3211,27 @@ if (closeCartButton && cartSection) {
 
 }
 
+const clearCartButton = document.getElementById("clear-cart-button");
+
+if (clearCartButton) {
+    clearCartButton.addEventListener("click", function() {
+        if (!cart.length) return;
+
+        if (!window.confirm("Remove all selected items from your shopping cart?")) {
+            return;
+        }
+
+        cart = [];
+        saveCart();
+        updateCart();
+
+        const cartStatus = document.getElementById("cart-status");
+        if (cartStatus) {
+            cartStatus.textContent = "Your cart has been cleared. You can continue shopping.";
+        }
+    });
+}
+
 
 /* =====================================================
    33. CHECKOUT BUTTON
@@ -3211,6 +3269,8 @@ async function startShop() {
     console.log("Starting LBM Online Shop...");
 
     installProductSearch();
+
+    await loadStoreCategories();
 
     await Promise.all([
 

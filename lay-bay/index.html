@@ -1,115 +1,62 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#173d70">
-  <title>LBM Lay-Bay | Save Towards Your Product</title>
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Browse eligible LBM Lay-Bay products and their displayed payment-plan prices.">
+  <title>LBM Lay-Bay | Available Products</title>
   <link rel="stylesheet" href="lay-bay.css">
+  <style>
+    body{margin:0;background:#080808;color:#f5f0e3;font-family:Arial,sans-serif}
+    .topbar{background:#080808;border-bottom:1px solid #D4AF37;gap:12px;flex-wrap:wrap}
+    .brand,.brand span,.back-link{color:#D4AF37}
+    .lb-catalogue-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .lb-catalogue-actions a{color:#080808;background:#D4AF37;padding:10px 13px;border-radius:7px;font-weight:800;font-size:12px}
+    .lb-catalogue-actions a.guide{color:#D4AF37;background:transparent;border:1px solid #D4AF37}
+    main{max-width:1180px;margin:0 auto;padding:24px 16px 50px}
+    .catalogue-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:5px 0 20px}
+    .catalogue-heading h1{margin:0;color:#D4AF37;font-size:clamp(25px,5vw,36px)}
+    .catalogue-heading p{margin:7px 0 0;color:#bdb7a9;font-size:13px}
+    #layBaySearch{width:min(100%,340px);padding:12px 14px;border:1px solid #665522;border-radius:8px;background:#151515;color:#fff;font-size:14px}
+    #layBayProducts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .lb-product-card{min-width:0;padding:11px;background:#151515;border:1px solid #51451f;border-radius:11px;overflow:hidden}
+    .lb-product-card img{width:100%;height:clamp(130px,28vw,245px);object-fit:cover;background:#080808;border-radius:7px;display:block}
+    .lb-product-card h2{font-size:clamp(14px,3.5vw,18px);line-height:1.35;margin:11px 0 7px;color:#fff;overflow-wrap:anywhere}
+    .lb-product-price{color:#D4AF37;font-size:17px;font-weight:900;margin:7px 0}
+    .lb-product-stock{color:#aaa;font-size:12px;margin:5px 0 11px}
+    .lb-product-card a{display:block;text-align:center;padding:11px 8px;background:#D4AF37;color:#080808;border-radius:6px;font-size:12px;font-weight:900}
+    .lb-empty{grid-column:1/-1;padding:28px 15px;text-align:center;border:1px dashed #665522;border-radius:10px;color:#ccc;line-height:1.6}
+    .lb-status{min-height:20px;margin:0 0 12px;color:#cfc6ae;font-size:13px}
+    footer{text-align:center;padding:22px 12px;background:#111;color:#aaa;font-size:12px}
+    footer a{color:#D4AF37}
+    @media(max-width:420px){#layBayProducts{gap:9px}.lb-product-card{padding:8px}.lb-product-card img{height:130px}.lb-product-price{font-size:15px}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="lay-bay-catalogue.js" defer></script>
 </head>
-
 <body>
-
 <header class="topbar">
   <a href="../index.html" class="brand">LBM <span>LAY-BAY</span></a>
-  <a href="../index.html" class="back-link">Back to Shop</a>
+  <div class="lb-catalogue-actions">
+    <a class="guide" href="../customer-guide.html#lay-bay">Lay-Bay Guide &amp; Terms</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Create Account</a>
+  </div>
 </header>
-
 <main>
-
-  <section class="hero">
-    <div class="hero-content">
-      <span class="tag">A smarter way to shop</span>
-
-      <h1>Save little by little.<br>
-      Own what you love.</h1>
-
-      <p>
-        Choose your favourite LBM product, save towards its full price
-        and redeem your savings when you're ready.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="signup.html" class="btn primary">Create Account</a>
-        <a href="login.html" class="btn secondary">Login</a>
-      </div>
+  <div class="catalogue-heading">
+    <div>
+      <h1>Available Lay-Bay Products</h1>
+      <p>Choose from products currently enabled for Lay-Bay.</p>
     </div>
-
-    <div class="hero-card">
-      <div class="card-icon">₭</div>
-      <h3>Your savings journey</h3>
-      <p>Choose a product and start saving.</p>
-      <div class="progress-track">
-        <div class="progress-fill"></div>
-      </div>
-      <small>Every deposit brings you closer.</small>
-    </div>
+    <input id="layBaySearch" type="search" placeholder="Search Lay-Bay products" aria-label="Search Lay-Bay products">
+  </div>
+  <p id="layBayCatalogueStatus" class="lb-status" role="status" aria-live="polite">Loading available products…</p>
+  <section id="layBayProducts" aria-label="Available Lay-Bay products">
+    <p class="lb-empty">Loading products…</p>
   </section>
-
-  <section class="how">
-    <h2>How LBM Lay-Bay Works</h2>
-    <p class="section-intro">Four simple steps to your chosen product.</p>
-
-    <div class="steps">
-      <article>
-        <span>01</span>
-        <h3>Create an account</h3>
-        <p>Register using your mobile number or email address.</p>
-      </article>
-
-      <article>
-        <span>02</span>
-        <h3>Select a product</h3>
-        <p>Choose the exact LBM product you want to purchase.</p>
-      </article>
-
-      <article>
-        <span>03</span>
-        <h3>Save towards it</h3>
-        <p>Make deposits and track your savings progress.</p>
-      </article>
-
-      <article>
-        <span>04</span>
-        <h3>Complete payment</h3>
-        <p>Once fully funded and verified, redeem your savings.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="rules">
-    <h2>Important Information</h2>
-
-    <ul>
-      <li>Each savings plan is linked to one specific product.</li>
-      <li>The maximum saving period is 30 calendar days.</li>
-      <li>The first 14 days are the proposed penalty-free cancellation period.</li>
-      <li>From Day 15, a proposed 50% penalty applies only to qualifying later deposits, subject to the approved policy and applicable law.</li>
-      <li>Incomplete plans expire automatically on Day 30.</li>
-      <li>Expired plans require a customer refund request.</li>
-      <li>LBM aims to process approved refund requests within 5 working days.</li>
-    </ul>
-
-    <p class="disclaimer">
-      These are proposed programme rules. Final terms, payment arrangements
-      and cancellation deductions are subject to legal review and formal approval.
-    </p>
-  </section>
-
-  <section class="bottom-cta">
-    <h2>Ready to start saving?</h2>
-    <p>Your next purchase can start with your first deposit.</p>
-    <a href="signup.html" class="btn primary">Join LBM Lay-Bay</a>
-  </section>
-
 </main>
-
-<footer>
-  <p>© 2026 LBM Online Shop. All rights reserved.</p>
-  <p>LBM Lay-Bay | Save with a purpose.</p>
-</footer>
-
-<script src="../lbm-customer-behaviour-analytics.js?v=1" defer></script>
+<footer>© <span id="lbYear">2026</span> LBM Online Shop · <a href="../customer-guide.html#lay-bay">Lay-Bay customer information</a></footer>
 </body>
 </html>
