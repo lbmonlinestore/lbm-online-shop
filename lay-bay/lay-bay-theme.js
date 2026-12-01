@@ -32,7 +32,7 @@
  }
 
  function setup(){
-  var header=document.querySelector(".topbar");if(!header)return;
+  var header=document.querySelector(".topbar");if(!header){injectPaymentMethods();return;}
   var mount=document.getElementById("lbCustomerAvatarMount");
   var actions=header.querySelector(".lb-row,.lb-catalogue-actions");
   var button=document.createElement("button");
