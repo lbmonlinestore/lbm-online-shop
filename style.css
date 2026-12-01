@@ -1435,3 +1435,144 @@ th {
     .lbm-faq-item summary { padding: 15px 42px 15px 14px; font-size: 13px; }
     .lbm-faq-item p { padding: 0 14px 15px; font-size: 12px; }
 }
+
+
+/* =====================================================
+   LBM SITE-WIDE TEXT CONTRAST SYSTEM
+   Applies to the main storefront, dynamic departments,
+   shopping cart drawer and pages using this stylesheet.
+===================================================== */
+html.lbm-dark-theme,
+html.lbm-dark-theme body {
+    color-scheme: dark;
+    background-color: #080808;
+    color: #f5f0e3;
+}
+html.lbm-dark-theme body :is(p, li, small, label, legend, dt, dd, summary, figcaption, blockquote, address, .muted, .text-muted, .help-text, .form-text, .field-note, .product-description, .cart-status, .catalogue-preview-note) {
+    color: #d8d1c3;
+}
+html.lbm-dark-theme body :is(h1, h2, h3, h4, h5, h6, .section-title, .collection-title) {
+    color: #f2d46e;
+}
+html.lbm-dark-theme body a:not(.hero-primary-action):not(.add-button):not(.checkout-button):not(.lbmPayBtn) {
+    color: #f2d46e;
+}
+html.lbm-dark-theme body :is(.product-card, .product-info, .cart-section, .cart-item, .cart-summary, .home-catalogue-preview, .home-catalogue-preview details, .lbm-welcome-guide, .collection-heading, .products, .home-section-heading, .home-categories, .lbm-customer-guide-strip) {
+    color: #f5f0e3;
+}
+html.lbm-dark-theme body :is(.product-card, .cart-section, .home-catalogue-preview details, .lbm-welcome-guide, .collection-heading, .products, .home-categories) {
+    background-color: #151515;
+}
+html.lbm-dark-theme body :is(input, select, textarea) {
+    background-color: #202020 !important;
+    color: #ffffff !important;
+    border-color: #81775f !important;
+}
+html.lbm-dark-theme body :is(input, textarea)::placeholder {
+    color: #bdb7aa !important;
+    opacity: 1;
+}
+html.lbm-dark-theme body select option {
+    background: #202020;
+    color: #ffffff;
+}
+html.lbm-dark-theme body :is(button, input, select, textarea, a, summary):focus-visible {
+    outline: 2px solid #f2d46e;
+    outline-offset: 3px;
+}
+html.lbm-dark-theme body :is(.error, .form-error, .validation-error, .alert-error, .payment-error, [role="alert"]) {
+    color: #ffdadd;
+}
+html.lbm-dark-theme body :is(.success, .form-success, .alert-success, .payment-success, [role="status"]) {
+    color: #d8f5df;
+}
+html.lbm-dark-theme body :is(.disabled, [aria-disabled="true"], button:disabled) {
+    color: #c8c1b4;
+}
+html.lbm-dark-theme body hr,
+html.lbm-dark-theme body :is(th, td) {
+    border-color: #514a3a;
+}
+html.lbm-dark-theme body .hero-fresh {
+    background: #151515 !important;
+    color: #f5f0e3 !important;
+}
+html.lbm-dark-theme body .hero-fresh .hero-label,
+html.lbm-dark-theme body .home-categories .section-label {
+    color: #f2d46e !important;
+}
+html.lbm-dark-theme body .hero-fresh h1,
+html.lbm-dark-theme body .hero-fresh h1 span,
+html.lbm-dark-theme body .home-categories .home-section-heading h2 {
+    color: #f5f0e3 !important;
+}
+html.lbm-dark-theme body .hero-fresh .hero-description {
+    color: #e0d9cc !important;
+}
+html.lbm-dark-theme body .hero-fresh .hero-secondary-action {
+    color: #f5f0e3 !important;
+    background: #222222 !important;
+    border-color: #a99b79 !important;
+}
+html.lbm-dark-theme body .hero-fresh .hero-secondary-action:hover,
+html.lbm-dark-theme body .hero-fresh .hero-secondary-action:focus-visible {
+    color: #111111 !important;
+    background: #f2d46e !important;
+}
+html.lbm-dark-theme body .hero-fresh .hero-small-note,
+html.lbm-dark-theme body .home-categories .home-section-heading > p:last-child {
+    color: #cfc8ba !important;
+}
+html.lbm-dark-theme body .home-categories {
+    background: #111111 !important;
+}
+html.lbm-dark-theme body .home-categories .home-section-heading h2 {
+    color: #f5f0e3 !important;
+}
+html.lbm-dark-theme body .cart-status {
+    background: #252014;
+    color: #f2d46e !important;
+    border-color: #8c7432;
+}
+
+/* Light mode uses dark text on light surfaces throughout the same site. */
+html.lbm-light-theme,
+html.lbm-light-theme body {
+    color-scheme: light;
+    background-color: #f7f5ef !important;
+    color: #202020 !important;
+}
+html.lbm-light-theme body :is(p, li, small, label, legend, dt, dd, summary, figcaption, blockquote, address, .muted, .text-muted, .help-text, .form-text, .field-note, .product-description, .cart-status, .catalogue-preview-note) {
+    color: #4b4b4b !important;
+}
+html.lbm-light-theme body :is(h1, h2, h3, h4, h5, h6, .section-title, .collection-title) {
+    color: #755817 !important;
+}
+html.lbm-light-theme body :is(.product-card, .product-info, .cart-section, .cart-item, .cart-summary, .home-catalogue-preview, .home-catalogue-preview details, .lbm-welcome-guide, .collection-heading, .products, .home-section-heading, .home-categories, .lbm-customer-guide-strip) {
+    color: #202020 !important;
+    background-color: #ffffff;
+}
+html.lbm-light-theme body :is(input, select, textarea) {
+    background-color: #ffffff !important;
+    color: #202020 !important;
+    border-color: #aaa49a !important;
+}
+html.lbm-light-theme body :is(input, textarea)::placeholder {
+    color: #686868 !important;
+    opacity: 1;
+}
+html.lbm-light-theme body select option {
+    background: #ffffff;
+    color: #202020;
+}
+html.lbm-light-theme body :is(button, input, select, textarea, a, summary):focus-visible {
+    outline: 2px solid #80621d;
+    outline-offset: 3px;
+}
+html.lbm-light-theme body .cart-section {
+    background: #ffffff !important;
+    border-color: #d8d1c3;
+}
+html.lbm-light-theme body .cart-section :is(h2, h3, .cart-total, .total-price) {
+    color: #755817 !important;
+}

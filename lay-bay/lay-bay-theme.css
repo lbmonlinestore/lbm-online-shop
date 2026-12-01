@@ -335,3 +335,186 @@ html.lbm-light-theme .lb-theme-toggle{display:inline-flex;align-items:center;jus
 /* Keep the profile control as the final item at the far right of every Lay-Bay header. */
 .lb-header-account{order:999!important;margin-left:0!important;flex:0 0 auto!important}
 .topbar .lb-row,.topbar .lb-catalogue-actions{display:flex;align-items:center;gap:10px}
+
+
+/* =====================================================
+   LBM LAY-BAY GLOBAL READABILITY OVERRIDES
+   Keep text, forms, payment notices and dynamic content
+   readable in both theme modes across customer pages.
+===================================================== */
+html.lbm-dark-theme body {
+ color:#f5f0e3!important;
+}
+html.lbm-dark-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,strong,em,.lb-muted,.muted,.section-intro,.field-note,.lb-product-stock,.lb-message,.lb-status,.lb-empty,.payment-instructions,.payment-warning) {
+ color:#ddd6c9!important;
+}
+html.lbm-dark-theme body :is(h1,h2,h3,h4,h5,h6) {
+ color:#f2d46e!important;
+}
+html.lbm-dark-theme body a:not(.lb-product-card a):not(.lb-customer-avatar) {
+ color:#f2d46e!important;
+}
+html.lbm-dark-theme body :is(.lb-panel,.lb-stat,.lb-card,.panel,.hero-card,.steps article,.lb-product-card,.payment-instructions) {
+ color:#f5f0e3!important;
+}
+html.lbm-dark-theme body :is(.lb-panel,.lb-stat,.lb-card,.panel,.hero-card,.steps article,.lb-product-card) :is(p,li,small,label,strong,div) {
+ color:inherit;
+}
+html.lbm-dark-theme body :is(input,select,textarea,.login-input,.field input) {
+ background:#202020!important;
+ color:#fff!important;
+ border-color:#81775f!important;
+}
+html.lbm-dark-theme body :is(input,textarea)::placeholder {
+ color:#c2bbaf!important;
+ opacity:1!important;
+}
+html.lbm-dark-theme body select option {
+ background:#202020!important;
+ color:#fff!important;
+}
+html.lbm-dark-theme body :is(button,.lb-button,.btn,.lb-product-card a) {
+ color:#17130a!important;
+}
+html.lbm-dark-theme body :is(.lb-error,.error,.form-error,.validation-error,[role="alert"]) {
+ background:#451f23!important;
+ color:#ffe0e2!important;
+}
+html.lbm-dark-theme body :is(.lb-success,.success,.form-success,[data-state="success"]) {
+ background:#173b28!important;
+ color:#dcffe6!important;
+}
+html.lbm-dark-theme body :is(.payment-warning,.payment-instructions strong,.receiving-number) {
+ color:#f5d879!important;
+}
+html.lbm-dark-theme body :is(button,input,select,textarea,a,summary):focus-visible {
+ outline:2px solid #f2d46e!important;
+ outline-offset:3px!important;
+}
+html.lbm-dark-theme body :is(th,td,hr) {
+ border-color:#514a3a!important;
+}
+
+html.lbm-light-theme body {
+ color:#242424!important;
+}
+html.lbm-light-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,.lb-muted,.muted,.section-intro,.field-note,.lb-product-stock,.lb-message,.lb-status,.lb-empty,.payment-warning) {
+ color:#4b4b4b!important;
+}
+html.lbm-light-theme body :is(h1,h2,h3,h4,h5,h6) {
+ color:#755817!important;
+}
+html.lbm-light-theme body a:not(.lb-product-card a):not(.lb-customer-avatar) {
+ color:#805f17!important;
+}
+html.lbm-light-theme body :is(.lb-panel,.lb-stat,.lb-card,.panel,.hero-card,.steps article,.lb-product-card) {
+ color:#242424!important;
+}
+html.lbm-light-theme body :is(input,select,textarea,.login-input,.field input) {
+ background:#fff!important;
+ color:#242424!important;
+ border-color:#aaa49a!important;
+}
+html.lbm-light-theme body :is(input,textarea)::placeholder {
+ color:#686868!important;
+ opacity:1!important;
+}
+html.lbm-light-theme body select option {
+ background:#fff!important;
+ color:#242424!important;
+}
+html.lbm-light-theme body :is(button,.lb-button,.btn,.lb-product-card a) {
+ color:#fff!important;
+}
+html.lbm-light-theme body :is(button,input,select,textarea,a,summary):focus-visible {
+ outline:2px solid #80621d!important;
+ outline-offset:3px!important;
+}
+
+
+/* Light-mode surface pairing: prevent dark inline-styled Lay-Bay cards
+   from remaining dark while their text switches to the light palette. */
+html.lbm-light-theme body,
+html.lbm-light-theme body main {
+ background:#f7f5ef!important;
+ color:#202020!important;
+}
+html.lbm-light-theme body .topbar {
+ background:#ffffff!important;
+ color:#202020!important;
+ border-bottom-color:#b18b35!important;
+}
+html.lbm-light-theme body :is(.hero-card,.panel,.lb-panel,.lb-card,.lb-stat,.steps article,.lb-product-card,.payment-instructions) {
+ background:#ffffff!important;
+ color:#202020!important;
+ border-color:#d8d1c3!important;
+}
+html.lbm-light-theme body :is(.hero-card,.panel,.lb-panel,.lb-card,.lb-stat,.steps article,.lb-product-card,.payment-instructions) :is(h1,h2,h3,h4,h5,h6) {
+ color:#755817!important;
+}
+html.lbm-light-theme body :is(.hero-card,.panel,.lb-panel,.lb-card,.lb-stat,.steps article,.lb-product-card,.payment-instructions) :is(p,li,small,label,strong,em) {
+ color:#414141!important;
+}
+html.lbm-light-theme body :is(input,select,textarea) {
+ background:#ffffff!important;
+ color:#202020!important;
+ border-color:#8d877d!important;
+}
+html.lbm-light-theme body :is(input,textarea)::placeholder {
+ color:#626262!important;
+ opacity:1!important;
+}
+html.lbm-light-theme body :is(.lb-error,.error,.form-error,.validation-error,[role="alert"]) {
+ background:#fff0f0!important;
+ color:#8b1f28!important;
+}
+html.lbm-light-theme body :is(.lb-success,.success,.form-success,[data-state="success"]) {
+ background:#eaf7ed!important;
+ color:#185b2d!important;
+}
+
+/* Preserve each button's own foreground palette after text contrast overrides. */
+html.lbm-dark-theme body button *,
+html.lbm-light-theme body button *,
+html.lbm-dark-theme body [role="button"] *,
+html.lbm-light-theme body [role="button"] * {
+ color:inherit!important;
+}
+
+
+/* LBM LAY-BAY FINAL CONTRAST GUARANTEE */
+html.lbm-dark-theme body :is(h1,h2,h3,h4,h5,h6,.title,.section-title,.page-title,.heading){
+ color:#f2d46e!important;
+}
+html.lbm-dark-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,span,strong,em,b,i,th,td,caption,.description,.subtitle,.muted,.text-muted,.help-text,.form-text,.field-note,.status-message){
+ color:#e5dfd3!important;
+}
+html.lbm-dark-theme body a,html.lbm-dark-theme body a:visited{color:#f2d46e!important}
+html.lbm-dark-theme body :is(input,select,textarea){
+ color:#fff!important;background:#202020!important;border-color:#81775f!important;
+}
+html.lbm-dark-theme body :is(input,textarea)::placeholder{color:#c6c0b5!important;opacity:1!important}
+html.lbm-dark-theme body select option{color:#fff!important;background:#202020!important}
+html.lbm-dark-theme body :is(button,.lb-button,.btn,[role="button"]) *{color:inherit!important}
+html.lbm-dark-theme body :is(.error,.form-error,.validation-error,[role="alert"]){color:#ffe0e2!important}
+html.lbm-dark-theme body :is(.success,.form-success,[data-state="success"]){color:#dcffe6!important}
+
+html.lbm-light-theme body :is(h1,h2,h3,h4,h5,h6,.title,.section-title,.page-title,.heading){
+ color:#674b12!important;
+}
+html.lbm-light-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,span,strong,em,b,i,th,td,caption,.description,.subtitle,.muted,.text-muted,.help-text,.form-text,.field-note,.status-message){
+ color:#303030!important;
+}
+html.lbm-light-theme body a,html.lbm-light-theme body a:visited{color:#74520d!important}
+html.lbm-light-theme body :is(input,select,textarea){
+ color:#202020!important;background:#fff!important;border-color:#8b857b!important;
+}
+html.lbm-light-theme body :is(input,textarea)::placeholder{color:#5e5e5e!important;opacity:1!important}
+html.lbm-light-theme body select option{color:#202020!important;background:#fff!important}
+html.lbm-light-theme body :is(button,.lb-button,.btn,[role="button"]) *{color:inherit!important}
+html.lbm-light-theme body :is(.error,.form-error,.validation-error,[role="alert"]){color:#8b1f28!important}
+html.lbm-light-theme body :is(.success,.form-success,[data-state="success"]){color:#185b2d!important}
+html.lbm-dark-theme body :is(button,input,select,textarea,a,summary):focus-visible,
+html.lbm-light-theme body :is(button,input,select,textarea,a,summary):focus-visible{
+ outline:2px solid #d4af37!important;outline-offset:3px!important;
+}
