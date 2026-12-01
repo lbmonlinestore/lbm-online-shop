@@ -480,3 +480,41 @@ html.lbm-dark-theme body [role="button"] *,
 html.lbm-light-theme body [role="button"] * {
  color:inherit!important;
 }
+
+
+/* LBM LAY-BAY FINAL CONTRAST GUARANTEE */
+html.lbm-dark-theme body :is(h1,h2,h3,h4,h5,h6,.title,.section-title,.page-title,.heading){
+ color:#f2d46e!important;
+}
+html.lbm-dark-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,span,strong,em,b,i,th,td,caption,.description,.subtitle,.muted,.text-muted,.help-text,.form-text,.field-note,.status-message){
+ color:#e5dfd3!important;
+}
+html.lbm-dark-theme body a,html.lbm-dark-theme body a:visited{color:#f2d46e!important}
+html.lbm-dark-theme body :is(input,select,textarea){
+ color:#fff!important;background:#202020!important;border-color:#81775f!important;
+}
+html.lbm-dark-theme body :is(input,textarea)::placeholder{color:#c6c0b5!important;opacity:1!important}
+html.lbm-dark-theme body select option{color:#fff!important;background:#202020!important}
+html.lbm-dark-theme body :is(button,.lb-button,.btn,[role="button"]) *{color:inherit!important}
+html.lbm-dark-theme body :is(.error,.form-error,.validation-error,[role="alert"]){color:#ffe0e2!important}
+html.lbm-dark-theme body :is(.success,.form-success,[data-state="success"]){color:#dcffe6!important}
+
+html.lbm-light-theme body :is(h1,h2,h3,h4,h5,h6,.title,.section-title,.page-title,.heading){
+ color:#674b12!important;
+}
+html.lbm-light-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,span,strong,em,b,i,th,td,caption,.description,.subtitle,.muted,.text-muted,.help-text,.form-text,.field-note,.status-message){
+ color:#303030!important;
+}
+html.lbm-light-theme body a,html.lbm-light-theme body a:visited{color:#74520d!important}
+html.lbm-light-theme body :is(input,select,textarea){
+ color:#202020!important;background:#fff!important;border-color:#8b857b!important;
+}
+html.lbm-light-theme body :is(input,textarea)::placeholder{color:#5e5e5e!important;opacity:1!important}
+html.lbm-light-theme body select option{color:#202020!important;background:#fff!important}
+html.lbm-light-theme body :is(button,.lb-button,.btn,[role="button"]) *{color:inherit!important}
+html.lbm-light-theme body :is(.error,.form-error,.validation-error,[role="alert"]){color:#8b1f28!important}
+html.lbm-light-theme body :is(.success,.form-success,[data-state="success"]){color:#185b2d!important}
+html.lbm-dark-theme body :is(button,input,select,textarea,a,summary):focus-visible,
+html.lbm-light-theme body :is(button,input,select,textarea,a,summary):focus-visible{
+ outline:2px solid #d4af37!important;outline-offset:3px!important;
+}
