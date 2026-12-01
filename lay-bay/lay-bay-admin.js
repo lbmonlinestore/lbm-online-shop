@@ -249,8 +249,7 @@
             </p>
 
             <p style="font-size:13px;color:#777">
-              Lay-Bay prices are automatically calculated at 22% above
-              the normal shop price. Customers must pay at least 50% of
+              The default pricing mode applies 22% automatically. Administrators may instead approve a custom Lay-Bay price with a recorded reason. Customers must pay at least 50% of
               the Lay-Bay price as their first deposit; the remaining
               balance is due within 30 days after that first deposit is
               approved. Disabling a product affects new plans only.
