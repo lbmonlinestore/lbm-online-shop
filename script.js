@@ -3204,6 +3204,27 @@ if (closeCartButton && cartSection) {
 
 }
 
+const clearCartButton = document.getElementById("clear-cart-button");
+
+if (clearCartButton) {
+    clearCartButton.addEventListener("click", function() {
+        if (!cart.length) return;
+
+        if (!window.confirm("Remove all selected items from your shopping cart?")) {
+            return;
+        }
+
+        cart = [];
+        saveCart();
+        updateCart();
+
+        const cartStatus = document.getElementById("cart-status");
+        if (cartStatus) {
+            cartStatus.textContent = "Your cart has been cleared. You can continue shopping.";
+        }
+    });
+}
+
 
 /* =====================================================
    33. CHECKOUT BUTTON
