@@ -211,3 +211,93 @@ footer{margin-top:40px;padding:26px 16px!important}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Lighter, calmer LBM Lay-Bay visual system */
+:root{
+ --lb-bg:#f7f6f2;
+ --lb-surface:#ffffff;
+ --lb-surface-raised:#ffffff;
+ --lb-text:#242424;
+ --lb-muted:#737373;
+ --lb-border:#e9e5da;
+ --lb-gold:#b18a2b;
+ --lb-gold-light:#c6a34c;
+}
+html{background:#f7f6f2!important;color-scheme:light}
+body{
+ background:#f7f6f2!important;color:#242424!important;
+ background-image:none!important;
+ font-family:Arial,sans-serif!important;
+}
+.topbar{
+ background:rgba(255,255,255,.96)!important;color:#242424!important;
+ border-bottom:1px solid #eee9dd!important;
+ box-shadow:0 2px 12px rgba(25,25,25,.045)!important;
+ backdrop-filter:blur(10px);
+}
+.brand,.topbar .brand{color:#242424!important}
+.brand span,.topbar .brand span,.back-link{color:#b18a2b!important}
+a{color:#9b7723}
+h1,h2,h3,h4{color:#292929!important}
+main{color:#292929!important}
+.lb-panel,.lb-stat,.lb-card,.panel,.hero-card,.steps article,.lb-product-card{
+ background:#fff!important;color:#292929!important;
+ border:1px solid #ebe7de!important;
+ box-shadow:0 4px 16px rgba(31,29,24,.045)!important;
+}
+.lb-muted,.muted,.section-intro,.lb-product-stock{color:#737373!important}
+input,select,textarea,.login-input{
+ background:#fff!important;color:#242424!important;
+ border:1px solid #dedbd3!important;box-shadow:none!important;
+}
+input::placeholder,textarea::placeholder{color:#999!important}
+input:focus,select:focus,textarea:focus,.login-input:focus{
+ outline:2px solid rgba(177,138,43,.16)!important;border-color:#b18a2b!important;
+}
+button,.lb-button,.btn.primary,.lb-product-card a{
+ background:#b18a2b!important;color:#fff!important;
+ border:1px solid #b18a2b!important;box-shadow:none!important;
+}
+button:hover,.lb-button:hover,.btn.primary:hover,.lb-product-card a:hover{
+ background:#9b7723!important;filter:none;
+}
+footer{background:#f0eee8!important;color:#737373!important;border-top:1px solid #e7e2d7!important}
+footer a{color:#9b7723!important}
+.lb-customer-avatar{
+ border:1.5px solid #d6bd7b!important;background:#f8f5ec!important;
+ color:#9b7723!important;box-shadow:0 1px 5px rgba(31,29,24,.08)!important;
+}
+.lb-customer-avatar:hover{transform:translateY(-1px);box-shadow:0 3px 9px rgba(31,29,24,.1)!important}
+.catalogue-heading{
+ background:#fff!important;border:1px solid #ebe7de!important;
+ box-shadow:0 4px 16px rgba(31,29,24,.045)!important;
+}
+#layBaySearch{background:#fff!important;color:#242424!important;border:1px solid #dedbd3!important}
+#layBayProducts{gap:16px!important}
+.lb-product-card{
+ background:#fff!important;border:1px solid #ebe7de!important;
+ box-shadow:0 4px 14px rgba(31,29,24,.05)!important;
+}
+.lb-product-card:hover{
+ transform:translateY(-2px);border-color:#d6bd7b!important;
+ box-shadow:0 8px 20px rgba(31,29,24,.08)!important;
+}
+.lb-product-card img{background:#f2f1ed!important}
+.lb-product-card h2{color:#292929!important}
+.lb-product-price,.receiving-number{color:#9b7723!important}
+.lb-progress{background:#e9e6de!important}
+.lb-progress span{background:#b18a2b!important}
+.payment-instructions{
+ background:#faf8f2!important;border:1px solid #e8dfc8!important;color:#292929!important;
+}
+.payment-warning{color:#80621d!important}
+label{color:#454545!important}
+.lb-stat strong{color:#9b7723!important}
+main>section:first-child.lb-panel{
+ background:#fff!important;border-color:#ebe7de!important;
+}
+@media(max-width:640px){
+ .topbar{background:#fff!important}
+ .lb-product-card:hover{transform:none}
+}
