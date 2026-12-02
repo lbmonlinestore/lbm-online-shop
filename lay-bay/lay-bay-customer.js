@@ -2995,7 +2995,11 @@ let layBaySelectionCart = [];
     const paymentTotal=createElement("div","lb-checkout-payment-total","Combined payment to send: K0.00");
     paymentTotal.id="layBayCheckoutPaymentTotal";
     const paymentNote=createElement("p","lb-muted","Your Lay-Bay basket is saved on this device while you prepare checkout. Do not close this browser before finishing. Electronic payments remain pending until the actual transaction is securely verified. A reference or uploaded receipt alone does not prove payment. Physical cash remains subject to administrator confirmation of actual receipt.");
-    layBayCheckoutPanel.append(heading,intro,lines,paymentTotal,paymentNote,methodLabel,method,paymentOptions,referenceLabel,reference,proofLabel,proof,status,submit,back);
+    const help=document.createElement("details");
+    help.className="lb-checkout-help";
+    help.innerHTML='<summary>Need help? Click here</summary><div><p>Keep this page open while you prepare your payment. A submitted reference or screenshot does not confirm payment.</p><a href="../customer-guide.html#payments">Open the payment guide</a> · <a href="https://wa.me/260969034955" target="_blank" rel="noopener noreferrer">Contact LBM support</a> · <a href="tel:+260969034955">Call LBM</a></div>';
+
+    layBayCheckoutPanel.append(heading,intro,lines,paymentTotal,paymentNote,help,methodLabel,method,paymentOptions,referenceLabel,reference,proofLabel,proof,status,submit,back);
     $("layBaySelectionBasket").appendChild(layBayCheckoutPanel);
     method.addEventListener("change",()=>showLayBayPaymentInstructions(method.value,paymentOptions));
     return layBayCheckoutPanel;
@@ -3007,8 +3011,8 @@ let layBaySelectionCart = [];
     const add=(value,label)=>{const option=document.createElement("option");option.value=value;option.textContent=label;select.appendChild(option);};
     add("","Choose payment method");
     if(cfg.cash?.enabled!==false)add("Cash","Physical cash — administrator confirms receipt");
-    if(cfg.mtn?.enabled)add("MTN Mobile Money","MTN MoMo");
-    if(cfg.airtel?.enabled)add("Airtel Money","Airtel Money");
+    if(false && cfg.mtn?.enabled)add("MTN Mobile Money","MTN MoMo");
+    if(false && cfg.airtel?.enabled)add("Airtel Money","Airtel Money");
     if(cfg.zamtel?.enabled)add("Zamtel Kwacha","Zamtel Kwacha");
     if(cfg.bank?.enabled)add("Bank Transfer","Bank Transfer");
   }
