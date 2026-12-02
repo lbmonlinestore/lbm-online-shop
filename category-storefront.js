@@ -29,7 +29,7 @@ async function load(){
  const counts={};(products||[]).forEach(p=>{const key=String(p.category||"").toLowerCase();counts[key]=(counts[key]||0)+1;});
  const cards=document.querySelector(".category-tiles.lbm-department-grid");
  if(cards)cards.innerHTML=categories.map((c,index)=>{
-  const image=c.image_url?'<img src="'+safe(c.image_url)+'" alt="'+safe(c.name)+'" loading="lazy">':"";
+  const image=c.image_url?'<img src="'+safe(c.image_url)+'" alt="'+safe(c.name)+'" loading="'+(index<2?"eager":"lazy")+'" decoding="async" fetchpriority="'+(index===0?"high":"auto")+'">':"";
   const count=counts[String(c.name).toLowerCase()]||0;
   return '<a class="category-tile lbm-department-card" href="department.html?category='+encodeURIComponent(c.slug||slug(c.name))+'">'+image+'<span>'+String(index+1).padStart(2,"0")+'</span><strong>'+safe(c.name.toUpperCase())+'</strong><small>'+safe(c.description||count+" product(s)")+'</small></a>';
  }).join("");
