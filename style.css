@@ -1576,3 +1576,23 @@ html.lbm-light-theme body .cart-section {
 html.lbm-light-theme body .cart-section :is(h2, h3, .cart-total, .total-price) {
     color: #755817 !important;
 }
+
+
+/* LBM LIGHT-ONLY POLICY — no dark surfaces or dark-mode overrides. */
+html,html body,html body :is(header,nav,main,section,article,aside,footer,form,fieldset,details,summary,dialog,.modal,.modal-content,.drawer,.panel,.card,.product-card,.cart-section,.cart-item,.cart-summary,.payment-card,.payment-instructions,.lbm-faq-section,.lbm-faq-toggle,.lbm-faq-item,.lbm-faq-item summary,.lbm-faq-content,.lbm-welcome-guide,.home-categories,.home-section-heading,.products,.department-intro,.contact,.footer,.site-header-stack,.site-header-stack .topbar,.site-header-stack .lbm-search-panel,.lbm-search-box,.lbm-preview-description){background-color:#fff!important;color:#222!important;background-image:none!important;}
+html,html body{background:#fff!important;color:#222!important;color-scheme:light!important;}
+html body :is(h1,h2,h3,h4,h5,h6,strong,b,legend,label,summary,th){color:#202020!important;}
+html body :is(p,li,small,span,em,i,dd,dt,figcaption,blockquote,address,.muted,.text-muted,.help-text,.form-text,.field-note){color:#444!important;}
+html body a,html body a:visited{color:#654b12!important;}
+html body :is(input,select,textarea){background:#fff!important;color:#202020!important;border:1px solid #999!important;}
+html body :is(input,textarea)::placeholder{color:#666!important;opacity:1!important;}
+html body select option{background:#fff!important;color:#202020!important;}
+html body :is(button,.button,.btn,[role=button],.checkout-button,.add-button,.lbmPayBtn){background:#f4e8c5!important;color:#202020!important;border:1px solid #b18a2b!important;}
+html body :is(button,.button,.btn,[role=button],a,input,select,textarea,summary):focus-visible{outline:3px solid #8a671d!important;outline-offset:2px!important;}
+html body :is(.error,.form-error,.validation-error,[role=alert]){background:#fff0f0!important;color:#8b1f28!important;}
+html body :is(.success,.form-success,[data-state=success]){background:#edf8ef!important;color:#185b2d!important;}
+html.lbm-dark-theme,html.lbm-dark-theme body,html.lbm-dark-theme body *{color-scheme:light!important;}
+html.lbm-dark-theme body :is(header,nav,main,section,article,aside,footer,form,fieldset,details,summary,dialog,.modal,.modal-content,.drawer,.panel,.card,.product-card,.cart-section,.cart-item,.cart-summary,.payment-card,.payment-instructions,.site-header-stack,.site-header-stack .topbar,.site-header-stack .lbm-search-panel){background-color:#fff!important;color:#222!important;background-image:none!important;}
+.lbm-payment-apps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:center!important;}
+.lbm-payment-apps a,.lbm-payment-apps>div{min-width:0!important;display:flex!important;justify-content:center!important;align-items:center!important;padding:5px!important;background:#fff!important;border:1px solid #ddd!important;border-radius:8px!important;}
+.lbm-payment-apps img{width:30px!important;height:30px!important;max-width:30px!important;object-fit:contain!important;}
