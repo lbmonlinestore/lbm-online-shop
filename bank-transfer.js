@@ -8,8 +8,8 @@
  const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const money=v=>"K"+Number(v||0).toLocaleString("en-ZM",{minimumFractionDigits:2,maximumFractionDigits:2});
  const PAYMENT_APPS={
-  "MTN Mobile Money":{name:"MTN MoMo",url:"https://play.google.com/store/apps/details?id=mtnft.momo.consumer",icon:"https://play-lh.googleusercontent.com/opQUKWOnbiOdFx5nzV60TZvwSBrBLhdE_px2_cN47FmFOFfyeWz_sIn9X8Frj408MYk17R4FGUdjrtjzz00doBk=w240-h480"},
-  "Airtel Money":{name:"My Airtel",url:"https://play.google.com/store/apps/details?id=com.airtel.africa.selfcare",icon:"https://play-lh.googleusercontent.com/6oh2-7M8x7cGe411dzTjvtQInFg-oANWiNmaS3949nVyhcQJTMsfgf6JbGxmk_lHzum3jGayVvrVBgkgybNG8w=w240-h480"},
+  "MTN Mobile Money":{name:"MTN MoMo",url:"https://appbiz.momo.africa",icon:"https://play-lh.googleusercontent.com/opQUKWOnbiOdFx5nzV60TZvwSBrBLhdE_px2_cN47FmFOFfyeWz_sIn9X8Frj408MYk17R4FGUdjrtjzz00doBk=w240-h480"},
+  "Airtel Money":{name:"My Airtel",url:"https://airtelafricaone.page.link",icon:"https://play-lh.googleusercontent.com/6oh2-7M8x7cGe411dzTjvtQInFg-oANWiNmaS3949nVyhcQJTMsfgf6JbGxmk_lHzum3jGayVvrVBgkgybNG8w=w240-h480"},
   "Zamtel Kwacha":{name:"My Zamtel",url:"https://play.google.com/store/apps/details?id=com.myzamtel",icon:"https://play-lh.googleusercontent.com/uyTD7epco_kUb_NUfheiSMrtJ3_ggylkx95WdQTkBaTc3rdcCkbS37O9VwNs-enYJGdprWF2xRDXir2ZeYzYnw=w240-h480"}
  };
  function paymentAppMarkup(method){
@@ -76,7 +76,7 @@ html.lbm-dark-theme .lbmPayRecipient small{color:#ddd6c9}
  function error(form,msg){let e=form.querySelector(".lbmPayError");if(!e){e=document.createElement("div");e.className="lbmPayError";form.prepend(e);}e.textContent=msg;}
  function set(title,sub,html){const m=modal();$("lbmPayTitle").textContent=title;$("lbmPaySub").textContent=sub;$("lbmPayBody").innerHTML=html;m.classList.add("open");}
  function itemsAndTotal(){if(!Array.isArray(cart)||!cart.length)throw Error("Your shopping cart is empty.");let total=0;const items=[];for(const line of cart){const p=products.find(x=>String(x.id)===String(line.id));if(!p)throw Error("A product is no longer available. Refresh the shop.");const quantity=Number(line.quantity),price=Number(p.price);if(!Number.isInteger(quantity)||quantity<1||quantity>getStock(p))throw Error("Please correct the quantity for "+p.name+".");const size=line.selectedSize||"",colour=line.selectedColour||"",sizes=getProductSizes(p),colours=getProductColours(p);if(sizes.length&&!sizes.includes(size))throw Error("Choose an available size for "+p.name+".");if(colours.length&&!colours.includes(colour))throw Error("Choose an available colour for "+p.name+".");const subtotal=price*quantity;total+=subtotal;items.push({product_id:p.id,name:p.name,price,quantity,subtotal,image_url:line.selectedImageUrl||getProductImage(p),image_index:Number(line.selectedImageIndex||0)+1,style:line.style||"Selected picture",selected_size:size||null,selected_colour:colour||null});}return{items,total};}
- async async function showCheckout(){
+ async function showCheckout(){
   let o;try{o=itemsAndTotal();}catch(e){alert(e.message);return;}
   const cfg=await (window.getLbmPaymentConfig?window.getLbmPaymentConfig():Promise.resolve(window.LBM_PAYMENT_DEFAULTS||{}));window._lbmMainPaymentConfig=cfg;
   const choices=[];
