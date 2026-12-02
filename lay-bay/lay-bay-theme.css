@@ -518,3 +518,40 @@ html.lbm-dark-theme body :is(button,input,select,textarea,a,summary):focus-visib
 html.lbm-light-theme body :is(button,input,select,textarea,a,summary):focus-visible{
  outline:2px solid #d4af37!important;outline-offset:3px!important;
 }
+
+
+/* Checkout contrast and accessible payment details — all Lay-Bay pages */
+#layBaySelectionBasket,#layBaySelectionBasket *{text-shadow:none}
+#layBaySelectionBasket.lb-basket-drawer{background:#101010!important;color:#f5f0e8!important}
+#layBaySelectionBasket .lb-basket-drawer-head{background:#101010!important}
+#layBaySelectionBasket .lb-basket-card,#layBayCheckoutPanel,#layBayCheckoutPanel .lb-basket-card{
+ background:#1c1c1c!important;color:#f5f0e8!important;border-color:#75612f!important
+}
+#layBaySelectionBasket :is(p,span,small,strong,label,li),#layBayCheckoutPanel :is(p,span,small,strong,label,li){
+ color:#f0eadf!important;opacity:1!important
+}
+#layBaySelectionBasket :is(h2,h3,h4),#layBayCheckoutPanel :is(h2,h3,h4){color:#f5d879!important}
+#layBayCheckoutPanel .lb-checkout-intro,#layBayCheckoutPanel .lb-muted{color:#e0d8c8!important}
+#layBayCheckoutPanel input,#layBayCheckoutPanel select,#layBayCheckoutPanel textarea{
+ background:#080808!important;color:#fff!important;border:1px solid #9b8757!important
+}
+#layBayCheckoutPanel input::placeholder{color:#c9c1b2!important;opacity:1!important}
+#layBayCheckoutPanel select option{background:#080808!important;color:#fff!important}
+#layBayCheckoutPanel .lb-checkout-payment-total{background:#33290f!important;color:#fff0b8!important;border-color:#c4a34a!important}
+.lb-payment-recipient{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:9px 0;padding:10px;border:1px solid #806b36;border-radius:9px;background:#17150f}
+.lb-payment-recipient strong{color:#fff!important;font-size:16px;overflow-wrap:anywhere}
+.lb-payment-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
+.lb-payment-actions button,.lb-payment-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border-radius:8px;background:#e2c15f!important;color:#17130a!important;font-weight:800;text-decoration:none;border:1px solid #e2c15f}
+.lb-payment-status{color:#f4d77c!important;font-size:13px}
+html.lbm-light-theme #layBaySelectionBasket.lb-basket-drawer{background:#fff!important;color:#202020!important}
+html.lbm-light-theme #layBaySelectionBasket .lb-basket-drawer-head{background:#fff!important}
+html.lbm-light-theme #layBaySelectionBasket .lb-basket-card,html.lbm-light-theme #layBayCheckoutPanel{background:#fff!important;color:#202020!important;border-color:#b9a36a!important}
+html.lbm-light-theme #layBaySelectionBasket :is(p,span,small,strong,label,li),html.lbm-light-theme #layBayCheckoutPanel :is(p,span,small,strong,label,li){color:#242424!important}
+html.lbm-light-theme #layBaySelectionBasket :is(h2,h3,h4),html.lbm-light-theme #layBayCheckoutPanel :is(h2,h3,h4){color:#674b12!important}
+html.lbm-light-theme #layBayCheckoutPanel .lb-checkout-intro,html.lbm-light-theme #layBayCheckoutPanel .lb-muted{color:#454545!important}
+html.lbm-light-theme #layBayCheckoutPanel input,html.lbm-light-theme #layBayCheckoutPanel select,html.lbm-light-theme #layBayCheckoutPanel textarea{background:#fff!important;color:#202020!important;border-color:#81775f!important}
+html.lbm-light-theme #layBayCheckoutPanel input::placeholder{color:#626262!important}
+html.lbm-light-theme #layBayCheckoutPanel .lb-checkout-payment-total{background:#fff5d9!important;color:#49370c!important;border-color:#b18a2b!important}
+html.lbm-light-theme .lb-payment-recipient{background:#faf7ee!important;border-color:#c9b77f}
+html.lbm-light-theme .lb-payment-recipient strong{color:#242424!important}
+html.lbm-light-theme .lb-payment-status{color:#5b4614!important}
