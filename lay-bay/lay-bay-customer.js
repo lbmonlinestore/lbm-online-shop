@@ -2995,7 +2995,9 @@ let layBaySelectionCart = [];
     const paymentTotal=createElement("div","lb-checkout-payment-total","Combined payment to send: K0.00");
     paymentTotal.id="layBayCheckoutPaymentTotal";
     const paymentNote=createElement("p","lb-muted","Your Lay-Bay basket is saved on this device while you prepare checkout. Do not close this browser before finishing. Electronic payments remain pending until the actual transaction is securely verified. A reference or uploaded receipt alone does not prove payment. Physical cash remains subject to administrator confirmation of actual receipt.");
-    layBayCheckoutPanel.append(heading,intro,lines,paymentTotal,paymentNote,methodLabel,method,paymentOptions,referenceLabel,reference,proofLabel,proof,status,submit,back);
+    const help=createElement("p","lb-checkout-intro");
+    help.innerHTML='<strong>Need help?</strong> <a href="../customer-guide.html#payments" target="_blank" rel="noopener">Click here for step-by-step payment instructions</a>. <a href="https://wa.me/260969034955" target="_blank" rel="noopener">Contact LBM on WhatsApp</a>.';
+    layBayCheckoutPanel.append(heading,intro,lines,paymentTotal,paymentNote,help,methodLabel,method,paymentOptions,referenceLabel,reference,proofLabel,proof,status,submit,back);
     $("layBaySelectionBasket").appendChild(layBayCheckoutPanel);
     method.addEventListener("change",()=>showLayBayPaymentInstructions(method.value,paymentOptions));
     return layBayCheckoutPanel;
@@ -3015,13 +3017,55 @@ let layBaySelectionCart = [];
   function showLayBayPaymentInstructions(method,container){
     if(!container)return;
     const cfg=window._lbmPaymentConfigCache||{};
-    let text="";
-    if(method==="MTN Mobile Money")text="Recipient: "+(cfg.mtn?.number||"")+" — "+(cfg.mtn?.name||"")+".";
-    if(method==="Airtel Money")text="Recipients: "+(cfg.airtel?.recipients||[]).map(x=>x.number+" — "+x.name).join("; ")+".";
-    if(method==="Zamtel Kwacha")text="Recipient: "+(cfg.zamtel?.recipient||"");
-    if(method==="Bank Transfer")text="Bank: "+[cfg.bank?.bankName,cfg.bank?.accountName,cfg.bank?.accountNumber,cfg.bank?.branch].filter(Boolean).join(" · ");
-    if(method==="Cash")text="Physical cash must be received and confirmed by an LBM administrator.";
-    container.textContent=text+(method&&method!=="Cash"?" Payment remains pending until verified. Do not rely on a screenshot or reference alone.":"");
+    container.replaceChildren();
+    if(!method)return;
+    const heading=createElement("h4","","Payment instructions");
+    container.appendChild(heading);
+    const addRecipient=(number,name,appUrl,appLabel)=>{
+      const row=createElement("div","lb-payment-recipient");
+      const details=createElement("strong","",number+" — "+name);
+      const actions=createElement("div","lb-payment-actions");
+      const copy=createElement("button","","Copy number");
+      copy.type="button";
+      copy.addEventListener("click",async()=>{
+        try{
+          await navigator.clipboard.writeText(String(number).replace(/\s+/g,""));
+          copy.textContent="Copied";
+          setTimeout(()=>{copy.textContent="Copy number";},1800);
+        }catch(_){
+          const field=document.createElement("textarea");
+          field.value=String(number).replace(/\s+/g,"");
+          field.setAttribute("readonly","");
+          field.style.position="fixed";field.style.opacity="0";
+          document.body.appendChild(field);field.select();
+          const ok=document.execCommand("copy");field.remove();
+          copy.textContent=ok?"Copied":"Select number to copy";
+          setTimeout(()=>{copy.textContent="Copy number";},1800);
+        }
+      });
+      const app=document.createElement("a");
+      app.href=appUrl;app.target="_blank";app.rel="noopener noreferrer";
+      app.textContent=appLabel;
+      actions.append(copy,app);row.append(details,actions);container.appendChild(row);
+    };
+    if(method==="MTN Mobile Money"){
+      addRecipient(cfg.mtn?.number||"+260 969 034 955",cfg.mtn?.name||"LBM",
+        "https://appbiz.momo.africa","Open MTN MoMo app");
+    }else if(method==="Airtel Money"){
+      (cfg.airtel?.recipients||[]).forEach(x=>addRecipient(x.number,x.name,
+        "https://airtelafricaone.page.link","Open MyAirtel app"));
+    }else{
+      const line=createElement("p","",method==="Cash"
+        ?"Physical cash must be received and confirmed by an LBM administrator."
+        :method==="Zamtel Kwacha"?"Zamtel recipient: "+(cfg.zamtel?.recipient||"Details not supplied.")
+        :method==="Bank Transfer"?"Bank: "+[cfg.bank?.bankName,cfg.bank?.accountName,cfg.bank?.accountNumber,cfg.bank?.branch].filter(Boolean).join(" · ")
+        :"Please obtain confirmed LBM receiving details before sending money.");
+      container.appendChild(line);
+    }
+    const warning=createElement("p","lb-payment-status",
+      method==="Cash"?"Cash deposits remain pending until an administrator confirms actual receipt."
+      :"Payment remains pending until LBM verifies the actual transaction. A reference or screenshot alone is not proof of payment.");
+    container.appendChild(warning);
   }
   function getLayBayCheckoutLines() {
     const grouped = new Map();

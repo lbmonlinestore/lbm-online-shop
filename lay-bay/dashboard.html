@@ -167,7 +167,7 @@
       .lb-panel, .lb-stat, .lb-card { padding: 13px; }
     }
   </style>
-  <link rel="stylesheet" href="lay-bay-theme.css?v=20261202">
+  <link rel="stylesheet" href="lay-bay-theme.css?v=20261202-checkout-contrast">
 </head>
 
 <body>
@@ -244,6 +244,7 @@
       Once LBM approves it, your plan becomes active and the remaining
       balance must be paid within 30 days.
     </p>
+    <p class="lb-payment-help"><strong>Need help?</strong> <a href="../customer-guide.html#payments" target="_blank" rel="noopener">Click here to learn how to make a Lay-Bay deposit</a>. You can also <a href="https://wa.me/260969034955" target="_blank" rel="noopener">contact LBM on WhatsApp</a>.</p>
 
     <form id="depositForm">
 
@@ -343,69 +344,50 @@
     if(cfg.zamtel?.enabled)method.add(new Option("Zamtel Kwacha","Zamtel Kwacha"));
     if(cfg.bank?.enabled)method.add(new Option("Bank Transfer","Bank Transfer"));
   });
+  function addRecipient(number,name,appUrl,appLabel){
+    const row=document.createElement("div");row.className="lb-payment-recipient";
+    const details=document.createElement("strong");details.textContent=number+" — "+name;
+    const actions=document.createElement("div");actions.className="lb-payment-actions";
+    const copy=document.createElement("button");copy.type="button";copy.textContent="Copy number";
+    copy.addEventListener("click",async()=>{
+      const value=String(number).replace(/\s+/g,"");
+      try{await navigator.clipboard.writeText(value);copy.textContent="Copied";}
+      catch(_){const field=document.createElement("textarea");field.value=value;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();const ok=document.execCommand("copy");field.remove();copy.textContent=ok?"Copied":"Copy unavailable";}
+      window.setTimeout(()=>copy.textContent="Copy number",1800);
+    });
+    const app=document.createElement("a");app.href=appUrl;app.target="_blank";app.rel="noopener noreferrer";app.textContent=appLabel;
+    actions.append(copy,app);row.append(details,actions);instructions.appendChild(row);
+  }
   method.addEventListener("change", function () {
-    const selected = method.value;
-
-    instructions.innerHTML = "";
-    instructions.classList.add("lb-hidden");
-
-    if (!selected) return;
-
-    instructions.classList.remove("lb-hidden");
-
-    if (selected === "MTN Mobile Money") {
-      const heading = document.createElement("h3");
-      heading.textContent = "LBM MTN MoMo Receiving Account";
-      const number = document.createElement("p");
-      number.className = "receiving-number";
-      number.textContent = window._lbmDashboardPaymentConfig?.mtn?.number || "+260 969 034 955";
-      const account = document.createElement("p");
-      account.textContent = "Account name: "+(window._lbmDashboardPaymentConfig?.mtn?.name || "Bernard Mwansa");
-      const warning = document.createElement("p");
-      warning.className = "payment-warning";
-      warning.textContent = "Use the exact amount due. Your Lay-Bay deposit remains pending until LBM verifies the actual transaction. A reference or screenshot alone is not proof of payment.";
-      instructions.append(heading, number, account, warning);
-
-    } else if (selected === "Airtel Money") {
-      const heading = document.createElement("h3");
-      heading.textContent = "LBM Airtel Money Receiving Accounts";
-      const first = document.createElement("p");
-      first.className = "receiving-number";
-      first.textContent = (window._lbmDashboardPaymentConfig?.airtel?.recipients?.[0]?.number || "+260 975 004 041")+" — "+(window._lbmDashboardPaymentConfig?.airtel?.recipients?.[0]?.name || "Bernard Mwansa");
-      const second = document.createElement("p");
-      second.className = "receiving-number";
-      second.textContent = (window._lbmDashboardPaymentConfig?.airtel?.recipients?.[1]?.number || "+260 571 662 060")+" — "+(window._lbmDashboardPaymentConfig?.airtel?.recipients?.[1]?.name || "Langson Malama");
-      const warning = document.createElement("p");
-      warning.className = "payment-warning";
-      warning.textContent = "Use either listed recipient and the exact amount due. Your Lay-Bay deposit remains pending until LBM verifies the actual transaction. A reference or screenshot alone is not proof of payment.";
-      instructions.append(heading, first, second, warning);
-    } else {
-      const cfg=window._lbmDashboardPaymentConfig||{};
-      const heading = document.createElement("h3");
-      heading.textContent = selected + " Payment Instructions";
-      const message = document.createElement("p");
+    const selected=method.value;instructions.replaceChildren();instructions.classList.toggle("lb-hidden",!selected);
+    if(!selected)return;
+    const heading=document.createElement("h3");heading.textContent=selected+" Payment Instructions";instructions.appendChild(heading);
+    const cfg=window._lbmDashboardPaymentConfig||{};
+    if(selected==="MTN Mobile Money"){
+      addRecipient(cfg.mtn?.number||"+260 969 034 955",cfg.mtn?.name||"LBM",
+        "https://appbiz.momo.africa","Find MTN MoMo app");
+    }else if(selected==="Airtel Money"){
+      (cfg.airtel?.recipients||[]).forEach(x=>addRecipient(x.number,x.name,
+        "https://airtelafricaone.page.link","Open MyAirtel app"));
+    }else{
+      const message=document.createElement("p");
       if(selected==="Cash")message.textContent="Physical cash must be handed to LBM and confirmed by an administrator before the deposit is approved.";
       else if(selected==="Zamtel Kwacha")message.textContent="Zamtel recipient: "+(cfg.zamtel?.recipient||"Details not supplied.");
       else if(selected==="Bank Transfer")message.textContent="Bank: "+[cfg.bank?.bankName,cfg.bank?.accountName,cfg.bank?.accountNumber,cfg.bank?.branch].filter(Boolean).join(" · ");
-      else message.textContent="Please obtain confirmed LBM receiving details before sending money.";
-
-      const warning = document.createElement("p");
-      warning.className = "payment-warning";
-      warning.textContent = selected === "Cash"
-        ? "Your deposit remains pending until an LBM administrator confirms actual cash receipt."
-        : "Your deposit remains pending until LBM verifies the actual transaction. A reference or screenshot alone is not proof of payment.";
-
-      instructions.append(heading, message, warning);
+      instructions.appendChild(message);
     }
-  });
+    const warning=document.createElement("p");warning.className="payment-warning";
+    warning.textContent=selected==="Cash"?"Cash remains pending until an administrator confirms actual receipt.":"Electronic payments remain pending until LBM verifies the actual transaction. A reference or screenshot alone is not proof.";
+    instructions.appendChild(warning);
+  });;
 })();
 </script>
 
 <!-- Main Lay-Bay customer functionality -->
 <script src="customer-header.js"></script>
-<script src="lay-bay-customer.js?v=20261202-admin-payment-controls"></script>
+<script src="lay-bay-customer.js?v=20261202-copy-app-links"></script>
 
 <script src="../lbm-customer-behaviour-analytics.js?v=1" defer></script>
-<script src="lay-bay-theme.js?v=20261202-admin-payment-controls"></script>
+<script src="lay-bay-theme.js?v=20261202-checkout-contrast"></script>
 </body>
 </html>
