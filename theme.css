@@ -164,3 +164,18 @@ html.lbm-light-theme body .payment-card p,html.lbm-light-theme body .payment-car
 .lbm-payment-options{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important}
 .lbm-payment-options .payment-card{min-height:175px;overflow-wrap:anywhere}
 .lbm-payment-options .payment-card small{font-size:11px;font-weight:700}
+
+
+/* Checkout modal: enforce readable foreground/background pairs in both modes. */
+html.lbm-dark-theme body .lbmPayDialog{background:#171717!important;color:#f5f0e3!important;border:1px solid #51462b!important}
+html.lbm-dark-theme body .lbmPayDialog :is(h1,h2,h3,strong,label,summary){color:#f5f0e3!important}
+html.lbm-dark-theme body .lbmPayDialog :is(p,small,span){color:#ddd6c9!important}
+html.lbm-dark-theme body .lbmPayDialog :is(input,textarea,select){background:#202020!important;color:#fff!important;border-color:#81775f!important}
+html.lbm-dark-theme body .lbmPayDialog :is(input,textarea)::placeholder{color:#c2bbaf!important;opacity:1!important}
+html.lbm-dark-theme body .lbmPayDialog :is(.lbmPayBtn,.lbmPayClose){background:#e7cc78!important;color:#171717!important}
+html.lbm-light-theme body .lbmPayDialog{background:#fff!important;color:#202020!important;border:1px solid #ded8ca!important}
+html.lbm-light-theme body .lbmPayDialog :is(h1,h2,h3,strong,label,summary){color:#202020!important}
+html.lbm-light-theme body .lbmPayDialog :is(p,small,span){color:#454545!important}
+html.lbm-light-theme body .lbmPayDialog :is(input,textarea,select){background:#fff!important;color:#202020!important;border-color:#8b857b!important}
+html.lbm-light-theme body .lbmPayDialog :is(input,textarea)::placeholder{color:#626262!important;opacity:1!important}
+html.lbm-light-theme body .lbmPayDialog :is(.lbmPayBtn,.lbmPayClose){background:#171717!important;color:#fff!important}

@@ -2995,7 +2995,11 @@ let layBaySelectionCart = [];
     const paymentTotal=createElement("div","lb-checkout-payment-total","Combined payment to send: K0.00");
     paymentTotal.id="layBayCheckoutPaymentTotal";
     const paymentNote=createElement("p","lb-muted","Your Lay-Bay basket is saved on this device while you prepare checkout. Do not close this browser before finishing. Electronic payments remain pending until the actual transaction is securely verified. A reference or uploaded receipt alone does not prove payment. Physical cash remains subject to administrator confirmation of actual receipt.");
-    layBayCheckoutPanel.append(heading,intro,lines,paymentTotal,paymentNote,methodLabel,method,paymentOptions,referenceLabel,reference,proofLabel,proof,status,submit,back);
+    const help=document.createElement("details");
+    help.className="lb-checkout-help";
+    help.innerHTML='<summary>Need help? Click here</summary><div><p>Keep this page open while you prepare your payment. A submitted reference or screenshot does not confirm payment.</p><a href="../customer-guide.html#payments">Open the payment guide</a> · <a href="https://wa.me/260969034955" target="_blank" rel="noopener noreferrer">Contact LBM support</a> · <a href="tel:+260969034955">Call LBM</a></div>';
+
+    layBayCheckoutPanel.append(heading,intro,lines,paymentTotal,paymentNote,help,methodLabel,method,paymentOptions,referenceLabel,reference,proofLabel,proof,status,submit,back);
     $("layBaySelectionBasket").appendChild(layBayCheckoutPanel);
     method.addEventListener("change",()=>showLayBayPaymentInstructions(method.value,paymentOptions));
     return layBayCheckoutPanel;
@@ -3007,10 +3011,20 @@ let layBaySelectionCart = [];
     const add=(value,label)=>{const option=document.createElement("option");option.value=value;option.textContent=label;select.appendChild(option);};
     add("","Choose payment method");
     if(cfg.cash?.enabled!==false)add("Cash","Physical cash — administrator confirms receipt");
-    if(cfg.mtn?.enabled)add("MTN Mobile Money","MTN MoMo");
-    if(cfg.airtel?.enabled)add("Airtel Money","Airtel Money");
+    if(false && cfg.mtn?.enabled)add("MTN Mobile Money","MTN MoMo");
+    if(false && cfg.airtel?.enabled)add("Airtel Money","Airtel Money");
     if(cfg.zamtel?.enabled)add("Zamtel Kwacha","Zamtel Kwacha");
     if(cfg.bank?.enabled)add("Bank Transfer","Bank Transfer");
+  }
+  function layBayPaymentAppShortcuts(){
+    const mtnIcon="https://play-lh.googleusercontent.com/opQUKWOnbiOdFx5nzV60TZvwSBrBLhdE_px2_cN47FmFOFfyeWz_sIn9X8Frj408MYk17R4FGUdjrtjzz00doBk=w240-h480";
+    const airtelIcon="https://play-lh.googleusercontent.com/6oh2-7M8x7cGe411dzTjvtQInFg-oANWiNmaS3949nVyhcQJTMsfgf6JbGxmk_lHzum3jGayVvrVBgkgybNG8w=w240-h480";
+    const zamtelIcon="https://play-lh.googleusercontent.com/uyTD7epco_kUb_NUfheiSMrtJ3_ggylkx95WdQTkBaTc3rdcCkbS37O9VwNs-enYJGdprWF2xRDXir2ZeYzYnw=w240-h480";
+    return '<div class="lb-checkout-apps" aria-label="Mobile money app shortcuts">'+
+      '<a href="https://appbiz.momo.africa" target="_blank" rel="noopener noreferrer"><img src="'+mtnIcon+'" alt="MTN MoMo app icon"><span>Open MTN MoMo ↗</span></a>'+
+      '<a href="https://airtelafricaone.page.link" target="_blank" rel="noopener noreferrer"><img src="'+airtelIcon+'" alt="Airtel Money app icon"><span>Open Airtel Money ↗</span></a>'+
+      '<div><img src="'+zamtelIcon+'" alt="Zamtel Kwacha app icon"><span>Zamtel Kwacha</span></div></div>'+
+      '<p class="lb-muted">App shortcuts do not submit or verify payments. MTN and Airtel payment submission remains unavailable until secure provider verification is connected.</p>';
   }
   function showLayBayPaymentInstructions(method,container){
     if(!container)return;
@@ -3021,7 +3035,7 @@ let layBaySelectionCart = [];
     if(method==="Zamtel Kwacha")text="Recipient: "+(cfg.zamtel?.recipient||"");
     if(method==="Bank Transfer")text="Bank: "+[cfg.bank?.bankName,cfg.bank?.accountName,cfg.bank?.accountNumber,cfg.bank?.branch].filter(Boolean).join(" · ");
     if(method==="Cash")text="Physical cash must be received and confirmed by an LBM administrator.";
-    container.textContent=text+(method&&method!=="Cash"?" Payment remains pending until verified. Do not rely on a screenshot or reference alone.":"");
+    container.innerHTML='<p>'+safe(text+(method&&method!=="Cash"?" Payment remains pending until verified. Do not rely on a screenshot or reference alone.":""))+'</p>'+layBayPaymentAppShortcuts();
   }
   function getLayBayCheckoutLines() {
     const grouped = new Map();

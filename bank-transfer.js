@@ -10,11 +10,19 @@
  const PAYMENT_APPS={
   "MTN Mobile Money":{name:"MTN MoMo",url:"https://appbiz.momo.africa",icon:"https://play-lh.googleusercontent.com/opQUKWOnbiOdFx5nzV60TZvwSBrBLhdE_px2_cN47FmFOFfyeWz_sIn9X8Frj408MYk17R4FGUdjrtjzz00doBk=w240-h480"},
   "Airtel Money":{name:"My Airtel",url:"https://airtelafricaone.page.link",icon:"https://play-lh.googleusercontent.com/6oh2-7M8x7cGe411dzTjvtQInFg-oANWiNmaS3949nVyhcQJTMsfgf6JbGxmk_lHzum3jGayVvrVBgkgybNG8w=w240-h480"},
-  "Zamtel Kwacha":{name:"My Zamtel",url:"https://play.google.com/store/apps/details?id=com.myzamtel",icon:"https://play-lh.googleusercontent.com/uyTD7epco_kUb_NUfheiSMrtJ3_ggylkx95WdQTkBaTc3rdcCkbS37O9VwNs-enYJGdprWF2xRDXir2ZeYzYnw=w240-h480"}
  };
  function paymentAppMarkup(method){
   const app=PAYMENT_APPS[method];if(!app)return "";
   return '<a class="lbmPayAppLink" href="'+app.url+'" target="_blank" rel="noopener noreferrer"><img src="'+app.icon+'" alt="'+esc(app.name)+' app icon" loading="lazy"><span><strong>'+esc(app.name)+'</strong><small>Open app</small></span><span aria-hidden="true">↗</span></a>';
+ }
+ function paymentAppHelpMarkup(){
+  const mtn=PAYMENT_APPS["MTN Mobile Money"],airtel=PAYMENT_APPS["Airtel Money"];
+  const zamtelIcon="https://play-lh.googleusercontent.com/uyTD7epco_kUb_NUfheiSMrtJ3_ggylkx95WdQTkBaTc3rdcCkbS37O9VwNs-enYJGdprWF2xRDXir2ZeYzYnw=w240-h480";
+  return '<div class="lbmPayAppDirectory" aria-label="Mobile money app shortcuts">'+
+   '<a class="lbmPayAppLink" href="'+mtn.url+'" target="_blank" rel="noopener noreferrer"><img src="'+mtn.icon+'" alt="MTN MoMo app icon"><span><strong>MTN MoMo</strong><small>Open app</small></span><span aria-hidden="true">↗</span></a>'+
+   '<a class="lbmPayAppLink" href="'+airtel.url+'" target="_blank" rel="noopener noreferrer"><img src="'+airtel.icon+'" alt="Airtel Money app icon"><span><strong>Airtel Money</strong><small>Open app</small></span><span aria-hidden="true">↗</span></a>'+
+   '<div class="lbmPayAppLink lbmPayAppUnavailable"><img src="'+zamtelIcon+'" alt="Zamtel Kwacha app icon"><span><strong>Zamtel Kwacha</strong><small>App launch link not configured</small></span></div>'+
+   '</div><p class="lbmPayNote">App shortcuts only open provider apps. They do not enable payment submission or verify a transaction.</p>';
  }
  function recipientMarkup(number,name){
   if(!number)return "";
@@ -62,7 +70,15 @@ html.lbm-dark-theme .lbmPayBtn:disabled{background:#756b50!important;color:#f5f0
 .lbmPayMethods label>a{font-size:12px;font-weight:700;white-space:nowrap;color:#8a6a12;text-decoration:underline}
 html.lbm-dark-theme .lbmPayMethods label>a{color:#f2d46e!important}
 .lbmPayAppLink{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid #d3bd75;border-radius:10px;text-decoration:none;color:inherit;background:rgba(212,175,55,.08);margin:8px 0}
-.lbmPayAppLink img{width:48px;height:48px;object-fit:cover;border-radius:11px}
+.lbmPayAppLink img{width:48px;height:48px;object-fit:contain;border-radius:11px;background:#fff;padding:3px;box-sizing:border-box}
+.lbmPayAppDirectory{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;margin-top:8px}
+.lbmPayAppUnavailable{cursor:default;opacity:.8}
+.lbmPayHelpNotice{padding:11px 13px;margin:10px 0;border:1px solid #b89532;border-radius:9px;background:#fff9e8;color:#30270f;font-size:13px;line-height:1.5}
+.lbmPayHelpNotice strong{display:block;margin-bottom:3px}
+html.lbm-dark-theme .lbmPayHelpNotice{background:#282211!important;color:#fff0bf!important;border-color:#8c7432!important}
+html.lbm-light-theme .lbmPayHelpNotice{background:#fff9e8!important;color:#30270f!important;border-color:#b89532!important}
+html.lbm-dark-theme .lbmPayAppLink{background:#211d10!important;color:#f5f0e3!important;border-color:#8c7432!important}
+html.lbm-light-theme .lbmPayAppLink{background:#fffaf0!important;color:#202020!important;border-color:#b89532!important}
 .lbmPayAppLink span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px}
 .lbmPayAppLink small,.lbmPayRecipient small{font-size:11px;opacity:.8}
 .lbmPayRecipient{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;margin:7px 0;border:1px solid #c9b46d;border-radius:9px}
@@ -88,7 +104,7 @@ html.lbm-dark-theme .lbmPayRecipient small{color:#ddd6c9}
   const methodHtml=choices.map((x,i)=>{const app=PAYMENT_APPS[x[0]];const brand=app?'<span class="lbmPayMethodBrand"><img src="'+app.icon+'" alt="'+esc(app.name)+' app icon" loading="lazy"><span>'+esc(x[1])+'</span></span>':'<span class="lbmPayMethodBrand"><span>'+esc(x[1])+'</span></span>';return '<label><input type="radio" name="lbmPayMethod" value="'+esc(x[0])+'" '+(i===0?'checked':'')+'>'+brand+'</label>';}).join('');
   if(!choices.length){alert("LBM has not enabled any payment methods. Please contact the shop.");return;}
   const m=modal();$("lbmPayTitle").textContent="Secure LBM checkout";$("lbmPaySub").textContent="Your order is saved before payment begins.";
-  $("lbmPayBody").innerHTML='<form id="lbmPayDetails" class="lbmPayForm"><label>Full name</label><input id="lbmPayName" required maxlength="120" autocomplete="name"><label>Phone number</label><input id="lbmPayPhone" type="tel" required maxlength="30" autocomplete="tel"><label>Delivery address or pickup location</label><textarea id="lbmPayAddress" required maxlength="500" rows="2"></textarea><label>Payment method</label><div class="lbmPayMethods">'+methodHtml+'</div><div id="lbmPayInstructions" class="lbmPayNote" aria-live="polite"></div><p><strong>Order total: '+money(o.total)+'</strong></p><p class="lbmPayNote">Your order is saved first. Do not close this browser before saving your order number and recovery code. Electronic payments remain pending until the actual transaction is securely verified. A transfer, SMS, screenshot or customer-entered reference alone does not complete checkout.</p><button class="lbmPayBtn" type="submit">SAVE ORDER AND CONTINUE</button></form><details class="lbmPayHelp"><summary>Have a question? Need help?</summary><p>Contact LBM if you need assistance with payment or order recovery.</p><a href="https://wa.me/'+PHONE+'" target="_blank" rel="noopener">WhatsApp LBM</a><a href="tel:+260969034955">Call LBM</a></details><hr><details class="lbmPayHelp"><summary>Already saved an order? Resume checkout</summary><form id="lbmPayRecoverForm" class="lbmPayForm"><label>Order number</label><input id="lbmRecoverOrderId" inputmode="numeric" pattern="[0-9]+" required><label>Recovery code</label><input id="lbmRecoverCode" autocomplete="off" minlength="64" maxlength="64" required><button class="lbmPayBtn" type="submit">RECOVER SAVED ORDER</button></form></details>';
+  $("lbmPayBody").innerHTML='<form id="lbmPayDetails" class="lbmPayForm"><label>Full name</label><input id="lbmPayName" required maxlength="120" autocomplete="name"><label>Phone number</label><input id="lbmPayPhone" type="tel" required maxlength="30" autocomplete="tel"><label>Delivery address or pickup location</label><textarea id="lbmPayAddress" required maxlength="500" rows="2"></textarea><label>Payment method</label><div class="lbmPayMethods">'+methodHtml+'</div><div id="lbmPayInstructions" class="lbmPayNote" aria-live="polite"></div><p><strong>Order total: '+money(o.total)+'</strong></p><div class="lbmPayHelpNotice"><strong>Need help during checkout?</strong> Expand “Need help? Click here” below for the payment guide or LBM support. Keep this page open until your order is saved and its status is checked.</div>'+paymentAppHelpMarkup()+'<p class="lbmPayNote">Your order is saved first. Do not close this browser before saving your order number and recovery code. Electronic payments remain pending until the actual transaction is securely verified. A transfer, SMS, screenshot or customer-entered reference alone does not complete checkout.</p><button class="lbmPayBtn" type="submit">SAVE ORDER AND CONTINUE</button></form><details class="lbmPayHelp"><summary>Have a question? Need help?</summary><p>Contact LBM if you need assistance with payment or order recovery.</p><a href="https://wa.me/'+PHONE+'" target="_blank" rel="noopener">WhatsApp LBM</a><a href="tel:+260969034955">Call LBM</a></details><hr><details class="lbmPayHelp"><summary>Already saved an order? Resume checkout</summary><form id="lbmPayRecoverForm" class="lbmPayForm"><label>Order number</label><input id="lbmRecoverOrderId" inputmode="numeric" pattern="[0-9]+" required><label>Recovery code</label><input id="lbmRecoverCode" autocomplete="off" minlength="64" maxlength="64" required><button class="lbmPayBtn" type="submit">RECOVER SAVED ORDER</button></form></details>';
   const showInstructions=()=>{const selected=$("lbmPayDetails").querySelector('input[name="lbmPayMethod"]:checked')?.value;const item=choices.find(x=>x[0]===selected);const box=$("lbmPayInstructions");box.innerHTML=item?paymentDetailsMarkup(selected,cfg):"Select a payment method.";wirePaymentCopy(box);};
   $("lbmPayDetails").querySelectorAll('input[name="lbmPayMethod"]').forEach(x=>x.addEventListener("change",showInstructions));
   showInstructions();$("lbmPayDetails").onsubmit=submitOrder;$("lbmPayRecoverForm").onsubmit=resumeOrder;m.classList.add("open");

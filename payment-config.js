@@ -1,11 +1,12 @@
-/* Shared LBM payment configuration. Public checkout reads only display/availability settings.
-   Payment verification remains server-controlled and is never inferred from these settings. */
+/* Shared LBM payment configuration. Public checkout reads display settings only.
+   MTN/Airtel remain fail-closed until real provider verification is connected. */
 (function(){
  "use strict";
+ const PROVIDER_VERIFICATION_CONNECTED=false;
  const defaults={
   cash:{enabled:true},
-  mtn:{enabled:true,number:"+260 969 034 955",name:"Bernard Mwansa"},
-  airtel:{enabled:true,recipients:[{number:"+260 975 004 041",name:"Bernard Mwansa"},{number:"+260 571 662 060",name:"Langson Malama"}]},
+  mtn:{enabled:false,number:"+260 969 034 955",name:"Bernard Mwansa"},
+  airtel:{enabled:false,recipients:[{number:"+260 975 004 041",name:"Bernard Mwansa"},{number:"+260 571 662 060",name:"Langson Malama"}]},
   zamtel:{enabled:false,recipient:""},
   bank:{enabled:false,bankName:"",accountName:"",accountNumber:"",branch:""}
  };
@@ -15,8 +16,8 @@
   if(!p||typeof p!=="object")p={};
   return {
    cash:{enabled:p.cash?.enabled!==false},
-   mtn:{enabled:p.mtn?.enabled===true,number:String(p.mtn?.number||defaults.mtn.number),name:String(p.mtn?.name||defaults.mtn.name)},
-   airtel:{enabled:p.airtel?.enabled===true,recipients:Array.isArray(p.airtel?.recipients)?p.airtel.recipients.filter(x=>x&&x.number&&x.name).slice(0,2):defaults.airtel.recipients},
+   mtn:{enabled:PROVIDER_VERIFICATION_CONNECTED && p.mtn?.enabled===true,number:String(p.mtn?.number||defaults.mtn.number),name:String(p.mtn?.name||defaults.mtn.name)},
+   airtel:{enabled:PROVIDER_VERIFICATION_CONNECTED && p.airtel?.enabled===true,recipients:Array.isArray(p.airtel?.recipients)?p.airtel.recipients.filter(x=>x&&x.number&&x.name).slice(0,2):defaults.airtel.recipients},
    zamtel:{enabled:p.zamtel?.enabled===true,recipient:String(p.zamtel?.recipient||"")},
    bank:{enabled:p.bank?.enabled===true,bankName:String(p.bank?.bankName||""),accountName:String(p.bank?.accountName||""),accountNumber:String(p.bank?.accountNumber||""),branch:String(p.bank?.branch||"")}
   };

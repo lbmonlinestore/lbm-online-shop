@@ -1449,8 +1449,11 @@ function updateCart() {
 
     if (checkoutButton) {
 
-        checkoutButton.disabled =
-            cart.length === 0 || stockExceeded;
+        // Keep the button interactive for an empty cart so the customer gets
+        // an explicit message; block only when a selected quantity exceeds stock.
+        checkoutButton.disabled = stockExceeded;
+        checkoutButton.type = "button";
+        checkoutButton.setAttribute("aria-disabled", String(stockExceeded));
 
     }
 
