@@ -3027,12 +3027,12 @@ let layBaySelectionCart = [];
       copy.type="button";
       copy.addEventListener("click",async()=>{
         try{
-          await navigator.clipboard.writeText(String(number).replace(/\\s+/g,""));
+          await navigator.clipboard.writeText(String(number).replace(/\s+/g,""));
           copy.textContent="Copied";
           setTimeout(()=>{copy.textContent="Copy number";},1800);
         }catch(_){
           const field=document.createElement("textarea");
-          field.value=String(number).replace(/\\s+/g,"");
+          field.value=String(number).replace(/\s+/g,"");
           field.setAttribute("readonly","");
           field.style.position="fixed";field.style.opacity="0";
           document.body.appendChild(field);field.select();
@@ -3048,7 +3048,7 @@ let layBaySelectionCart = [];
     };
     if(method==="MTN Mobile Money"){
       addRecipient(cfg.mtn?.number||"+260 969 034 955",cfg.mtn?.name||"LBM",
-        "https://play.google.com/store/apps/details?id=mtnft.momo.consumer","Open MTN MoMo app");
+        "https://play.google.com/store/search?q=MTN%20MoMo&c=apps","Open MTN MoMo app");
     }else if(method==="Airtel Money"){
       (cfg.airtel?.recipients||[]).forEach(x=>addRecipient(x.number,x.name,
         "https://www.airtel.co.zm/zm/personal/my-airtel-app","Open MyAirtel app"));
