@@ -128,7 +128,18 @@ html.lbm-dark-theme .lbmPayRecipient small{color:#ddd6c9}
   wirePaymentCopy($("lbmPayBody"));$("lbmCheckPayment").onclick=checkAndComplete;
  }
  async function checkAndComplete(){const btn=$("lbmCheckPayment");if(!active)return;btn.disabled=true;btn.textContent="CHECKING PAYMENT...";try{const r=await supabaseClient.rpc("get_lbm_checkout_order_secure",{p_order_id:active.id,p_recovery_code:active.code});if(r.error)throw r.error;const d=r.data;if(d.payment_status!=="Paid"){showPending(d);$("lbmPayBody").insertAdjacentHTML("afterbegin",'<div class="lbmPayError">Payment has not yet been confirmed. Checkout remains locked. Please try again after LBM confirms receipt.</div>');return;}const done=await supabaseClient.rpc("complete_lbm_checkout_secure",{p_order_id:active.id,p_recovery_code:active.code});if(done.error)throw done.error;if(!done.data?.success)throw Error("The server did not confirm checkout completion.");const o=done.data,rows=(Array.isArray(o.items)?o.items:[]).map(i=>(i.name||"Product")+" — "+(i.style||"Selected item")+(i.selected_size?", Size: "+i.selected_size:"")+(i.selected_colour?", Colour: "+i.selected_colour:"")+", Qty: "+i.quantity+", Subtotal: "+formatPrice(i.subtotal??Number(i.price||0)*Number(i.quantity||0)));const msg=["CONFIRMED LBM ONLINE SHOP ORDER","","ORDER REFERENCE: "+(o.payment_reference||("LBM-"+o.order_id)),"Customer: "+o.customer_name,"Phone: "+o.phone,"Address: "+(o.address||"Not specified"),"Payment method: "+o.payment_method,"Payment status: VERIFIED","","ORDER DETAILS:",...rows,"","TOTAL: "+formatPrice(o.total),"","Payment has been verified by LBM. Please confirm delivery arrangements."].join("\n");cart=[];saveCart();updateCart();if(cartSection)cartSection.classList.remove("open");set("Checkout completed","Payment verified for "+(o.payment_reference||("LBM-"+o.order_id)),'<div class="lbmPaySuccess">Payment verified. Your order is ready to be sent to LBM on WhatsApp.</div><button id="lbmSendWhatsApp" class="lbmPayBtn" type="button">SEND CONFIRMED ORDER TO WHATSAPP</button>');$("lbmSendWhatsApp").onclick=()=>window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg),"_blank","noopener");active=null;}catch(x){showPending({order_id:active.id,payment_status:"Verification could not be completed"});$("lbmPayBody").insertAdjacentHTML("afterbegin",'<div class="lbmPayError">'+esc(x.message||"Verification failed. Please retry.")+'</div>');}finally{const b=$("lbmCheckPayment");if(b){b.disabled=false;b.textContent="CHECK PAYMENT AND FINISH CHECKOUT";}}}
- function intercept(e){e.preventDefault();e.stopImmediatePropagation();if(!cart.length){alert("Your shopping cart is empty.");return;}showCheckout().catch(error=>{console.error("LBM checkout could not open:",error);alert("Checkout could not be opened. Your cart has been preserved. Please refresh the page and try again.");});}
- function install(){const b=$("checkout-button");if(!b)return;b.addEventListener("click",intercept,true);b.textContent="PROCEED TO CHECKOUT";}
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install);else install();
+ function intercept(e){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();if(!Array.isArray(cart)||!cart.length){alert("Your shopping cart is empty.");return;}showCheckout().catch(error=>{console.error("LBM checkout could not open:",error);alert("Checkout could not be opened. Your cart has been preserved. Please refresh the page and try again.");});}
+ function install(){
+  if(window.LBM_PAYMENT_FIRST_CHECKOUT_READY)return;
+  document.addEventListener("click",function(e){
+   const target=e.target;
+   const button=target&&typeof target.closest==="function"?target.closest("#checkout-button"):null;
+   if(!button)return;
+   intercept(e);
+  },true);
+  window.LBM_PAYMENT_FIRST_CHECKOUT_READY=true;
+  const b=$("checkout-button");
+  if(b){b.textContent="PROCEED TO CHECKOUT";b.type="button";}
+ }
+ install();
 })();
