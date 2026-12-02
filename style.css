@@ -1627,3 +1627,127 @@ html.lbm-light-theme body #lbmPayModal .lbmPayAppLink{display:flex!important;ali
 html.lbm-light-theme body #lbmPayModal .lbmPayAppLink img{width:27px!important;height:27px!important;flex:0 0 27px!important}
 html.lbm-light-theme body #lbmPayModal .lbmPayAppLink span:nth-child(2){min-width:0!important;overflow-wrap:anywhere!important}
 @media(max-width:380px){html.lbm-light-theme body .lbm-payment-apps .lbm-payment-brand{gap:4px!important;padding:6px 3px!important}html.lbm-light-theme body .lbm-payment-apps .lbm-payment-brand img{width:25px!important;height:25px!important;flex-basis:25px!important}html.lbm-light-theme body .lbm-payment-apps .lbm-payment-brand strong{font-size:9px!important}html.lbm-light-theme body .lbm-payment-apps .lbm-payment-brand small{font-size:8px!important}}
+
+
+/* LBM LIGHT CHECKOUT + DEPARTMENT CONTRAST REPAIR (scoped) */
+html.lbm-light-theme #lbmPayModal {
+  background: rgba(247,245,239,.92) !important;
+  backdrop-filter: blur(5px);
+}
+html.lbm-light-theme #lbmPayModal .lbmPayDialog {
+  background: #ffffff !important;
+  color: #202020 !important;
+  border: 1px solid #d8c48b !important;
+  box-shadow: 0 18px 55px rgba(54,42,14,.18) !important;
+}
+html.lbm-light-theme #lbmPayModal .lbmPayHead {
+  border-bottom: 1px solid #e7dfcd !important;
+}
+html.lbm-light-theme #lbmPayModal .lbmPayHead h2 {
+  color: #755817 !important;
+}
+html.lbm-light-theme #lbmPayModal .lbmPayHead p,
+html.lbm-light-theme #lbmPayModal .lbmPayForm label,
+html.lbm-light-theme #lbmPayModal .lbmPayNote,
+html.lbm-light-theme #lbmPayModal .lbmPayHelp,
+html.lbm-light-theme #lbmPayModal .lbmPayHelp summary,
+html.lbm-light-theme #lbmPayModal .lbmPayMethods label {
+  color: #333333 !important;
+}
+html.lbm-light-theme #lbmPayModal .lbmPayForm input,
+html.lbm-light-theme #lbmPayModal .lbmPayForm textarea {
+  background: #ffffff !important;
+  color: #202020 !important;
+  border: 1px solid #bdb5a4 !important;
+  border-radius: 8px !important;
+}
+html.lbm-light-theme #lbmPayModal .lbmPayMethods label {
+  background: #fffdf8 !important;
+  border: 1px solid #ded4bb !important;
+}
+html.lbm-light-theme #lbmPayModal .lbmPayClose {
+  background: #f6efdE !important;
+  color: #4b390e !important;
+  border: 1px solid #d6c18a !important;
+  cursor: pointer;
+}
+html.lbm-light-theme #lbmPayModal .lbmPayBtn,
+html.lbm-light-theme #lbmPayModal .lbmPayCopy {
+  background: #e7c75b !important;
+  color: #211a08 !important;
+  border: 1px solid #b89532 !important;
+  border-radius: 8px !important;
+  font-weight: 800 !important;
+}
+html.lbm-light-theme #lbmPayModal .lbmPayBtn:hover,
+html.lbm-light-theme #lbmPayModal .lbmPayCopy:hover {
+  background: #f0d77d !important;
+}
+html.lbm-light-theme #lbmPayModal .lbmPayRef {
+  background: #fff8e6 !important;
+  color: #5b4512 !important;
+  border: 1px solid #d8c48b !important;
+}
+html.lbm-light-theme #lbmPayModal .lbmPayError {
+  background: #fff0ef !important;
+  color: #8e2424 !important;
+  border: 1px solid #e2aaaa !important;
+}
+html.lbm-light-theme #lbmPayModal .lbmPaySuccess {
+  background: #edf8ef !important;
+  color: #205d32 !important;
+  border: 1px solid #b9d9c0 !important;
+}
+html.lbm-light-theme #lbmPayModal .lbmPayHelp a,
+html.lbm-light-theme #lbmPayModal .lbmPayNote a {
+  color: #684d0e !important;
+  text-decoration: underline;
+}
+
+/* Department image cards: use a light caption panel and explicit readable text. */
+html.lbm-light-theme body .lbm-department-card {
+  color: #202020 !important;
+  background-color: #ffffff !important;
+  border: 1px solid #d8c48b !important;
+}
+html.lbm-light-theme body .lbm-department-card:before {
+  background: linear-gradient(0deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.94) 43%, rgba(255,255,255,0) 100%) !important;
+}
+html.lbm-light-theme body .lbm-department-card span {
+  color: #755817 !important;
+  text-shadow: none !important;
+}
+html.lbm-light-theme body .lbm-department-card strong {
+  color: #171717 !important;
+  text-shadow: none !important;
+}
+html.lbm-light-theme body .lbm-department-card small {
+  color: #454545 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html.lbm-light-theme body .lbm-menu-panel {
+  background: #ffffff !important;
+  color: #202020 !important;
+  border: 1px solid #e2dac8 !important;
+  box-shadow: 0 12px 30px rgba(35,28,12,.12) !important;
+}
+html.lbm-light-theme body .lbm-menu-panel .lbm-menu-kicker {
+  color: #755817 !important;
+}
+html.lbm-light-theme body .lbm-menu-panel .lbm-menu-link {
+  color: #262626 !important;
+  background: #ffffff !important;
+}
+html.lbm-light-theme body .lbm-menu-panel .lbm-menu-link span {
+  color: #755817 !important;
+}
+@media (max-width: 600px) {
+  html.lbm-light-theme #lbmPayModal { padding: 8px !important; }
+  html.lbm-light-theme #lbmPayModal .lbmPayDialog {
+    width: 100% !important;
+    max-height: 94dvh !important;
+    padding: 14px !important;
+  }
+  html.lbm-light-theme body .lbm-department-card { min-height: 150px; }
+}
