@@ -1751,3 +1751,42 @@ html.lbm-light-theme body .lbm-menu-panel .lbm-menu-link span {
   }
   html.lbm-light-theme body .lbm-department-card { min-height: 150px; }
 }
+
+
+/* Department photos stay sharp; use compact caption chips for readable labels. */
+html.lbm-light-theme body .lbm-department-card {
+  background: #ffffff !important;
+  color: #ffffff !important;
+}
+html.lbm-light-theme body .lbm-department-card::before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+html.lbm-light-theme body .lbm-department-card img {
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none;
+}
+html.lbm-light-theme body .lbm-department-card span,
+html.lbm-light-theme body .lbm-department-card strong,
+html.lbm-light-theme body .lbm-department-card small {
+  position: relative !important;
+  z-index: 2 !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  color: #ffffff !important;
+  background: rgba(12, 12, 12, .82) !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+  line-height: 1.35 !important;
+}
+html.lbm-light-theme body .lbm-department-card strong {
+  font-size: clamp(14px, 2vw, 19px) !important;
+  letter-spacing: .4px !important;
+}
+html.lbm-light-theme body .lbm-department-card small {
+  font-size: 11px !important;
+}
