@@ -2957,21 +2957,11 @@ let layBaySelectionCart = [];
     const methodLabel = createElement("label", "", "Payment method");
     const method = createElement("select");
     method.id = "layBayCheckoutMethod";
-    [
-      ["", "Choose payment method"],
-      ["Cash", "Physical cash — administrator confirms receipt"],
-      ["MTN Mobile Money", "MTN MoMo — +260 969 034 955 (Bernard Mwansa) — verification pending"],
-      ["Airtel Money", "Airtel Money — +260 975 004 041 (Bernard Mwansa) / +260 571 662 060 (Langson Malama) — verification pending"],
-      ["Zamtel Kwacha", "Zamtel Kwacha — recipient details and verification pending"],
-      ["Bank Transfer", "Bank Transfer — bank details and verification pending"],
-      ["Other", "Other — unavailable"]
-    ].forEach(([value,label]) => {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = label;
-      if (value && value !== "Cash") option.disabled = true;
-      method.appendChild(option);
-    });
+    const paymentOptions=document.createElement("div");
+    paymentOptions.id="layBayPaymentInstructions";
+    paymentOptions.className="lb-muted";
+    paymentOptions.style.margin="8px 0";
+    method.add(new Option("Choose payment method",""));
     const referenceLabel = createElement("label", "", "Transaction reference");
     const reference = createElement("input");
     reference.id = "layBayCheckoutReference";
@@ -3004,12 +2994,35 @@ let layBaySelectionCart = [];
     });
     const paymentTotal=createElement("div","lb-checkout-payment-total","Combined payment to send: K0.00");
     paymentTotal.id="layBayCheckoutPaymentTotal";
-    const paymentNote=createElement("p","lb-muted","Your Lay-Bay basket is saved on this device while you prepare checkout. Do not close this browser before finishing. MTN MoMo recipient: +260 969 034 955 — Bernard Mwansa. Airtel Money recipients: +260 975 004 041 — Bernard Mwansa, or +260 571 662 060 — Langson Malama. Zamtel recipient details and bank account details are still to be supplied. Electronic payment options remain unavailable for submission until secure automatic provider verification is connected; a reference or uploaded receipt alone does not prove payment. Physical cash remains subject to administrator confirmation of actual receipt.");
-    layBayCheckoutPanel.append(heading,intro,lines,paymentTotal,paymentNote,methodLabel,method,referenceLabel,reference,proofLabel,proof,status,submit,back);
+    const paymentNote=createElement("p","lb-muted","Your Lay-Bay basket is saved on this device while you prepare checkout. Do not close this browser before finishing. Electronic payments remain pending until the actual transaction is securely verified. A reference or uploaded receipt alone does not prove payment. Physical cash remains subject to administrator confirmation of actual receipt.");
+    layBayCheckoutPanel.append(heading,intro,lines,paymentTotal,paymentNote,methodLabel,method,paymentOptions,referenceLabel,reference,proofLabel,proof,status,submit,back);
     $("layBaySelectionBasket").appendChild(layBayCheckoutPanel);
+    method.addEventListener("change",()=>showLayBayPaymentInstructions(method.value,paymentOptions));
     return layBayCheckoutPanel;
   }
 
+  function populateLayBayPaymentOptions(cfg){
+    const select=$("layBayCheckoutMethod");if(!select)return;
+    select.innerHTML="";
+    const add=(value,label)=>{const option=document.createElement("option");option.value=value;option.textContent=label;select.appendChild(option);};
+    add("","Choose payment method");
+    if(cfg.cash?.enabled!==false)add("Cash","Physical cash — administrator confirms receipt");
+    if(cfg.mtn?.enabled)add("MTN Mobile Money","MTN MoMo");
+    if(cfg.airtel?.enabled)add("Airtel Money","Airtel Money");
+    if(cfg.zamtel?.enabled)add("Zamtel Kwacha","Zamtel Kwacha");
+    if(cfg.bank?.enabled)add("Bank Transfer","Bank Transfer");
+  }
+  function showLayBayPaymentInstructions(method,container){
+    if(!container)return;
+    const cfg=window._lbmPaymentConfigCache||{};
+    let text="";
+    if(method==="MTN Mobile Money")text="Recipient: "+(cfg.mtn?.number||"")+" — "+(cfg.mtn?.name||"")+".";
+    if(method==="Airtel Money")text="Recipients: "+(cfg.airtel?.recipients||[]).map(x=>x.number+" — "+x.name).join("; ")+".";
+    if(method==="Zamtel Kwacha")text="Recipient: "+(cfg.zamtel?.recipient||"");
+    if(method==="Bank Transfer")text="Bank: "+[cfg.bank?.bankName,cfg.bank?.accountName,cfg.bank?.accountNumber,cfg.bank?.branch].filter(Boolean).join(" · ");
+    if(method==="Cash")text="Physical cash must be received and confirmed by an LBM administrator.";
+    container.textContent=text+(method&&method!=="Cash"?" Payment remains pending until verified. Do not rely on a screenshot or reference alone.":"");
+  }
   function getLayBayCheckoutLines() {
     const grouped = new Map();
     layBaySelectionCart.forEach(item => {
@@ -3052,7 +3065,8 @@ let layBaySelectionCart = [];
     if(summary) summary.textContent="Combined payment to send: "+money(depositTotal);
   }
 
-  function openLayBayCheckout() {
+  async function openLayBayCheckout() {
+    const paymentConfig=await (window.getLbmPaymentConfig?window.getLbmPaymentConfig():Promise.resolve(window.LBM_PAYMENT_DEFAULTS||{}));
     if (!currentUser) {
       message("productsMessage", "Please sign in before checking out.", false);
       return;
@@ -3063,6 +3077,9 @@ let layBaySelectionCart = [];
       return;
     }
     const panel = ensureLayBayCheckoutPanel();
+    populateLayBayPaymentOptions(paymentConfig);
+    window._lbmPaymentConfigCache=paymentConfig;
+    showLayBayPaymentInstructions("",$("layBayPaymentInstructions"));
     const lines = $("layBayCheckoutLines");
     lines.innerHTML = "";
     checkoutItems.forEach((item,index) => {
@@ -3104,8 +3121,10 @@ let layBaySelectionCart = [];
     if (method === "Cash") reference = "CASH-PENDING-" + (window.crypto?.randomUUID ? window.crypto.randomUUID() : Date.now().toString(36));
     const proofFile=$("layBayCheckoutProof")?.files?.[0] || null;
     if (!method) { status.textContent="Choose a payment method."; return; }
-    if (method !== "Cash" && (!reference || reference.length<3)) { status.textContent="Choose an available payment method and enter its actual transaction reference."; return; }
-    if (method !== "Cash") { status.textContent="This payment method is unavailable until secure automatic provider verification is connected."; return; }
+    const cfg=await (window.getLbmPaymentConfig?window.getLbmPaymentConfig():Promise.resolve(window.LBM_PAYMENT_DEFAULTS||{}));
+    const enabled={"Cash":cfg.cash?.enabled!==false,"MTN Mobile Money":cfg.mtn?.enabled===true,"Airtel Money":cfg.airtel?.enabled===true,"Zamtel Kwacha":cfg.zamtel?.enabled===true,"Bank Transfer":cfg.bank?.enabled===true};
+    if(!enabled[method]){status.textContent="This payment method is disabled by LBM. Please choose another method.";return;}
+    if (method !== "Cash" && (!reference || reference.length<3)) { status.textContent="Enter the actual transaction reference for this payment."; return; }
     if (proofFile && (!["image/jpeg","image/png","image/webp","application/pdf"].includes(proofFile.type) || proofFile.size>5*1024*1024)) {
       status.textContent="Payment proof must be JPG, PNG, WEBP or PDF and no larger than 5 MB."; return;
     }
@@ -4260,7 +4279,8 @@ let layBaySelectionCart = [];
       ? Number((Number(selectedPlan.lay_bay_price_snapshot) * 0.5).toFixed(2))
       : 0;
     const method = $("paymentMethod")?.value.trim();
-    const reference = $("paymentReference")?.value.trim();
+    let reference = $("paymentReference")?.value.trim();
+    if(method==="Cash") reference="CASH-PENDING-"+(window.crypto?.randomUUID?window.crypto.randomUUID():Date.now().toString(36));
     const proof = $("paymentProof")?.value.trim();
 
     if (
@@ -4268,7 +4288,7 @@ let layBaySelectionCart = [];
       !Number.isFinite(amount) ||
       amount <= 0 ||
       !method ||
-      !reference
+      (method!=="Cash" && !reference)
     ) {
       message(
         "depositMessage",
@@ -4293,6 +4313,9 @@ let layBaySelectionCart = [];
       return;
     }
 
+    const cfg=await (window.getLbmPaymentConfig?window.getLbmPaymentConfig():Promise.resolve(window.LBM_PAYMENT_DEFAULTS||{}));
+    const enabled={"Cash":cfg.cash?.enabled!==false,"MTN Mobile Money":cfg.mtn?.enabled===true,"Airtel Money":cfg.airtel?.enabled===true,"Zamtel Kwacha":cfg.zamtel?.enabled===true,"Bank Transfer":cfg.bank?.enabled===true};
+    if(!enabled[method]){message("depositMessage","This payment method is disabled by LBM. Please choose another method.",false);return;}
     const button = $("submitDepositBtn");
 
     setButton(button, true, "Submitting...");
