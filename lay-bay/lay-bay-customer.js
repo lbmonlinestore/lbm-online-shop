@@ -3024,12 +3024,15 @@ let layBaySelectionCart = [];
     const select=$("layBayCheckoutMethod");if(!select)return;
     select.innerHTML="";
     const add=(value,label)=>{const option=document.createElement("option");option.value=value;option.textContent=label;select.appendChild(option);};
+    const addDisabled=(label)=>{const option=document.createElement("option");option.value="";option.textContent=label;option.disabled=true;select.appendChild(option);};
     add("","Choose payment method");
     if(cfg.cash?.enabled!==false)add("Cash","Physical cash — administrator confirms receipt");
     if(cfg.mtn?.enabled)add("MTN Mobile Money","MTN MoMo");
     if(cfg.airtel?.enabled)add("Airtel Money","Airtel Money");
     if(cfg.zamtel?.enabled)add("Zamtel Kwacha","Zamtel Kwacha");
     if(cfg.bank?.enabled)add("Bank Transfer","Bank Transfer");
+    if(!cfg.zamtel?.enabled)addDisabled("Zamtel Kwacha — not configured");
+    if(!cfg.bank?.enabled)addDisabled("Bank Transfer — not configured");
   }
   function layBayPaymentAppShortcuts(){
     const mtnIcon="https://play-lh.googleusercontent.com/opQUKWOnbiOdFx5nzV60TZvwSBrBLhdE_px2_cN47FmFOFfyeWz_sIn9X8Frj408MYk17R4FGUdjrtjzz00doBk=w240-h480";
