@@ -3048,10 +3048,10 @@ let layBaySelectionCart = [];
     };
     if(method==="MTN Mobile Money"){
       addRecipient(cfg.mtn?.number||"+260 969 034 955",cfg.mtn?.name||"LBM",
-        "https://play.google.com/store/search?q=MTN%20MoMo&c=apps","Open MTN MoMo app");
+        "https://appbiz.momo.africa","Open MTN MoMo app");
     }else if(method==="Airtel Money"){
       (cfg.airtel?.recipients||[]).forEach(x=>addRecipient(x.number,x.name,
-        "https://www.airtel.co.zm/zm/personal/my-airtel-app","Open MyAirtel app"));
+        "https://airtelafricaone.page.link","Open MyAirtel app"));
     }else{
       const line=createElement("p","",method==="Cash"
         ?"Physical cash must be received and confirmed by an LBM administrator."
