@@ -349,7 +349,7 @@
     const actions=document.createElement("div");actions.className="lb-payment-actions";
     const copy=document.createElement("button");copy.type="button";copy.textContent="Copy number";
     copy.addEventListener("click",async()=>{
-      const value=String(number).replace(/\\s+/g,"");
+      const value=String(number).replace(/\s+/g,"");
       try{await navigator.clipboard.writeText(value);copy.textContent="Copied";}
       catch(_){const field=document.createElement("textarea");field.value=value;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();const ok=document.execCommand("copy");field.remove();copy.textContent=ok?"Copied":"Copy unavailable";}
       window.setTimeout(()=>copy.textContent="Copy number",1800);
