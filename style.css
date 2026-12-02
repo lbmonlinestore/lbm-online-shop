@@ -1704,28 +1704,6 @@ html.lbm-light-theme #lbmPayModal .lbmPayNote a {
   text-decoration: underline;
 }
 
-/* Department image cards: use a light caption panel and explicit readable text. */
-html.lbm-light-theme body .lbm-department-card {
-  color: #202020 !important;
-  background-color: #ffffff !important;
-  border: 1px solid #d8c48b !important;
-}
-html.lbm-light-theme body .lbm-department-card:before {
-  background: linear-gradient(0deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.94) 43%, rgba(255,255,255,0) 100%) !important;
-}
-html.lbm-light-theme body .lbm-department-card span {
-  color: #755817 !important;
-  text-shadow: none !important;
-}
-html.lbm-light-theme body .lbm-department-card strong {
-  color: #171717 !important;
-  text-shadow: none !important;
-}
-html.lbm-light-theme body .lbm-department-card small {
-  color: #454545 !important;
-  opacity: 1 !important;
-  text-shadow: none !important;
-}
 html.lbm-light-theme body .lbm-menu-panel {
   background: #ffffff !important;
   color: #202020 !important;
@@ -1753,40 +1731,92 @@ html.lbm-light-theme body .lbm-menu-panel .lbm-menu-link span {
 }
 
 
-/* Department photos stay sharp; use compact caption chips for readable labels. */
-html.lbm-light-theme body .lbm-department-card {
-  background: #ffffff !important;
-  color: #ffffff !important;
+
+
+/* LBM DEPARTMENT PHOTOS — sharp image area with a separate caption area */
+html body .category-tiles.lbm-department-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
 }
-html.lbm-light-theme body .lbm-department-card::before {
+html body .lbm-department-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto auto auto auto !important;
+  align-content: start !important;
+  justify-content: stretch !important;
+  gap: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  color: #202020 !important;
+  border: 1px solid #d8c48b !important;
+  border-radius: 10px !important;
+  text-decoration: none !important;
+}
+html body .lbm-department-card::before,
+html body .lbm-department-card::after {
   content: none !important;
   display: none !important;
-  background: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
 }
-html.lbm-light-theme body .lbm-department-card img {
+html body .lbm-department-card img {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  width: 100% !important;
+  height: clamp(145px, 22vw, 220px) !important;
+  max-height: none !important;
+  margin: 0 !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  image-rendering: auto !important;
   filter: none !important;
   opacity: 1 !important;
-  transform: none;
+  transform: none !important;
+  transition: none !important;
+  backdrop-filter: none !important;
+  z-index: 0 !important;
 }
-html.lbm-light-theme body .lbm-department-card span,
-html.lbm-light-theme body .lbm-department-card strong,
-html.lbm-light-theme body .lbm-department-card small {
-  position: relative !important;
-  z-index: 2 !important;
-  width: fit-content !important;
-  max-width: 100% !important;
-  color: #ffffff !important;
-  background: rgba(12, 12, 12, .82) !important;
+html body .lbm-department-card span,
+html body .lbm-department-card strong,
+html body .lbm-department-card small {
+  position: static !important;
+  display: block !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  color: #202020 !important;
+  text-align: left !important;
   text-shadow: none !important;
   opacity: 1 !important;
-  padding: 4px 8px !important;
-  border-radius: 4px !important;
-  line-height: 1.35 !important;
+  line-height: 1.4 !important;
+  z-index: auto !important;
 }
-html.lbm-light-theme body .lbm-department-card strong {
-  font-size: clamp(14px, 2vw, 19px) !important;
-  letter-spacing: .4px !important;
+html body .lbm-department-card span {
+  padding: 9px 12px 0 !important;
+  color: #80621d !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
 }
-html.lbm-light-theme body .lbm-department-card small {
+html body .lbm-department-card strong {
+  padding: 2px 12px 0 !important;
+  color: #171717 !important;
+  font-size: clamp(13px, 2vw, 18px) !important;
+  letter-spacing: .3px !important;
+}
+html body .lbm-department-card small {
+  padding: 3px 12px 12px !important;
+  color: #555555 !important;
   font-size: 11px !important;
+}
+@media (max-width: 600px) {
+  html body .category-tiles.lbm-department-grid { gap: 9px !important; }
+  html body .lbm-department-card img { height: 132px !important; }
+  html body .lbm-department-card span { padding: 7px 9px 0 !important; }
+  html body .lbm-department-card strong { padding: 2px 9px 0 !important; font-size: 12px !important; }
+  html body .lbm-department-card small { padding: 3px 9px 10px !important; font-size: 10px !important; }
 }

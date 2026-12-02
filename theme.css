@@ -179,3 +179,26 @@ html.lbm-light-theme body .lbmPayDialog :is(p,small,span){color:#454545!importan
 html.lbm-light-theme body .lbmPayDialog :is(input,textarea,select){background:#fff!important;color:#202020!important;border-color:#8b857b!important}
 html.lbm-light-theme body .lbmPayDialog :is(input,textarea)::placeholder{color:#626262!important;opacity:1!important}
 html.lbm-light-theme body .lbmPayDialog :is(.lbmPayBtn,.lbmPayClose){background:#171717!important;color:#fff!important}
+
+
+/* LIGHT MODE ONLY — final public storefront surface overrides.
+   Keep the existing LBM black-and-gold identity through accents, not dark panels. */
+html.lbm-light-theme body :is(.collection-heading,.benefits-strip,.site-header-stack .topbar,.site-header-stack .lbm-search-panel,.hero-image-section,.lbm-quick-filters,.home-section-heading,.lbm-welcome-guide,.lbm-greeting-area,.lbm-assistant-restore) {
+  background-color: #ffffff !important;
+  color: #202020 !important;
+  border-color: #e4dcc9 !important;
+}
+html.lbm-light-theme body :is(.collection-heading h1,.collection-heading h2,.benefits-strip strong,.benefits-strip span,.home-section-heading h1,.home-section-heading h2) {
+  color: #202020 !important;
+}
+html.lbm-light-theme body .site-header-stack .topbar :is(a,button,.brand) {
+  color: #74520d !important;
+}
+html.lbm-light-theme body .site-header-stack .lbm-search-panel {
+  box-shadow: none !important;
+}
+html.lbm-light-theme body .lbm-assistant-restore {
+  background: #ffffff !important;
+  color: #74520d !important;
+  border-color: #c9ad65 !important;
+}
