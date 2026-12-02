@@ -202,10 +202,10 @@ async function loadPaymentSettings(){
  if(error)throw error;
  const p=parsePaymentConfig(data?.setting_value);
  $("payCashEnabled").checked=p.cash?.enabled!==false;
- $("payMtnEnabled").checked=false;
+ $("payMtnEnabled").checked=p.mtn?.enabled===true;
  $("payMtnNumber").value=p.mtn?.number||"";
  $("payMtnName").value=p.mtn?.name||"";
- $("payAirtelEnabled").checked=false;
+ $("payAirtelEnabled").checked=p.airtel?.enabled===true;
  $("payAirtelNumber1").value=p.airtel?.recipients?.[0]?.number||"";
  $("payAirtelName1").value=p.airtel?.recipients?.[0]?.name||"";
  $("payAirtelNumber2").value=p.airtel?.recipients?.[1]?.number||"";
@@ -223,8 +223,8 @@ $("savePaymentSettings").addEventListener("click",async function(){
  try{
   const p={
    cash:{enabled:$("payCashEnabled").checked},
-   mtn:{enabled:false,number:$("payMtnNumber").value.trim(),name:$("payMtnName").value.trim()},
-   airtel:{enabled:false,recipients:[
+   mtn:{enabled:$("payMtnEnabled").checked,number:$("payMtnNumber").value.trim(),name:$("payMtnName").value.trim()},
+   airtel:{enabled:$("payAirtelEnabled").checked,recipients:[
     {number:$("payAirtelNumber1").value.trim(),name:$("payAirtelName1").value.trim()},
     {number:$("payAirtelNumber2").value.trim(),name:$("payAirtelName2").value.trim()}
    ].filter(x=>x.number&&x.name)},
