@@ -3016,6 +3016,16 @@ let layBaySelectionCart = [];
     if(cfg.zamtel?.enabled)add("Zamtel Kwacha","Zamtel Kwacha");
     if(cfg.bank?.enabled)add("Bank Transfer","Bank Transfer");
   }
+  function layBayPaymentAppShortcuts(){
+    const mtnIcon="https://play-lh.googleusercontent.com/opQUKWOnbiOdFx5nzV60TZvwSBrBLhdE_px2_cN47FmFOFfyeWz_sIn9X8Frj408MYk17R4FGUdjrtjzz00doBk=w240-h480";
+    const airtelIcon="https://play-lh.googleusercontent.com/6oh2-7M8x7cGe411dzTjvtQInFg-oANWiNmaS3949nVyhcQJTMsfgf6JbGxmk_lHzum3jGayVvrVBgkgybNG8w=w240-h480";
+    const zamtelIcon="https://play-lh.googleusercontent.com/uyTD7epco_kUb_NUfheiSMrtJ3_ggylkx95WdQTkBaTc3rdcCkbS37O9VwNs-enYJGdprWF2xRDXir2ZeYzYnw=w240-h480";
+    return '<div class="lb-checkout-apps" aria-label="Mobile money app shortcuts">'+
+      '<a href="https://appbiz.momo.africa" target="_blank" rel="noopener noreferrer"><img src="'+mtnIcon+'" alt="MTN MoMo app icon"><span>Open MTN MoMo ↗</span></a>'+
+      '<a href="https://airtelafricaone.page.link" target="_blank" rel="noopener noreferrer"><img src="'+airtelIcon+'" alt="Airtel Money app icon"><span>Open Airtel Money ↗</span></a>'+
+      '<div><img src="'+zamtelIcon+'" alt="Zamtel Kwacha app icon"><span>Zamtel Kwacha</span></div></div>'+
+      '<p class="lb-muted">App shortcuts do not submit or verify payments. MTN and Airtel payment submission remains unavailable until secure provider verification is connected.</p>';
+  }
   function showLayBayPaymentInstructions(method,container){
     if(!container)return;
     const cfg=window._lbmPaymentConfigCache||{};
@@ -3025,7 +3035,7 @@ let layBaySelectionCart = [];
     if(method==="Zamtel Kwacha")text="Recipient: "+(cfg.zamtel?.recipient||"");
     if(method==="Bank Transfer")text="Bank: "+[cfg.bank?.bankName,cfg.bank?.accountName,cfg.bank?.accountNumber,cfg.bank?.branch].filter(Boolean).join(" · ");
     if(method==="Cash")text="Physical cash must be received and confirmed by an LBM administrator.";
-    container.textContent=text+(method&&method!=="Cash"?" Payment remains pending until verified. Do not rely on a screenshot or reference alone.":"");
+    container.innerHTML='<p>'+safe(text+(method&&method!=="Cash"?" Payment remains pending until verified. Do not rely on a screenshot or reference alone.":""))+'</p>'+layBayPaymentAppShortcuts();
   }
   function getLayBayCheckoutLines() {
     const grouped = new Map();
