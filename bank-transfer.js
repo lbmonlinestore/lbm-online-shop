@@ -47,45 +47,26 @@
   }));
  }
 
- function style(){if($("lbmPayStyles"))return;const s=document.createElement("style");s.id="lbmPayStyles";s.textContent=`#lbmPayModal{display:none;position:fixed;inset:0;z-index:100100;background:#000c;padding:14px;align-items:center;justify-content:center}#lbmPayModal.open{display:flex}.lbmPayDialog{background:var(--card,#fff);color:var(--text,#171717);border-radius:14px;padding:18px;width:min(560px,100%);max-height:94vh;overflow:auto}.lbmPayHead{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #ddd;padding-bottom:12px}.lbmPayHead h2{margin:0;font-size:20px}.lbmPayHead p{margin:5px 0;color:inherit;font-size:13px}.lbmPayClose{border:0;border-radius:50%;background:#111;color:#d4af37;width:34px;height:34px;font-size:22px}.lbmPayForm label{display:block;font-weight:700;font-size:13px;margin:11px 0 5px}.lbmPayForm input,.lbmPayForm textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #bbb;border-radius:7px;font:inherit}.lbmPayMethods{display:grid;gap:8px}.lbmPayMethods label{border:1px solid #ddd;border-radius:7px;padding:10px;margin:0}.lbmPayMethods input{width:auto}.lbmPayBtn{width:100%;padding:14px;margin-top:14px;background:#111;color:#d4af37;border:0;border-radius:7px;font-weight:800}.lbmPayBtn:disabled{opacity:.5}.lbmPayNote{font-size:12px;line-height:1.55}.lbmPayError{background:#fff0f0;color:#a11;padding:10px;margin:10px 0;border-radius:7px}.lbmPaySuccess{background:#edf8ef;color:#176b32;padding:12px;margin:10px 0;border-radius:7px}.lbmPayRef{padding:12px;background:#171717;color:#d4af37;text-align:center;border-radius:7px;font-weight:bold;margin:12px 0}.lbmPayHelp{margin-top:14px;font-size:13px}.lbmPayHelp a{margin-right:12px}
-html.lbm-dark-theme .lbmPayDialog{background:#171717!important;color:#f5f0e3!important;border:1px solid #51462b}
-html.lbm-dark-theme .lbmPayHead{border-bottom-color:#51462b!important}
-html.lbm-dark-theme .lbmPayHead h2{color:#f5f0e3!important}
-html.lbm-dark-theme .lbmPayHead p,html.lbm-dark-theme .lbmPayForm label,html.lbm-dark-theme .lbmPayNote,html.lbm-dark-theme .lbmPayHelp{color:#ddd6c9!important}
-html.lbm-dark-theme .lbmPayForm input,html.lbm-dark-theme .lbmPayForm textarea{background:#242424!important;color:#fff!important;border-color:#81775f!important}
-html.lbm-dark-theme .lbmPayForm input::placeholder,html.lbm-dark-theme .lbmPayForm textarea::placeholder{color:#bdb7aa!important;opacity:1}
-html.lbm-dark-theme .lbmPayMethods label{color:#f5f0e3!important;background:#202020!important;border-color:#62583f!important}
-html.lbm-dark-theme .lbmPayError{background:#451f23!important;color:#ffdadd!important;border:1px solid #a95760}
-html.lbm-dark-theme .lbmPaySuccess{background:#173b28!important;color:#d5ffe2!important;border:1px solid #398457}
-html.lbm-dark-theme .lbmPayRef{background:#080808!important;color:#f2d46e!important;border:1px solid #8c7432}
-html.lbm-dark-theme .lbmPayHelp a{color:#f2d46e!important}
-html.lbm-dark-theme .lbmPayClose,html.lbm-dark-theme .lbmPayBtn{background:#e7cc78!important;color:#171717!important}
-html.lbm-dark-theme .lbmPayBtn:disabled{background:#756b50!important;color:#f5f0e3!important;opacity:1!important}
-/* LBM CHECKOUT DARK-MODE CONTRAST */
+ function style(){if($("lbmPayStyles"))return;const s=document.createElement("style");s.id="lbmPayStyles";s.textContent=`#lbmPayModal{display:none;position:fixed;inset:0;z-index:100100;background:rgba(255,255,255,.94);padding:14px;align-items:center;justify-content:center}#lbmPayModal.open{display:flex}.lbmPayDialog{background:var(--card,#fff);color:var(--text,#171717);border-radius:14px;padding:18px;width:min(560px,100%);max-height:94vh;overflow:auto}.lbmPayHead{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #ddd;padding-bottom:12px}.lbmPayHead h2{margin:0;font-size:20px}.lbmPayHead p{margin:5px 0;color:inherit;font-size:13px}.lbmPayClose{border:0;border-radius:50%;background:#e7cc78;color:#171717;width:34px;height:34px;font-size:22px}.lbmPayForm label{display:block;font-weight:700;font-size:13px;margin:11px 0 5px}.lbmPayForm input,.lbmPayForm textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #bbb;border-radius:7px;font:inherit}.lbmPayMethods{display:grid;gap:8px}.lbmPayMethods label{border:1px solid #ddd;border-radius:7px;padding:10px;margin:0}.lbmPayMethods input{width:auto}.lbmPayBtn{width:100%;padding:14px;margin-top:14px;background:#e7cc78;color:#171717;border:0;border-radius:7px;font-weight:800}.lbmPayBtn:disabled{opacity:.5}.lbmPayNote{font-size:12px;line-height:1.55}.lbmPayError{background:#fff0f0;color:#a11;padding:10px;margin:10px 0;border-radius:7px}.lbmPaySuccess{background:#edf8ef;color:#176b32;padding:12px;margin:10px 0;border-radius:7px}.lbmPayRef{padding:12px;background:#fff8e5;color:#3b2d0b;text-align:center;border:1px solid #b89532;border-radius:7px;font-weight:bold;margin:12px 0}.lbmPayHelp{margin-top:14px;font-size:13px}.lbmPayHelp a{margin-right:12px}
 
 .lbmPayMethods label{display:flex;align-items:center;gap:10px}
 .lbmPayMethodBrand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .lbmPayMethodBrand img{width:38px;height:38px;object-fit:contain;border-radius:9px;background:#fff;padding:2px}
 .lbmPayMethodBrand span{font-weight:700}
 .lbmPayMethods label>a{font-size:12px;font-weight:700;white-space:nowrap;color:#8a6a12;text-decoration:underline}
-html.lbm-dark-theme .lbmPayMethods label>a{color:#f2d46e!important}
 .lbmPayAppLink{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid #d3bd75;border-radius:10px;text-decoration:none;color:inherit;background:rgba(212,175,55,.08);margin:8px 0}
 .lbmPayAppLink img{width:48px;height:48px;object-fit:contain;border-radius:11px;background:#fff;padding:3px;box-sizing:border-box}
 .lbmPayAppDirectory{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;margin-top:8px}
 .lbmPayAppUnavailable{cursor:default;opacity:.8}
 .lbmPayHelpNotice{padding:11px 13px;margin:10px 0;border:1px solid #b89532;border-radius:9px;background:#fff9e8;color:#30270f;font-size:13px;line-height:1.5}
 .lbmPayHelpNotice strong{display:block;margin-bottom:3px}
-html.lbm-dark-theme .lbmPayHelpNotice{background:#282211!important;color:#fff0bf!important;border-color:#8c7432!important}
 html.lbm-light-theme .lbmPayHelpNotice{background:#fff9e8!important;color:#30270f!important;border-color:#b89532!important}
-html.lbm-dark-theme .lbmPayAppLink{background:#211d10!important;color:#f5f0e3!important;border-color:#8c7432!important}
 html.lbm-light-theme .lbmPayAppLink{background:#fffaf0!important;color:#202020!important;border-color:#b89532!important}
 .lbmPayAppLink span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px}
 .lbmPayAppLink small,.lbmPayRecipient small{font-size:11px;opacity:.8}
 .lbmPayRecipient{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;margin:7px 0;border:1px solid #c9b46d;border-radius:9px}
 .lbmPayRecipient>div{display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere}
 .lbmPayCopy{border:1px solid #b89532;border-radius:7px;padding:8px 11px;background:#e7cc78;color:#171717;font-weight:800;white-space:nowrap}
-html.lbm-dark-theme .lbmPayRecipient{border-color:#75663e;background:#222}
-html.lbm-dark-theme .lbmPayRecipient small{color:#ddd6c9}
 @media(max-width:420px){.lbmPayRecipient{align-items:flex-start;flex-direction:column}.lbmPayCopy{width:100%}.lbmPayMethods label>a{font-size:11px}}
 @media(max-width:420px){.lbmPayDialog{padding:13px}}`;document.head.appendChild(s);}
  function modal(){style();let m=$("lbmPayModal");if(m)return m;m=document.createElement("div");m.id="lbmPayModal";m.innerHTML='<section class="lbmPayDialog" role="dialog" aria-modal="true"><div class="lbmPayHead"><div><h2 id="lbmPayTitle">Secure checkout</h2><p id="lbmPaySub"></p></div><button class="lbmPayClose" type="button" aria-label="Close">×</button></div><div id="lbmPayBody"></div></section>';document.body.appendChild(m);m.querySelector(".lbmPayClose").onclick=()=>m.classList.remove("open");m.onclick=e=>{if(e.target===m)m.classList.remove("open");};return m;}
