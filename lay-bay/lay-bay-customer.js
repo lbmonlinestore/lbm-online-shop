@@ -3049,8 +3049,10 @@ let layBaySelectionCart = [];
     if(method==="Airtel Money")text="Recipients: "+(cfg.airtel?.recipients||[]).map(x=>x.number+" — "+x.name).join("; ")+".";
     if(method==="Zamtel Kwacha")text="Recipient: "+(cfg.zamtel?.recipient||"");
     if(method==="Bank Transfer")text="Bank: "+[cfg.bank?.bankName,cfg.bank?.accountName,cfg.bank?.accountNumber,cfg.bank?.branch].filter(Boolean).join(" · ");
+    if(method==="Bank Transfer"&&!text.replace("Bank: ",""))text="Bank transfer details have not yet been configured. Please contact LBM before making payment.";
     if(method==="Cash")text="Physical cash must be received and confirmed by an LBM administrator.";
-    container.innerHTML='<p>'+safe(text+(method&&method!=="Cash"?" Payment remains pending until verified. Do not rely on a screenshot or reference alone.":""))+'</p>'+layBayPaymentAppShortcuts();
+    const apps=(method==="MTN Mobile Money"||method==="Airtel Money")?layBayPaymentAppShortcuts():"";
+    container.innerHTML='<p>'+safe(text+(method&&method!=="Cash"?" Payment remains pending until verified. Do not rely on a screenshot or reference alone.":""))+'</p>'+apps;
   }
   function getLayBayCheckoutLines() {
     const grouped = new Map();
