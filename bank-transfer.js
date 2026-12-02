@@ -14,7 +14,7 @@
  };
  function paymentAppMarkup(method){
   const app=PAYMENT_APPS[method];if(!app)return "";
-  return '<a class="lbmPayAppLink" href="'+app.url+'" target="_blank" rel="noopener noreferrer"><img src="'+app.icon+'" alt="'+esc(app.name)+' app icon" loading="lazy"><span><strong>'+esc(app.name)+'</strong><small>Open official app listing</small></span><span aria-hidden="true">↗</span></a>';
+  return '<a class="lbmPayAppLink" href="'+app.url+'" target="_blank" rel="noopener noreferrer"><img src="'+app.icon+'" alt="'+esc(app.name)+' app icon" loading="lazy"><span><strong>'+esc(app.name)+'</strong><small>Open app</small></span><span aria-hidden="true">↗</span></a>';
  }
  function recipientMarkup(number,name){
   if(!number)return "";
