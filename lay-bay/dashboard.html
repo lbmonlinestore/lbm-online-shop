@@ -262,6 +262,14 @@
       >
 
       <label for="paymentMethod">Payment method</label>
+      <details class="lb-checkout-help" style="margin:10px 0 14px;">
+        <summary>Need help? Click here</summary>
+        <div><p>Keep this page open while your deposit is submitted. A transaction reference or screenshot alone does not confirm payment.</p>
+          <a href="../customer-guide.html#payments">Open the payment guide</a> ·
+          <a href="https://wa.me/260969034955" target="_blank" rel="noopener noreferrer">Contact LBM support</a> ·
+          <a href="tel:+260969034955">Call LBM</a>
+        </div>
+      </details>
       <select id="paymentMethod" required>
         <option value="">Choose method</option>
         <option value="MTN Mobile Money">MTN Mobile Money</option>
@@ -338,8 +346,8 @@
     window._lbmDashboardPaymentConfig=cfg;
     method.innerHTML='<option value="">Choose method</option>';
     if(cfg.cash?.enabled!==false)method.add(new Option("Physical Cash","Cash"));
-    if(cfg.mtn?.enabled)method.add(new Option("MTN Mobile Money","MTN Mobile Money"));
-    if(cfg.airtel?.enabled)method.add(new Option("Airtel Money","Airtel Money"));
+    if(false && cfg.mtn?.enabled)method.add(new Option("MTN Mobile Money","MTN Mobile Money"));
+    if(false && cfg.airtel?.enabled)method.add(new Option("Airtel Money","Airtel Money"));
     if(cfg.zamtel?.enabled)method.add(new Option("Zamtel Kwacha","Zamtel Kwacha"));
     if(cfg.bank?.enabled)method.add(new Option("Bank Transfer","Bank Transfer"));
   });
