@@ -3024,12 +3024,15 @@ let layBaySelectionCart = [];
     const select=$("layBayCheckoutMethod");if(!select)return;
     select.innerHTML="";
     const add=(value,label)=>{const option=document.createElement("option");option.value=value;option.textContent=label;select.appendChild(option);};
+    const addDisabled=(label)=>{const option=document.createElement("option");option.value="";option.textContent=label;option.disabled=true;select.appendChild(option);};
     add("","Choose payment method");
     if(cfg.cash?.enabled!==false)add("Cash","Physical cash — administrator confirms receipt");
-    if(false && cfg.mtn?.enabled)add("MTN Mobile Money","MTN MoMo");
-    if(false && cfg.airtel?.enabled)add("Airtel Money","Airtel Money");
+    if(cfg.mtn?.enabled)add("MTN Mobile Money","MTN MoMo");
+    if(cfg.airtel?.enabled)add("Airtel Money","Airtel Money");
     if(cfg.zamtel?.enabled)add("Zamtel Kwacha","Zamtel Kwacha");
     if(cfg.bank?.enabled)add("Bank Transfer","Bank Transfer");
+    if(!cfg.zamtel?.enabled)addDisabled("Zamtel Kwacha — not configured");
+    if(!cfg.bank?.enabled)addDisabled("Bank Transfer — not configured");
   }
   function layBayPaymentAppShortcuts(){
     const mtnIcon="https://play-lh.googleusercontent.com/opQUKWOnbiOdFx5nzV60TZvwSBrBLhdE_px2_cN47FmFOFfyeWz_sIn9X8Frj408MYk17R4FGUdjrtjzz00doBk=w240-h480";
@@ -3039,7 +3042,7 @@ let layBaySelectionCart = [];
       '<a href="https://appbiz.momo.africa" target="_blank" rel="noopener noreferrer"><img src="'+mtnIcon+'" alt="MTN MoMo app icon"><span>Open MTN MoMo ↗</span></a>'+
       '<a href="https://airtelafricaone.page.link" target="_blank" rel="noopener noreferrer"><img src="'+airtelIcon+'" alt="Airtel Money app icon"><span>Open Airtel Money ↗</span></a>'+
       '<div><img src="'+zamtelIcon+'" alt="Zamtel Kwacha app icon"><span>Zamtel Kwacha</span></div></div>'+
-      '<p class="lb-muted">App shortcuts do not submit or verify payments. MTN and Airtel payment submission remains unavailable until secure provider verification is connected.</p>';
+      '<p class="lb-muted">App shortcuts do not submit or verify payments. MTN and Airtel payments remain pending until securely verified.</p>';
   }
   function showLayBayPaymentInstructions(method,container){
     if(!container)return;
@@ -3049,8 +3052,10 @@ let layBaySelectionCart = [];
     if(method==="Airtel Money")text="Recipients: "+(cfg.airtel?.recipients||[]).map(x=>x.number+" — "+x.name).join("; ")+".";
     if(method==="Zamtel Kwacha")text="Recipient: "+(cfg.zamtel?.recipient||"");
     if(method==="Bank Transfer")text="Bank: "+[cfg.bank?.bankName,cfg.bank?.accountName,cfg.bank?.accountNumber,cfg.bank?.branch].filter(Boolean).join(" · ");
+    if(method==="Bank Transfer"&&!text.replace("Bank: ",""))text="Bank transfer details have not yet been configured. Please contact LBM before making payment.";
     if(method==="Cash")text="Physical cash must be received and confirmed by an LBM administrator.";
-    container.innerHTML='<p>'+safe(text+(method&&method!=="Cash"?" Payment remains pending until verified. Do not rely on a screenshot or reference alone.":""))+'</p>'+layBayPaymentAppShortcuts();
+    const apps=(method==="MTN Mobile Money"||method==="Airtel Money")?layBayPaymentAppShortcuts():"";
+    container.innerHTML='<p>'+safe(text+(method&&method!=="Cash"?" Payment remains pending until verified. Do not rely on a screenshot or reference alone.":""))+'</p>'+apps;
   }
   function getLayBayCheckoutLines() {
     const grouped = new Map();
