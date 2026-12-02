@@ -129,9 +129,9 @@ body.image-viewer-open{overflow:hidden}
 <section id="paymentsTab" class="tab-content hidden"><div class="panel"><h2>Manage Payment Methods</h2><p class="small">Control which methods appear at checkout across the main shop, Lay-Bay basket and customer dashboard. Electronic payments submitted without provider integration remain pending and cannot complete checkout.</p><div id="paymentSettingsMessage" class="message hidden" role="status"></div>
 <h3>Physical Cash</h3><label><input id="payCashEnabled" type="checkbox" style="width:auto;margin-right:8px"> Enable Physical Cash</label>
 <hr style="margin:16px 0;border:0;border-top:1px solid #e2e8f0">
-<h3>MTN MoMo</h3><label><input id="payMtnEnabled" type="checkbox" style="width:auto;margin-right:8px"> Enable MTN MoMo</label><label>Receiving number</label><input id="payMtnNumber" type="text" maxlength="30"><label>Account name</label><input id="payMtnName" type="text" maxlength="100">
+<h3>MTN MoMo</h3><label><input id="payMtnEnabled" type="checkbox" disabled aria-describedby="mtnProviderLock" style="width:auto;margin-right:8px"> MTN MoMo unavailable — secure provider verification is not connected</label><p id="mtnProviderLock" class="small">The receiving details can be maintained, but this method cannot be enabled until provider verification is integrated and tested.</p><label>Receiving number</label><input id="payMtnNumber" type="text" maxlength="30"><label>Account name</label><input id="payMtnName" type="text" maxlength="100">
 <hr style="margin:16px 0;border:0;border-top:1px solid #e2e8f0">
-<h3>Airtel Money</h3><label><input id="payAirtelEnabled" type="checkbox" style="width:auto;margin-right:8px"> Enable Airtel Money</label><label>First receiving number</label><input id="payAirtelNumber1" type="text" maxlength="30"><label>First account name</label><input id="payAirtelName1" type="text" maxlength="100"><label>Second receiving number (optional)</label><input id="payAirtelNumber2" type="text" maxlength="30"><label>Second account name (optional)</label><input id="payAirtelName2" type="text" maxlength="100">
+<h3>Airtel Money</h3><label><input id="payAirtelEnabled" type="checkbox" disabled aria-describedby="airtelProviderLock" style="width:auto;margin-right:8px"> Airtel Money unavailable — secure provider verification is not connected</label><p id="airtelProviderLock" class="small">The receiving details can be maintained, but this method cannot be enabled until provider verification is integrated and tested.</p><label>First receiving number</label><input id="payAirtelNumber1" type="text" maxlength="30"><label>First account name</label><input id="payAirtelName1" type="text" maxlength="100"><label>Second receiving number (optional)</label><input id="payAirtelNumber2" type="text" maxlength="30"><label>Second account name (optional)</label><input id="payAirtelName2" type="text" maxlength="100">
 <hr style="margin:16px 0;border:0;border-top:1px solid #e2e8f0">
 <h3>Zamtel Kwacha</h3><label><input id="payZamtelEnabled" type="checkbox" style="width:auto;margin-right:8px"> Enable Zamtel Kwacha</label><label>Receiving number / account details</label><input id="payZamtelRecipient" type="text" maxlength="160">
 <hr style="margin:16px 0;border:0;border-top:1px solid #e2e8f0">
@@ -202,10 +202,10 @@ async function loadPaymentSettings(){
  if(error)throw error;
  const p=parsePaymentConfig(data?.setting_value);
  $("payCashEnabled").checked=p.cash?.enabled!==false;
- $("payMtnEnabled").checked=p.mtn?.enabled===true;
+ $("payMtnEnabled").checked=false;
  $("payMtnNumber").value=p.mtn?.number||"";
  $("payMtnName").value=p.mtn?.name||"";
- $("payAirtelEnabled").checked=p.airtel?.enabled===true;
+ $("payAirtelEnabled").checked=false;
  $("payAirtelNumber1").value=p.airtel?.recipients?.[0]?.number||"";
  $("payAirtelName1").value=p.airtel?.recipients?.[0]?.name||"";
  $("payAirtelNumber2").value=p.airtel?.recipients?.[1]?.number||"";
@@ -223,8 +223,8 @@ $("savePaymentSettings").addEventListener("click",async function(){
  try{
   const p={
    cash:{enabled:$("payCashEnabled").checked},
-   mtn:{enabled:$("payMtnEnabled").checked,number:$("payMtnNumber").value.trim(),name:$("payMtnName").value.trim()},
-   airtel:{enabled:$("payAirtelEnabled").checked,recipients:[
+   mtn:{enabled:false,number:$("payMtnNumber").value.trim(),name:$("payMtnName").value.trim()},
+   airtel:{enabled:false,recipients:[
     {number:$("payAirtelNumber1").value.trim(),name:$("payAirtelName1").value.trim()},
     {number:$("payAirtelNumber2").value.trim(),name:$("payAirtelName2").value.trim()}
    ].filter(x=>x.number&&x.name)},
