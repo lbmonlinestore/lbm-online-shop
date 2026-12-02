@@ -8,8 +8,8 @@
  const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const money=v=>"K"+Number(v||0).toLocaleString("en-ZM",{minimumFractionDigits:2,maximumFractionDigits:2});
  const PAYMENT_APPS={
-  "MTN Mobile Money":{name:"MTN MoMo",url:"https://play.google.com/store/apps/details?id=mtnft.momo.consumer",icon:"https://play-lh.googleusercontent.com/opQUKWOnbiOdFx5nzV60TZvwSBrBLhdE_px2_cN47FmFOFfyeWz_sIn9X8Frj408MYk17R4FGUdjrtjzz00doBk=w240-h480"},
-  "Airtel Money":{name:"My Airtel",url:"https://play.google.com/store/apps/details?id=com.airtel.africa.selfcare",icon:"https://play-lh.googleusercontent.com/1k_EnNNhhTdpg81YUnWWsS3CEsHKvK0WXdt6wpe7hKLSOQhIPNLXSh6MyR1qSP6PcTc7=w240-h480"},
+  "MTN Mobile Money":{name:"MTN MoMo",url:"https://play.google.com/store/apps/details?id=com.consumerug",icon:"https://play-lh.googleusercontent.com/SMmBJN1AfFuDEkgWrVBSPedlqK-8E86N9h7Kh-4--FKdDW2bq-cNfn7s3AEcfmKwlCejxaAsFMGtZUiXu2-OBRw=w240-h480"},
+  "Airtel Money":{name:"My Airtel",url:"https://play.google.com/store/apps/details?id=com.airtel.africa.selfcare",icon:"https://play-lh.googleusercontent.com/6oh2-7M8x7cGe411dzTjvtQInFg-oANWiNmaS3949nVyhcQJTMsfgf6JbGxmk_lHzum3jGayVvrVBgkgybNG8w=w240-h480"},
   "Zamtel Kwacha":{name:"My Zamtel",url:"https://play.google.com/store/apps/details?id=com.myzamtel",icon:"https://play-lh.googleusercontent.com/uyTD7epco_kUb_NUfheiSMrtJ3_ggylkx95WdQTkBaTc3rdcCkbS37O9VwNs-enYJGdprWF2xRDXir2ZeYzYnw=w240-h480"}
  };
  function paymentAppMarkup(method){
