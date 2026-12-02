@@ -541,3 +541,23 @@ html.lbm-light-theme .lb-checkout-help a{color:#74520d!important}
 .lb-checkout-apps img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:7px;padding:2px}
 html.lbm-dark-theme .lb-checkout-apps>a,html.lbm-dark-theme .lb-checkout-apps>div{background:#211d10!important;color:#f5f0e3!important;border-color:#8c7432!important}
 html.lbm-light-theme .lb-checkout-apps>a,html.lbm-light-theme .lb-checkout-apps>div{background:#fffaf0!important;color:#242424!important;border-color:#b18a2b!important}
+
+
+/* LBM LAY-BAY LIGHT-ONLY POLICY — enforce white/light surfaces everywhere. */
+html,html body,html body *{color-scheme:light!important;}
+html,html body{background:#fff!important;color:#222!important;}
+html body :is(header,.topbar,nav,main,section,article,aside,footer,form,fieldset,details,summary,dialog,.modal,.modal-content,.drawer,.panel,.card,.hero-card,.lb-panel,.lb-card,.lb-stat,.steps article,.lb-product-card,.payment-instructions,.payment-warning,.catalogue-heading,.lb-checkout-help,.lb-checkout-apps>a,.lb-checkout-apps>div){background:#fff!important;background-color:#fff!important;background-image:none!important;color:#222!important;border-color:#ddd!important;}
+html body :is(h1,h2,h3,h4,h5,h6,strong,b,label,legend,summary,th){color:#202020!important;}
+html body :is(p,li,small,span,em,i,dd,dt,figcaption,.muted,.lb-muted,.section-intro,.field-note,.lb-product-stock,.lb-message,.lb-status,.lb-empty){color:#444!important;}
+html body a,html body a:visited{color:#654b12!important;}
+html body :is(input,select,textarea,.login-input,.field input){background:#fff!important;color:#202020!important;border:1px solid #999!important;}
+html body :is(input,textarea)::placeholder{color:#666!important;opacity:1!important;}
+html body select option{background:#fff!important;color:#202020!important;}
+html body :is(button,.lb-button,.btn,[role=button],.lb-product-card a){background:#f4e8c5!important;color:#202020!important;border:1px solid #b18a2b!important;}
+html body :is(button,input,select,textarea,a,summary):focus-visible{outline:3px solid #8a671d!important;outline-offset:2px!important;}
+html body :is(.lb-error,.error,.form-error,.validation-error,[role=alert]){background:#fff0f0!important;color:#8b1f28!important;}
+html body :is(.lb-success,.success,.form-success,[data-state=success]){background:#edf8ef!important;color:#185b2d!important;}
+html.lbm-dark-theme body,html.lbm-dark-theme body *{color-scheme:light!important;}
+.lb-checkout-apps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;}
+.lb-checkout-apps>a,.lb-checkout-apps>div{justify-content:center!important;min-width:0!important;padding:5px!important;}
+.lb-checkout-apps img{width:30px!important;height:30px!important;max-width:30px!important;}
