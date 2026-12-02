@@ -533,3 +533,11 @@ html.lbm-light-theme .lb-checkout-help{background:#fffaf0!important;color:#24242
 html.lbm-light-theme .lb-checkout-help summary{color:#674b12!important}
 html.lbm-light-theme .lb-checkout-help>div{color:#303030!important}
 html.lbm-light-theme .lb-checkout-help a{color:#74520d!important}
+
+
+/* Lay-Bay dynamic checkout app shortcuts */
+.lb-checkout-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:10px 0}
+.lb-checkout-apps>a,.lb-checkout-apps>div{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid #b18a2b;border-radius:9px;background:#fffaf0;color:#242424;text-decoration:none;font-size:12px;font-weight:700}
+.lb-checkout-apps img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:7px;padding:2px}
+html.lbm-dark-theme .lb-checkout-apps>a,html.lbm-dark-theme .lb-checkout-apps>div{background:#211d10!important;color:#f5f0e3!important;border-color:#8c7432!important}
+html.lbm-light-theme .lb-checkout-apps>a,html.lbm-light-theme .lb-checkout-apps>div{background:#fffaf0!important;color:#242424!important;border-color:#b18a2b!important}
