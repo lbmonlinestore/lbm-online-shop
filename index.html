@@ -824,6 +824,79 @@ html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!imp
 .site-header-stack .lbm-menu-panel .lbm-menu-link:hover,.site-header-stack .lbm-menu-panel .lbm-menu-link:focus-visible{color:#F3D77E!important;background:#ffffff0d!important}
 .site-header-stack .lbm-menu-panel .lbm-menu-divider{height:1px!important;margin:12px 0!important;background:#D4AF3766!important}
 .site-header-stack .lbm-customer-menu-section{padding:10px!important;border:1px solid #D4AF3766!important;border-radius:9px!important;background:#ffffff0b!important}
+/* Compact, single-row mobile money app directory */
+.lbm-payment-directory .lbm-payment-apps{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    align-items:start!important;
+    gap:12px!important;
+    width:100%!important;
+    max-width:560px!important;
+    margin:22px auto!important;
+}
+.lbm-payment-directory .lbm-payment-brand{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:7px!important;
+    min-width:0!important;
+    max-width:100%!important;
+    padding:10px 4px!important;
+    box-sizing:border-box!important;
+    border:1px solid #e6e6e6!important;
+    border-radius:10px!important;
+    background:#fff!important;
+    color:#222!important;
+    text-decoration:none!important;
+    font-size:12px!important;
+    line-height:1.25!important;
+    overflow-wrap:anywhere!important;
+}
+.lbm-payment-directory .lbm-payment-brand img{
+    display:block!important;
+    width:38px!important;
+    height:38px!important;
+    min-width:38px!important;
+    max-width:38px!important;
+    min-height:38px!important;
+    max-height:38px!important;
+    aspect-ratio:1/1!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    flex:0 0 38px!important;
+    border-radius:8px!important;
+}
+.lbm-payment-directory .lbm-payment-brand span{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    gap:3px!important;
+    min-width:0!important;
+    text-align:center!important;
+}
+.lbm-payment-directory .lbm-payment-brand strong{
+    display:block!important;
+    font-size:12px!important;
+    line-height:1.2!important;
+}
+.lbm-payment-directory .lbm-payment-brand small{
+    display:block!important;
+    color:#666!important;
+    font-size:10px!important;
+    line-height:1.2!important;
+}
+@media(max-width:380px){
+    .lbm-payment-directory .lbm-payment-apps{gap:7px!important}
+    .lbm-payment-directory .lbm-payment-brand{padding:8px 2px!important;gap:6px!important}
+    .lbm-payment-directory .lbm-payment-brand img{
+        width:34px!important;height:34px!important;min-width:34px!important;
+        max-width:34px!important;min-height:34px!important;max-height:34px!important;
+        flex-basis:34px!important
+    }
+    .lbm-payment-directory .lbm-payment-brand strong{font-size:11px!important}
+    .lbm-payment-directory .lbm-payment-brand small{font-size:9px!important}
+}
 @media(max-width:390px){.site-header-stack .lbm-header-toolbar{gap:6px!important}.site-header-stack .lbm-header-toolbar .lbm-menu-toggle,.site-header-stack .lbm-header-toolbar .header-icon-button,.site-header-stack .lbm-header-toolbar .cart-button{width:34px!important;height:34px!important;flex-basis:34px!important}.site-header-stack .lbm-header-brand-row-centered{min-height:50px!important}.site-header-stack .lbm-header-brand-row-centered .brand .brand-name{font-size:30px!important}.site-header-stack .lbm-header-brand-row-centered .brand .brand-subtitle{font-size:9px!important;letter-spacing:3.5px!important}}
 </style>
 </head>
