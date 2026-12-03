@@ -802,71 +802,92 @@ html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!imp
 .site-header-stack .lbm-header-tools-row .lbm-menu-toggle svg{stroke:currentColor!important}
 @media(max-width:390px){.site-header-stack .lbm-header-brand-row .brand .brand-name{font-size:26px!important}.site-header-stack .lbm-header-brand-row .brand .brand-subtitle{font-size:9px!important;letter-spacing:2.6px!important}}
 </style>
+
+<style>
+/* LBM header layout: action toolbar first, prominent wordmark beneath */
+.site-header-stack .lbm-header-reordered.topbar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;padding:10px clamp(12px,3vw,26px) 12px!important;background:#fff!important;border-bottom:1px solid #d8dfeb!important;min-height:0!important}
+.site-header-stack .lbm-header-toolbar{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:100%!important;min-width:0!important;margin:0!important}
+.site-header-stack .lbm-header-toolbar .lbm-menu-toggle,.site-header-stack .lbm-header-toolbar .header-icon-button{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:0 0 38px!important;margin:0!important;padding:7px!important;border:1px solid #142B4A!important;border-radius:9px!important;background:#fff!important;color:#142B4A!important}
+.site-header-stack .lbm-header-toolbar .lbm-menu-toggle svg,.site-header-stack .lbm-header-toolbar .header-icon-button svg{width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.site-header-stack .lbm-header-toolbar .cart-button{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:0 0 38px!important;margin:0!important;padding:7px!important;border:1px solid #142B4A!important;border-radius:9px!important;background:#142B4A!important;color:#fff!important}
+.site-header-stack .lbm-header-toolbar .cart-button svg{width:20px!important;height:20px!important;stroke:currentColor!important}
+.site-header-stack .lbm-header-toolbar .cart-count-badge{border-color:#fff!important;background:#D4AF37!important;color:#142B4A!important}
+.site-header-stack .lbm-header-toolbar .lbm-theme-toggle{margin-left:auto!important;min-height:36px!important;padding:7px 11px!important;border:1px solid #142B4A!important;border-radius:20px!important;background:#fff!important;color:#142B4A!important;font-size:11px!important;font-weight:800!important}
+.site-header-stack .lbm-header-brand-row-centered{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;min-height:54px!important;margin:0!important;padding:2px 0 0!important}
+.site-header-stack .lbm-header-brand-row-centered .brand{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;text-align:center!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif!important;line-height:1!important;text-shadow:none!important}
+.site-header-stack .lbm-header-brand-row-centered .brand .brand-name{display:block!important;color:#142B4A!important;font-size:clamp(31px,7vw,43px)!important;font-weight:950!important;letter-spacing:2.4px!important;line-height:.95!important}
+.site-header-stack .lbm-header-brand-row-centered .brand .brand-subtitle{display:block!important;margin:0!important;padding:0!important;color:#9A741B!important;font-size:10px!important;font-weight:900!important;letter-spacing:4px!important;line-height:1.3!important}
+.site-header-stack .lbm-menu-panel{top:100%!important;left:0!important;width:min(390px,94vw)!important;max-height:calc(100vh - 105px)!important;padding:15px!important;background:#10233D!important;border:1px solid #D4AF37!important;border-radius:0 0 12px 12px!important;box-shadow:0 14px 30px #10233d35!important}
+.site-header-stack .lbm-menu-panel .lbm-menu-kicker{margin:0 0 7px!important;color:#E7C76B!important;font-size:10px!important;font-weight:900!important;letter-spacing:1.5px!important}
+.site-header-stack .lbm-menu-panel .lbm-menu-link{padding:10px 8px!important;border-bottom:1px solid #ffffff20!important;color:#fff!important;font-size:13px!important;font-weight:600!important}
+.site-header-stack .lbm-menu-panel .lbm-menu-link:hover,.site-header-stack .lbm-menu-panel .lbm-menu-link:focus-visible{color:#F3D77E!important;background:#ffffff0d!important}
+.site-header-stack .lbm-menu-panel .lbm-menu-divider{height:1px!important;margin:12px 0!important;background:#D4AF3766!important}
+.site-header-stack .lbm-customer-menu-section{padding:10px!important;border:1px solid #D4AF3766!important;border-radius:9px!important;background:#ffffff0b!important}
+@media(max-width:390px){.site-header-stack .lbm-header-toolbar{gap:6px!important}.site-header-stack .lbm-header-toolbar .lbm-menu-toggle,.site-header-stack .lbm-header-toolbar .header-icon-button,.site-header-stack .lbm-header-toolbar .cart-button{width:34px!important;height:34px!important;flex-basis:34px!important}.site-header-stack .lbm-header-toolbar .lbm-theme-toggle{padding:6px 8px!important;font-size:10px!important}.site-header-stack .lbm-header-brand-row-centered{min-height:50px!important}.site-header-stack .lbm-header-brand-row-centered .brand .brand-name{font-size:30px!important}.site-header-stack .lbm-header-brand-row-centered .brand .brand-subtitle{font-size:9px!important;letter-spacing:3.5px!important}}
+</style>
 </head>
 
 <body>
 
     <div class="site-header-stack" id="site-header-stack" class="lbm-homepage">
 
-    <header class="topbar">
-        <div class="lbm-header-brand-row">
-            <a href="#home" class="brand" aria-label="LBM Online Store home"><span class="brand-name">LBM</span><span class="brand-subtitle">ONLINE STORE</span></a>
-            <button type="button" class="lbm-theme-toggle" id="lbm-theme-toggle" aria-label="Switch colour theme">☀ Light</button>
-        </div>
-        <div class="lbm-header-tools-row">
+    <header class="topbar lbm-header-reordered">
+        <div class="lbm-header-tools-row lbm-header-toolbar">
             <button class="lbm-menu-toggle" id="lbm-menu-toggle" type="button" aria-label="Open store menu" aria-controls="lbm-department-menu" aria-expanded="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
             </button>
-        <div class="lbm-home-browse-prompt">Choose a category below to browse products.</div>
-
-
-        <div class="header-actions">
+            <a class="header-icon-button" href="lay-bay/login.html" aria-label="Customer login and account" title="Customer account">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </a>
             <button class="cart-button" id="cart-button" type="button" aria-label="Open shopping bag">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
                 <span class="cart-count-badge" id="cart-count">0</span>
             </button>
-            <div class="header-account-tools" aria-label="Customer tools">
-                <button class="header-icon-button" id="lbm-announcement-toggle"
-                        type="button" aria-label="Open announcements"
-                        aria-controls="lbm-announcements-dialog" aria-expanded="false">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-                    <span class="announcement-count" id="lbm-announcement-count" hidden>1</span>
-                </button>
-                <a class="header-icon-button" href="lay-bay/login.html"
-                   aria-label="Customer login and account" title="Customer account">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-                </a>
-            </div>
+            <button class="header-icon-button" id="lbm-announcement-toggle" type="button" aria-label="Open announcements" aria-controls="lbm-announcements-dialog" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                <span class="announcement-count" id="lbm-announcement-count" hidden>1</span>
+            </button>
+            <button type="button" class="lbm-theme-toggle" id="lbm-theme-toggle" aria-label="Switch colour theme">☀ Light</button>
         </div>
 
-
+        <div class="lbm-header-brand-row lbm-header-brand-row-centered">
+            <a href="#home" class="brand" aria-label="LBM Online Store home">
+                <span class="brand-name">LBM</span>
+                <span class="brand-subtitle">ONLINE STORE</span>
+            </a>
         </div>
-        <nav class="lbm-menu-panel" id="lbm-department-menu" aria-label="Store departments and links" hidden>
-            <p class="lbm-menu-kicker">SHOP BY DEPARTMENT</p>
-            <a href="department.html?department=men" class="lbm-menu-link">Men's Wear <span>→</span></a>
-            <a href="department.html?department=women" class="lbm-menu-link">Women's Wear <span>→</span></a>
-            <a href="department.html?department=kids" class="lbm-menu-link">Kids' Wear <span>→</span></a>
-            <a href="department.html?department=footwear" class="lbm-menu-link">Shoes &amp; Slippers <span>→</span></a>
-            <a href="department.html?department=accessories" class="lbm-menu-link">Fashion Accessories <span>→</span></a>
-            <a href="department.html?department=bags" class="lbm-menu-link">Bags &amp; Handbags <span>→</span></a>
+
+        <nav class="lbm-menu-panel" id="lbm-department-menu" aria-label="Store menu" hidden>
+            <section class="lbm-menu-section lbm-customer-menu-section" aria-labelledby="lbm-customer-menu-heading">
+                <p class="lbm-menu-kicker" id="lbm-customer-menu-heading">CUSTOMER INFORMATION</p>
+                <a href="customer-guide.html#about" class="lbm-menu-link">About LBM</a>
+                <a href="customer-guide.html#ordering" class="lbm-menu-link">How to Order</a>
+                <a href="customer-guide.html#payments" class="lbm-menu-link">Payments</a>
+                <a href="customer-guide.html#delivery" class="lbm-menu-link">Delivery</a>
+                <a href="customer-guide.html#returns" class="lbm-menu-link">Returns</a>
+                <a href="customer-guide.html#lay-bay" class="lbm-menu-link">Lay-Bay</a>
+                <a href="customer-guide.html#faq" class="lbm-menu-link">FAQs</a>
+                <a href="customer-guide.html#contact" class="lbm-menu-link">Contact</a>
+            </section>
             <div class="lbm-menu-divider"></div>
-            <a href="lay-bay/index.html" class="lbm-menu-link">LBM Lay-Bay</a>
-            <a href="technical-assistant.html" class="lbm-menu-link">Technical Assistant</a>
-            <a href="returns.html" class="lbm-menu-link">Returns &amp; Exchanges</a>
+            <section class="lbm-menu-section" aria-labelledby="lbm-departments-menu-heading">
+                <p class="lbm-menu-kicker" id="lbm-departments-menu-heading">SHOP BY DEPARTMENT</p>
+                <a href="department.html?department=men" class="lbm-menu-link">Men's Wear <span>→</span></a>
+                <a href="department.html?department=women" class="lbm-menu-link">Women's Wear <span>→</span></a>
+                <a href="department.html?department=kids" class="lbm-menu-link">Kids' Wear <span>→</span></a>
+                <a href="department.html?department=footwear" class="lbm-menu-link">Shoes &amp; Slippers <span>→</span></a>
+                <a href="department.html?department=accessories" class="lbm-menu-link">Fashion Accessories <span>→</span></a>
+                <a href="department.html?department=bags" class="lbm-menu-link">Bags &amp; Handbags <span>→</span></a>
+            </section>
             <div class="lbm-menu-divider"></div>
-            <p class="lbm-menu-kicker">CUSTOMER INFORMATION</p>
-            <a href="customer-guide.html#about" class="lbm-menu-link">About LBM</a>
-            <a href="customer-guide.html#ordering" class="lbm-menu-link">How to Order</a>
-            <a href="customer-guide.html#payments" class="lbm-menu-link">Payments</a>
-            <a href="customer-guide.html#delivery" class="lbm-menu-link">Delivery</a>
-            <a href="customer-guide.html#returns" class="lbm-menu-link">Returns</a>
-            <a href="customer-guide.html#lay-bay" class="lbm-menu-link">Lay-Bay</a>
-            <a href="customer-guide.html#faq" class="lbm-menu-link">FAQs</a>
-            <a href="customer-guide.html#contact" class="lbm-menu-link">Contact</a>
-            <a href="https://wa.me/260969034955" class="lbm-menu-link" target="_blank" rel="noopener noreferrer">Contact LBM on WhatsApp</a>
+            <section class="lbm-menu-section" aria-label="More store services">
+                <a href="lay-bay/index.html" class="lbm-menu-link">LBM Lay-Bay</a>
+                <a href="technical-assistant.html" class="lbm-menu-link">Technical Assistant</a>
+                <a href="returns.html" class="lbm-menu-link">Returns &amp; Exchanges</a>
+                <a href="https://wa.me/260969034955" class="lbm-menu-link" target="_blank" rel="noopener noreferrer">Contact LBM on WhatsApp</a>
+            </section>
         </nav>
-
-    </header>
+    </header>der>
 
 
             
