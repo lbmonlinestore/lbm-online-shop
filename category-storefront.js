@@ -33,12 +33,6 @@ async function load(){
   const count=counts[String(c.name).toLowerCase()]||0;
   return '<a class="category-tile lbm-department-card" href="department.html?category='+encodeURIComponent(c.slug||slug(c.name))+'">'+image+'<span>'+String(index+1).padStart(2,"0")+'</span><strong>'+safe(c.name.toUpperCase())+'</strong><small>'+safe(c.description||count+" product(s)")+'</small></a>';
  }).join("");
- const menu=document.getElementById("lbm-department-menu");
- if(menu){
-  menu.querySelectorAll('a[href*="department.html?department="], [data-managed-category]').forEach(node=>node.remove());
-  const divider=menu.querySelector(".lbm-menu-divider");
-  categories.forEach(c=>{const link=document.createElement("a");link.className="lbm-menu-link";link.dataset.managedCategory="true";link.href="department.html?category="+encodeURIComponent(c.slug||slug(c.name));link.textContent=c.name;menu.insertBefore(link,divider||null);});
- }
  const departmentMenu=document.querySelector(".department-menu");
  if(departmentMenu){
   departmentMenu.innerHTML=categories.map(c=>'<a href="department.html?category='+encodeURIComponent(c.slug||slug(c.name))+'">'+safe(c.name)+'</a>').join("")+'<a href="lay-bay/index.html">LBM Lay-Bay</a>';
