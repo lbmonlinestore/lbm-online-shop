@@ -790,6 +790,18 @@ html.lbm-dark-theme .hero-fresh .hero-small-note,html.lbm-dark-theme .home-categ
 html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!important}
 </style>
 
+
+<style>
+/* High-contrast LBM wordmark: clear on the light storefront header */
+.site-header-stack .lbm-header-brand-row .brand{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;min-width:max-content!important;color:#171717!important;text-decoration:none!important;line-height:1!important;font-family:Arial,Helvetica,sans-serif!important;font-weight:900!important;letter-spacing:0!important;text-shadow:none!important}
+.site-header-stack .lbm-header-brand-row .brand .brand-name{display:block!important;color:#171717!important;font-size:clamp(27px,5.5vw,35px)!important;font-weight:900!important;letter-spacing:1.1px!important;line-height:.95!important}
+.site-header-stack .lbm-header-brand-row .brand .brand-subtitle{display:block!important;margin:0!important;padding:0 0 0 2px!important;color:#805B00!important;font-family:Arial,Helvetica,sans-serif!important;font-size:10px!important;font-weight:800!important;letter-spacing:3.1px!important;line-height:1.2!important}
+.site-header-stack .lbm-header-brand-row .brand:focus-visible{outline:2px solid #805B00!important;outline-offset:4px!important;border-radius:2px}
+.site-header-stack .lbm-theme-toggle{border-color:#805B00!important;color:#684900!important;font-weight:800!important}
+.site-header-stack .lbm-header-tools-row .lbm-menu-toggle{border-color:#805B00!important;color:#684900!important;background:#fff!important}
+.site-header-stack .lbm-header-tools-row .lbm-menu-toggle svg{stroke:currentColor!important}
+@media(max-width:390px){.site-header-stack .lbm-header-brand-row .brand .brand-name{font-size:26px!important}.site-header-stack .lbm-header-brand-row .brand .brand-subtitle{font-size:9px!important;letter-spacing:2.6px!important}}
+</style>
 </head>
 
 <body>
@@ -798,7 +810,7 @@ html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!imp
 
     <header class="topbar">
         <div class="lbm-header-brand-row">
-            <a href="#home" class="brand" aria-label="LBM Online Store home">LBM</a>
+            <a href="#home" class="brand" aria-label="LBM Online Store home"><span class="brand-name">LBM</span><span class="brand-subtitle">ONLINE STORE</span></a>
             <button type="button" class="lbm-theme-toggle" id="lbm-theme-toggle" aria-label="Switch colour theme">☀ Light</button>
         </div>
         <div class="lbm-header-tools-row">
@@ -841,7 +853,16 @@ html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!imp
             <a href="lay-bay/index.html" class="lbm-menu-link">LBM Lay-Bay</a>
             <a href="technical-assistant.html" class="lbm-menu-link">Technical Assistant</a>
             <a href="returns.html" class="lbm-menu-link">Returns &amp; Exchanges</a>
-            <a href="customer-guide.html" class="lbm-menu-link">Customer Guide</a>
+            <div class="lbm-menu-divider"></div>
+            <p class="lbm-menu-kicker">CUSTOMER INFORMATION</p>
+            <a href="customer-guide.html#about" class="lbm-menu-link">About LBM</a>
+            <a href="customer-guide.html#ordering" class="lbm-menu-link">How to Order</a>
+            <a href="customer-guide.html#payments" class="lbm-menu-link">Payments</a>
+            <a href="customer-guide.html#delivery" class="lbm-menu-link">Delivery</a>
+            <a href="customer-guide.html#returns" class="lbm-menu-link">Returns</a>
+            <a href="customer-guide.html#lay-bay" class="lbm-menu-link">Lay-Bay</a>
+            <a href="customer-guide.html#faq" class="lbm-menu-link">FAQs</a>
+            <a href="customer-guide.html#contact" class="lbm-menu-link">Contact</a>
             <a href="https://wa.me/260969034955" class="lbm-menu-link" target="_blank" rel="noopener noreferrer">Contact LBM on WhatsApp</a>
         </nav>
 
