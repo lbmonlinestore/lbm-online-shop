@@ -458,8 +458,8 @@ textarea::placeholder {
 
 .contact,
 .contact-section {
-    background: #111111;
-    color: var(--white);
+    background: #f7f5ef;
+    color: #202020;
     text-align: center;
 }
 
@@ -505,21 +505,34 @@ textarea::placeholder {
    11. FOOTER
 ========================= */
 
-footer {
-    background: #050505;
-    color: #AAAAAA;
+footer,
+footer.footer {
+    background: #ffffff;
+    color: #333333;
     text-align: center;
     padding: 25px 6%;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid #e2dac8;
 }
+footer p,
+footer.footer p { color: #444444; }
+footer a,
+footer.footer a { color: #755817; }
+footer .footer-brand,
+footer.footer .footer-brand { color: #755817; }
+footer .admin-access a,
+footer.footer .admin-access a { color: #755817; }
+footer .social-icon-link,
+footer.footer .social-icon-link { color: #755817; border-color: #d8c99f; }
 
-footer p {
+footer p,
+footer.footer p {
     font-size: 13px;
     margin: 5px 0;
 }
 
-footer a {
-    color: var(--gold);
+footer a,
+footer.footer a {
+    color: #755817;
 }
 
 /* =========================
