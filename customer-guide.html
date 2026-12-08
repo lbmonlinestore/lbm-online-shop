@@ -12,6 +12,9 @@
     header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:17px 5%;background:#080808;border-bottom:1px solid #D4AF37}
     header a{color:#D4AF37;text-decoration:none;font-weight:800}
     header .brand{font-size:18px;letter-spacing:1px}
+    .header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .lbm-guide-theme-toggle{padding:7px 12px;border:1px solid #D4AF37;border-radius:20px;background:#141414;color:#D4AF37;font-size:12px;font-weight:700;cursor:pointer}
+    .lbm-guide-theme-toggle:hover,.lbm-guide-theme-toggle:focus-visible{background:#D4AF37;color:#080808;outline:none}
     main{max-width:920px;margin:0 auto;padding:24px 16px 55px}
     .intro{padding:25px;border-radius:12px;background:#111;color:#fff}
     .intro h1{margin:0 0 8px;color:#D4AF37;font-size:clamp(27px,5vw,38px)}
@@ -36,13 +39,32 @@
     .cta{display:inline-block;margin:6px 8px 0 0;padding:10px 14px;background:#D4AF37;color:#080808;text-decoration:none;border-radius:6px;font-weight:800;font-size:12px}
     footer{text-align:center;padding:22px;background:#080808;color:#aaa;font-size:12px}
     footer a{color:#D4AF37}
+
+    html.lbm-light-theme body,
+    body.lbm-light-theme{background:#f5f5f5;color:#222}
+
+    html.lbm-dark-theme body,
+    body.lbm-dark-theme{background:#0b0b0b;color:#f2ede2}
+    html.lbm-dark-theme nav a{background:#151515;color:#e7cc78;border-color:#6d5824}
+    html.lbm-dark-theme section{background:#131313;border-color:#2b2619;color:#f2ede2}
+    html.lbm-dark-theme h2{color:#f2d46e}
+    html.lbm-dark-theme h3{color:#f5f0e3}
+    html.lbm-dark-theme a{color:#e7cc78}
+    html.lbm-dark-theme .note{background:#1e190d;color:#f2e7c9;border-left-color:#D4AF37}
+    html.lbm-dark-theme details{border-bottom-color:#262626}
+    html.lbm-dark-theme summary{color:#f5f0e3}
+    html.lbm-dark-theme details p{color:#cfc8ba}
+    html.lbm-dark-theme .contact-card{background:#131313;border-color:#4a3f22;color:#eee}
   </style>
   <link rel="stylesheet" href="theme.css?v=20261202">
 </head>
 <body class="lbm-customer-guide-page">
 <header>
   <a class="brand" href="index.html">LBM ONLINE SHOP</a>
-  <a href="index.html">← Back to Shop</a>
+  <div class="header-right">
+    <button id="lbmGuideThemeToggle" class="lbm-guide-theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark Mode</button>
+    <a href="index.html">← Back to Shop</a>
+  </div>
 </header>
 <main>
   <div class="intro">
@@ -145,6 +167,35 @@
 </main>
 <footer>© <span id="guideYear">2026</span> LBM Online Shop · <a href="index.html">Back to Shop</a></footer>
 <script>document.getElementById("guideYear").textContent = new Date().getFullYear();</script>
+<script>
+(function(){
+  var btn = document.getElementById("lbmGuideThemeToggle");
+  if (!btn) return;
+  var root = document.documentElement;
+  var body = document.body;
+  var saved = "light";
+  try { saved = localStorage.getItem("lbm-store-theme") || "light"; } catch (e) {}
+
+  function applyGuideTheme(theme) {
+    var dark = theme === "dark";
+    root.classList.toggle("lbm-dark-theme", dark);
+    root.classList.toggle("lbm-light-theme", !dark);
+    body.classList.toggle("lbm-dark-theme", dark);
+    body.classList.toggle("lbm-light-theme", !dark);
+    root.style.colorScheme = dark ? "dark" : "light";
+    btn.setAttribute("aria-pressed", String(dark));
+    btn.textContent = dark ? "Light Mode" : "Dark Mode";
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+
+  applyGuideTheme(saved === "dark" ? "dark" : "light");
+  btn.addEventListener("click", function(){
+    var next = body.classList.contains("lbm-dark-theme") ? "light" : "dark";
+    applyGuideTheme(next);
+    try { localStorage.setItem("lbm-store-theme", next); } catch (e) {}
+  });
+})();
+</script>
 <script src="theme.js?v=20261202-admin-payment-controls"></script>
 </body>
 </html>
