@@ -442,14 +442,20 @@
 
         .social-icon-link.facebook {
             color: #1877F2;
+            background: #ffffff;
+            border-color: #1877F2;
         }
 
         .social-icon-link.instagram {
             color: #E4405F;
+            background: #ffffff;
+            border-color: #E4405F;
         }
 
         .social-icon-link.whatsapp {
-            color: #25D366;
+            color: #ffffff;
+            background: #25D366;
+            border-color: #25D366;
         }
 
         .social-icon-link[hidden] {
@@ -924,9 +930,51 @@ body.lbm-dark-theme main {
     color: #f5f0e3 !important;
 }
 
-/* 2. Storefront Header & Toolbar */
+/* 2. Storefront Header & Toolbar (Light & Dark) */
+html.lbm-light-theme .site-header-stack,
+html.lbm-light-theme .site-header-stack .topbar,
+html.lbm-light-theme .site-header-stack .lbm-header-reordered.topbar {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #142B4A !important;
+    border-bottom: 1px solid #d8dfeb !important;
+}
+
+html.lbm-light-theme .site-header-stack .lbm-header-toolbar .lbm-menu-toggle,
+html.lbm-light-theme .site-header-stack .lbm-header-toolbar .header-icon-button {
+    background: #ffffff !important;
+    border-color: #142B4A !important;
+    color: #142B4A !important;
+}
+
+html.lbm-light-theme .site-header-stack .lbm-header-toolbar .lbm-menu-toggle:hover,
+html.lbm-light-theme .site-header-stack .lbm-header-toolbar .header-icon-button:hover,
+html.lbm-light-theme .site-header-stack .lbm-header-toolbar .lbm-menu-toggle:focus-visible,
+html.lbm-light-theme .site-header-stack .lbm-header-toolbar .header-icon-button:focus-visible {
+    background: #142B4A !important;
+    color: #ffffff !important;
+}
+
+html.lbm-light-theme .site-header-stack .lbm-header-toolbar .cart-button {
+    background: #142B4A !important;
+    border-color: #142B4A !important;
+    color: #ffffff !important;
+}
+
+html.lbm-light-theme .site-header-stack .lbm-header-brand-row-centered .brand .brand-name {
+    color: #142B4A !important;
+}
+
+html.lbm-light-theme .site-header-stack .lbm-header-brand-row-centered .brand .brand-subtitle {
+    color: #9A741B !important;
+}
+
+html.lbm-dark-theme .site-header-stack,
+html.lbm-dark-theme .site-header-stack .topbar,
 html.lbm-dark-theme .site-header-stack .lbm-header-reordered.topbar {
     background: #0d0d0d !important;
+    background-color: #0d0d0d !important;
+    color: #f5f0e3 !important;
     border-bottom: 1px solid rgba(212, 175, 55, 0.35) !important;
 }
 
@@ -1033,6 +1081,13 @@ html.lbm-dark-theme .hero-fresh .hero-small-note {
     color: #cfc8ba !important;
 }
 
+html.lbm-dark-theme .hero-fresh .hero-primary-action,
+html.lbm-dark-theme .hero-fresh .hero-primary-action *,
+.hero-primary-action,
+.hero-primary-action * {
+    color: #111111 !important;
+}
+
 html.lbm-dark-theme .hero-fresh .hero-secondary-action {
     background: #1f1f1f !important;
     color: #f5f0e3 !important;
@@ -1062,7 +1117,6 @@ html.lbm-dark-theme .home-categories .home-section-heading > p:last-child {
     color: #d3cbb8 !important;
 }
 
-/* Ensure department image overlays stay dark so white/gold overlay text is always crisp */
 .lbm-department-card,
 .lbm-department-card strong {
     color: #ffffff !important;
@@ -1141,7 +1195,7 @@ html.lbm-dark-theme .product-card .product-price {
     color: #f2d46e !important;
 }
 
-/* 6. Shopping Cart Drawer / Section */
+/* 6. Shopping Cart Drawer / Section & Order Cancellation Card */
 html.lbm-light-theme .cart-section {
     background: #ffffff !important;
     color: #171717 !important;
@@ -1160,7 +1214,12 @@ html.lbm-light-theme .cart-status {
 }
 
 html.lbm-light-theme .close-cart {
+    background: #f5f2ea !important;
+    border: 1px solid #cbbd99 !important;
+    border-radius: 6px !important;
+    padding: 9px 12px !important;
     color: #171717 !important;
+    font-weight: 700 !important;
 }
 
 html.lbm-dark-theme .cart-section {
@@ -1188,7 +1247,38 @@ html.lbm-dark-theme .cart-status {
 }
 
 html.lbm-dark-theme .close-cart {
+    background: #232018 !important;
+    border: 1px solid #6d5a24 !important;
+    border-radius: 6px !important;
+    padding: 9px 12px !important;
     color: #f2d46e !important;
+    font-weight: 700 !important;
+}
+
+html.lbm-light-theme #cart-section [class*="cancel"],
+html.lbm-light-theme .cart-section [class*="cancel"],
+html.lbm-light-theme .order-cancel-box,
+html.lbm-light-theme .cancel-order-section,
+html.lbm-light-theme [data-order-cancel] {
+    background: #faf8f2 !important;
+    color: #171717 !important;
+    border-color: #dfd3b5 !important;
+}
+
+html.lbm-light-theme #cart-section [class*="cancel"] p,
+html.lbm-light-theme .cart-section [class*="cancel"] p,
+html.lbm-light-theme .order-cancel-box p,
+html.lbm-light-theme .cancel-order-section p,
+html.lbm-light-theme [data-order-cancel] p {
+    color: #4a453d !important;
+}
+
+html.lbm-dark-theme #cart-section [class*="cancel"] p,
+html.lbm-dark-theme .cart-section [class*="cancel"] p,
+html.lbm-dark-theme .order-cancel-box p,
+html.lbm-dark-theme .cancel-order-section p,
+html.lbm-dark-theme [data-order-cancel] p {
+    color: #ddd6c7 !important;
 }
 
 /* 7. Customer Guide Strip */
@@ -1369,7 +1459,42 @@ html.lbm-dark-theme .footer .admin-access a {
     color: #f2d46e !important;
 }
 
-/* 10. Dynamic Dialogs / Announcements / Checkout Modals */
+/* Official brand colors on Facebook, Instagram & WhatsApp social buttons */
+.social-icon-link.facebook {
+    color: #1877F2 !important;
+    background: #ffffff !important;
+    border-color: #1877F2 !important;
+}
+
+.social-icon-link.instagram {
+    color: #E4405F !important;
+    background: #ffffff !important;
+    border-color: #E4405F !important;
+}
+
+.social-icon-link.whatsapp {
+    color: #ffffff !important;
+    background: #25D366 !important;
+    border-color: #25D366 !important;
+}
+
+/* 10. Floating Assistant Clearance on Mobile */
+@media (max-width: 600px) {
+    html.lbm-dark-theme main,
+    html.lbm-light-theme main {
+        padding-bottom: 84px !important;
+    }
+
+    .lbm-assistant-launcher {
+        right: 12px !important;
+        bottom: 14px !important;
+        width: 54px !important;
+        height: 54px !important;
+        font-size: 23px !important;
+    }
+}
+
+/* 11. Dynamic Dialogs / Announcements / Checkout Modals */
 html.lbm-dark-theme dialog,
 html.lbm-dark-theme [role="dialog"]:not(.lbm-assistant-panel),
 html.lbm-dark-theme .modal-content {
@@ -1808,19 +1933,44 @@ html.lbm-light-theme .modal-content {
             let moved = false;
             const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 
+            function positionPanelRelativeToLauncher(left, top) {
+                launcher.style.left = left + "px";
+                launcher.style.top = top + "px";
+                launcher.style.right = "auto";
+                launcher.style.bottom = "auto";
+
+                const panelWidth = panel.offsetWidth || Math.min(390, window.innerWidth - 20);
+                const panelHeight = panel.offsetHeight || Math.min(570, window.innerHeight - 110);
+                const launcherCenterY = top + launcher.offsetHeight / 2;
+                const openDownward = launcherCenterY < window.innerHeight * 0.45;
+
+                let panelLeft = left + launcher.offsetWidth - panelWidth;
+                if (left < window.innerWidth * 0.35) {
+                    panelLeft = left;
+                }
+                panelLeft = clamp(panelLeft, 8, Math.max(8, window.innerWidth - panelWidth - 8));
+
+                let panelTop;
+                if (openDownward) {
+                    panelTop = top + launcher.offsetHeight + 10;
+                    panelTop = clamp(panelTop, 8, Math.max(8, window.innerHeight - panelHeight - 8));
+                } else {
+                    panelTop = top - panelHeight - 10;
+                    panelTop = clamp(panelTop, 8, Math.max(8, window.innerHeight - panelHeight - 8));
+                }
+
+                panel.style.left = panelLeft + "px";
+                panel.style.top = panelTop + "px";
+                panel.style.right = "auto";
+                panel.style.bottom = "auto";
+            }
+
             function applyPosition(left, top) {
                 const maxLeft = Math.max(8, window.innerWidth - launcher.offsetWidth - 8);
                 const maxTop = Math.max(8, window.innerHeight - launcher.offsetHeight - 8);
                 left = clamp(left, 8, maxLeft);
                 top = clamp(top, 8, maxTop);
-                launcher.style.left = left + "px";
-                launcher.style.top = top + "px";
-                launcher.style.right = "auto";
-                launcher.style.bottom = "auto";
-                panel.style.left = clamp(left - Math.max(0, 390 - launcher.offsetWidth), 8, Math.max(8, window.innerWidth - panel.offsetWidth - 8)) + "px";
-                panel.style.right = "auto";
-                panel.style.top = Math.max(8, top - panel.offsetHeight - 12) + "px";
-                panel.style.bottom = "auto";
+                positionPanelRelativeToLauncher(left, top);
                 try { localStorage.setItem(storageKey, JSON.stringify({left, top})); } catch (_) {}
             }
 
@@ -1848,6 +1998,8 @@ html.lbm-light-theme .modal-content {
 
             launcher.addEventListener("click", function () {
                 if (moved) { moved = false; return; }
+                const rect = launcher.getBoundingClientRect();
+                positionPanelRelativeToLauncher(rect.left, rect.top);
                 panel.classList.toggle("open");
                 launcher.setAttribute("aria-expanded", String(panel.classList.contains("open")));
             });
