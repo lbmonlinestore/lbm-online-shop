@@ -899,6 +899,78 @@ html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!imp
 }
 @media(max-width:390px){.site-header-stack .lbm-header-toolbar{gap:6px!important}.site-header-stack .lbm-header-toolbar .lbm-menu-toggle,.site-header-stack .lbm-header-toolbar .header-icon-button,.site-header-stack .lbm-header-toolbar .cart-button{width:34px!important;height:34px!important;flex-basis:34px!important}.site-header-stack .lbm-header-brand-row-centered{min-height:50px!important}.site-header-stack .lbm-header-brand-row-centered .brand .brand-name{font-size:30px!important}.site-header-stack .lbm-header-brand-row-centered .brand .brand-subtitle{font-size:9px!important;letter-spacing:3.5px!important}}
 </style>
+
+<style id="lbm-homepage-theme-contrast-repair">
+/* Homepage theme repair: override legacy light-only header declarations. */
+html.lbm-dark-theme body .site-header-stack .lbm-header-reordered.topbar,
+html.lbm-dark-theme body .site-header-stack .lbm-header-toolbar,
+html.lbm-dark-theme body .site-header-stack .lbm-header-brand-row-centered {
+  background:#10233d!important;
+  color:#f5f0e3!important;
+  border-color:#46546a!important;
+}
+html.lbm-dark-theme body .site-header-stack .lbm-header-toolbar .lbm-menu-toggle,
+html.lbm-dark-theme body .site-header-stack .lbm-header-toolbar .header-icon-button {
+  background:#172f50!important;
+  color:#ffffff!important;
+  border:1px solid #d4af37!important;
+}
+html.lbm-dark-theme body .site-header-stack .lbm-header-toolbar .cart-button {
+  background:#d4af37!important;color:#172033!important;border-color:#e4c65d!important;
+}
+html.lbm-dark-theme body .site-header-stack .lbm-header-brand-row-centered .brand .brand-name {
+  color:#ffffff!important;
+}
+html.lbm-dark-theme body .site-header-stack .lbm-header-brand-row-centered .brand .brand-subtitle {
+  color:#f2d46e!important;
+}
+html.lbm-dark-theme body .site-header-stack .lbm-menu-panel {
+  background:#10233d!important;color:#ffffff!important;border-color:#d4af37!important;
+}
+html.lbm-dark-theme body .site-header-stack .lbm-menu-panel .lbm-menu-link {color:#ffffff!important}
+html.lbm-dark-theme body .site-header-stack .lbm-menu-panel .lbm-menu-kicker {color:#f2d46e!important}
+html.lbm-dark-theme body .site-header-stack .lbm-search-panel,
+html.lbm-dark-theme body .site-header-stack .lbm-search-box {
+  background:#172f50!important;color:#ffffff!important;border-color:#8d793e!important;
+}
+html.lbm-dark-theme body .site-header-stack input,
+html.lbm-dark-theme body .site-header-stack input::placeholder {color:#ffffff!important}
+html.lbm-light-theme body .site-header-stack .lbm-header-toolbar .header-icon-button,
+html.lbm-light-theme body .site-header-stack .lbm-header-toolbar .lbm-menu-toggle {
+  color:#142b4a!important;background:#ffffff!important;border-color:#142b4a!important;
+}
+html.lbm-light-theme body .site-header-stack .lbm-header-brand-row-centered .brand .brand-name {color:#142b4a!important}
+html.lbm-light-theme body .site-header-stack .lbm-header-brand-row-centered .brand .brand-subtitle {color:#755817!important}
+/* Improve contrast for common descriptive text and controls in dark mode. */
+html.lbm-dark-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,
+.product-description,.product-info,.cart-status,.catalogue-preview-note,.hero-description,
+.hero-small-note,.home-section-heading>p,.section-description,.muted,.text-muted) {
+  color:#e2e2e2!important;
+}
+html.lbm-dark-theme body :is(h1,h2,h3,h4,h5,h6,.section-title,.collection-title,.product-title) {
+  color:#ffe08a!important;
+}
+html.lbm-dark-theme body :is(.product-card,.product-info,.cart-section,.cart-item,.cart-summary,
+.home-catalogue-preview details,.lbm-welcome-guide,.collection-heading,.products,.home-section-heading,
+.home-categories,.payment-card,.contact-card,.lbm-customer-guide-strip) {
+  background-color:#171717!important;color:#f5f0e3!important;border-color:#514a3a!important;
+}
+html.lbm-dark-theme body :is(input,select,textarea) {
+  background:#202020!important;color:#ffffff!important;border-color:#a99b79!important;
+}
+html.lbm-dark-theme body :is(input,textarea)::placeholder {color:#c9c9c9!important;opacity:1!important}
+html.lbm-dark-theme body a:not(.hero-primary-action):not(.add-button):not(.checkout-button):not(.lbmPayBtn) {
+  color:#ffe08a!important;
+}
+html.lbm-dark-theme body :is(.add-button,.checkout-button,.hero-primary-action,.lbmPayBtn,.call-button) {
+  color:#171717!important;
+}
+html.lbm-light-theme body :is(p,li,small,label,legend,dt,dd,summary,figcaption,blockquote,address,
+.product-description,.hero-description,.hero-small-note,.section-description,.muted,.text-muted) {
+  color:#454545!important;
+}
+html.lbm-light-theme body :is(input,select,textarea) {color:#202020!important}
+</style>
 </head>
 
 <body>
