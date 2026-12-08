@@ -921,6 +921,9 @@ html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!imp
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
                 <span class="announcement-count" id="lbm-announcement-count" hidden>1</span>
             </button>
+            <button class="header-icon-button lbm-theme-toggle" id="lbm-theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+                <svg id="lbm-theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            </button>
         </div>
 
         <div class="lbm-header-brand-row lbm-header-brand-row-centered">
@@ -1403,5 +1406,39 @@ html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!imp
 
 <script src="lbm-customer-behaviour-analytics.js?v=20261118-header-refresh" defer></script>
 <script src="payment-config.js?v=20261202-admin-controls"></script>
-<script>(function(){const title=document.getElementById("lbm-greeting-title");const message=document.getElementById("lbm-greeting-message");if(!title||!message)return;const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Lusaka",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());const hour=Number(parts.find(p=>p.type==="hour")?.value||0);const greeting=hour<12?"Good Morning":hour<18?"Good Afternoon":"Good Evening";title.textContent=greeting+"! Welcome to LBM Online Store.";message.textContent="We're glad you're here. Explore our collections and find a look that feels like you.";})();</script></body>
+<script>(function(){const title=document.getElementById("lbm-greeting-title");const message=document.getElementById("lbm-greeting-message");if(!title||!message)return;const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Lusaka",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());const hour=Number(parts.find(p=>p.type==="hour")?.value||0);const greeting=hour<12?"Good Morning":hour<18?"Good Afternoon":"Good Evening";title.textContent=greeting+"! Welcome to LBM Online Store.";message.textContent="We're glad you're here. Explore our collections and find a look that feels like you.";})();</script>
+<script id="lbm-homepage-theme-switch">
+(function(){
+  "use strict";
+  var root=document.documentElement;
+  var body=document.body;
+  var button=document.getElementById("lbm-theme-toggle");
+  var icon=document.getElementById("lbm-theme-icon");
+  if(!button||!icon)return;
+  var saved="light";
+  try{saved=localStorage.getItem("lbm-store-theme")||"light";}catch(e){}
+  function applyTheme(theme){
+    var dark=theme==="dark";
+    root.classList.toggle("lbm-dark-theme",dark);
+    root.classList.toggle("lbm-light-theme",!dark);
+    body.classList.toggle("lbm-dark-theme",dark);
+    body.classList.toggle("lbm-light-theme",!dark);
+    root.style.colorScheme=dark?"dark":"light";
+    body.style.colorScheme=dark?"dark":"light";
+    button.setAttribute("aria-pressed",String(dark));
+    var label=dark?"Switch to light mode":"Switch to dark mode";
+    button.setAttribute("aria-label",label);
+    button.setAttribute("title",label);
+    icon.innerHTML=dark
+      ?'<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>'
+      :'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+  }
+  applyTheme(saved==="dark"?"dark":"light");
+  button.addEventListener("click",function(){
+    var next=body.classList.contains("lbm-dark-theme")?"light":"dark";
+    applyTheme(next);
+    try{localStorage.setItem("lbm-store-theme",next);}catch(e){}
+  });
+})();
+</script></body>
 </html>
