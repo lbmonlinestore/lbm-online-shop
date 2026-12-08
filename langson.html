@@ -12,6 +12,7 @@
     main{width:min(760px,100%);margin:0 auto;background:#fff;border:1px solid #e5e9ef;border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #17243a12}
     header{padding:48px 26px;background:#080808;color:#fff;text-align:center}
     .eyebrow{margin:0 0 10px;color:#c99b45;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}
+    .portrait{display:block;width:148px;height:148px;margin:0 auto 22px;border:4px solid #c99b45;border-radius:50%;object-fit:cover;background:#222}
     h1{margin:0;font-size:clamp(34px,7vw,48px);line-height:1.15}
     .role{margin:13px 0 0;color:#e5e7eb;font-size:16px}
     .rule{width:54px;height:3px;margin:23px auto 0;background:#c99b45;border-radius:4px}
@@ -21,12 +22,13 @@
     .back{display:inline-block;margin-top:12px;color:#916722;font-weight:700;text-decoration:none}
     .back:hover{text-decoration:underline}
     footer{padding:17px;border-top:1px solid #e6e9ee;color:#8993a1;font-size:12px;text-align:center}
-    @media(max-width:520px){body{padding:12px 8px}header{padding:38px 18px}section{padding:29px 22px}}
+    @media(max-width:520px){body{padding:12px 8px}header{padding:38px 18px}.portrait{width:128px;height:128px}section{padding:29px 22px}}
   </style>
 </head>
 <body>
   <main>
     <header>
+      <img class="portrait" src="./assets/langson.jpg" alt="Portrait of Langson">
       <p class="eyebrow">Co-founder</p>
       <h1>LANGSON</h1>
       <p class="role">Co-founder, LBM Global Digital Solutions</p>
