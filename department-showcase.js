@@ -45,6 +45,12 @@
       image.style.transition = "opacity " + FADE_DURATION + "ms ease";
       image.decoding = "async";
       image.dataset.lbmDepartmentImage = key;
+      image.alt = ({
+        men: "Men's fashion collection",
+        women: "Women's fashion collection",
+        kids: "Children's fashion collection",
+        footwear: "Shoes and footwear collection"
+      })[key] || image.alt;
 
       return { image: image, images: images, index: 0, busy: false };
     }).filter(Boolean);
@@ -67,13 +73,20 @@
 
         state.image.style.opacity = "0";
         window.setTimeout(function () {
-          state.image.src = nextUrl;
           state.image.onload = function () {
             state.image.style.opacity = "1";
             state.index = nextIndex;
             state.busy = false;
             state.image.onload = null;
+            state.image.onerror = null;
           };
+          state.image.onerror = function () {
+            state.image.style.opacity = "1";
+            state.busy = false;
+            state.image.onload = null;
+            state.image.onerror = null;
+          };
+          state.image.src = nextUrl;
         }, FADE_DURATION);
       };
 
