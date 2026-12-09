@@ -1566,21 +1566,27 @@ html.lbm-light-theme .modal-content {
             </div>
             <div class="category-tiles lbm-department-grid">
                 <a class="category-tile lbm-department-card" data-lbm-dept="mens-clothing" href="department.html?category=mens-clothing">
+                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&auto=format&fit=crop" alt="Men's Clothing" loading="eager">
                     <span>01</span><strong>MEN'S CLOTHING</strong><small>Clothing and outfits for men</small>
                 </a>
                 <a class="category-tile lbm-department-card" data-lbm-dept="womens-clothing" href="department.html?category=womens-clothing">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop" alt="Women's Clothing" loading="eager">
                     <span>02</span><strong>WOMEN'S CLOTHING</strong><small>Dresses, suits and women's fashion</small>
                 </a>
                 <a class="category-tile lbm-department-card" data-lbm-dept="kids-clothing" href="department.html?category=kids-clothing">
+                    <img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=800&auto=format&fit=crop" alt="Kids' Clothing" loading="eager">
                     <span>03</span><strong>KIDS' CLOTHING</strong><small>Clothing and outfits for children</small>
                 </a>
                 <a class="category-tile lbm-department-card" data-lbm-dept="mens-shoes" href="department.html?category=mens-shoes">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop" alt="Men's Shoes" loading="eager">
                     <span>04</span><strong>MEN'S SHOES</strong><small>Shoes and footwear for men</small>
                 </a>
                 <a class="category-tile lbm-department-card" data-lbm-dept="safety-boots-steel-toe" href="department.html?category=safety-boots-steel-toe">
+                    <img src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&auto=format&fit=crop" alt="Safety Boots (Steel Toe)" loading="eager">
                     <span>05</span><strong>SAFETY BOOTS (STEEL TOE)</strong><small>Shoes and footwear</small>
                 </a>
                 <a class="category-tile lbm-department-card" data-lbm-dept="accessories" href="department.html?category=accessories">
+                    <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&auto=format&fit=crop" alt="Accessories" loading="eager">
                     <span>06</span><strong>ACCESSORIES</strong><small>Fashion accessories</small>
                 </a>
             </div>
@@ -1719,7 +1725,7 @@ html.lbm-light-theme .modal-content {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="lbm-website-analytics.js?v=20261118-header-refresh" defer></script>
-<script src="category-storefront.js?v=20261209-6-depts" defer></script>
+<script src="category-storefront.js?v=20261209-6depts-safe" defer></script>
 
 <script>
 /* Fast strict per-department image rotation (online & offline safe, auto-adapting). */
@@ -1728,10 +1734,37 @@ html.lbm-light-theme .modal-content {
 
   const ROTATION_INTERVAL = 2200;
   const FADE_DURATION = 180;
-  const CACHE_NAME = "lbm-online-store-v10-6depts-20261209";
+  const CACHE_NAME = "lbm-online-store-v11-6depts-safe-20261209";
   const DEPT_MEDIA_STORAGE_KEY = "lbm_department_only_media_v1";
   const reducedMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const FALLBACK_DEPT_IMAGES = {
+    "mens-clothing": [
+      "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=800&auto=format&fit=crop"
+    ],
+    "womens-clothing": [
+      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&auto=format&fit=crop"
+    ],
+    "kids-clothing": [
+      "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=800&auto=format&fit=crop"
+    ],
+    "mens-shoes": [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800&auto=format&fit=crop"
+    ],
+    "safety-boots-steel-toe": [
+      "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=800&auto=format&fit=crop"
+    ],
+    "accessories": [
+      "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&auto=format&fit=crop"
+    ]
+  };
 
   let timerId = null;
 
@@ -1795,53 +1828,56 @@ html.lbm-light-theme .modal-content {
 
   function swapImage(state, nextIndex, nextUrl) {
     const img = state.image;
-    img.style.opacity = "0";
+    let settled = false;
 
-    window.setTimeout(function () {
-      let settled = false;
-
-      function finish(success) {
-        if (settled) return;
-        settled = true;
-        img.onload = null;
-        img.onerror = null;
-        if (success) {
-          state.index = nextIndex;
-        }
-        img.style.opacity = "1";
-        state.busy = false;
+    function finish(success) {
+      if (settled) return;
+      settled = true;
+      img.onload = null;
+      img.onerror = null;
+      if (success) {
+        state.index = nextIndex;
       }
+      img.style.opacity = "1";
+      state.busy = false;
+    }
 
-      const safetyTimer = window.setTimeout(function () {
-        finish(true);
-      }, 1200);
+    const safetyTimer = window.setTimeout(function () {
+      finish(true);
+    }, 1500);
 
-      img.onload = function () {
-        window.clearTimeout(safetyTimer);
-        finish(true);
-      };
+    img.style.opacity = "0.25";
 
-      img.onerror = function () {
-        window.clearTimeout(safetyTimer);
-        finish(false);
-      };
+    img.onload = function () {
+      window.clearTimeout(safetyTimer);
+      img.style.opacity = "1";
+      finish(true);
+    };
 
-      img.src = nextUrl;
+    img.onerror = function () {
+      window.clearTimeout(safetyTimer);
+      img.style.opacity = "1";
+      finish(false);
+    };
 
-      if (img.complete && img.naturalWidth > 0) {
-        window.clearTimeout(safetyTimer);
-        finish(true);
-      }
-    }, FADE_DURATION);
+    img.src = nextUrl;
+
+    if (img.complete && img.naturalWidth > 0) {
+      window.clearTimeout(safetyTimer);
+      img.style.opacity = "1";
+      finish(true);
+    }
   }
 
   function rotateCard(state) {
     if (state.busy || document.hidden) return;
     const count = state.images.length;
+    if (count < 2) return;
+
     for (let step = 1; step <= count; step++) {
       const nextIndex = (state.index + step) % count;
       const nextUrl = state.images[nextIndex];
-      if (!nextUrl || nextUrl === state.image.currentSrc) continue;
+      if (!nextUrl) continue;
 
       state.busy = true;
       const preloader = new Image();
@@ -1872,27 +1908,40 @@ html.lbm-light-theme .modal-content {
 
     const savedMap = readSavedDeptMedia();
     const liveMap = window.__lbmDeptOnlyImages || {};
-    const combinedMap = Object.assign({}, savedMap, liveMap);
+    const combinedMap = Object.assign({}, FALLBACK_DEPT_IMAGES, savedMap, liveMap);
     const urlsToCache = [];
 
     const states = cards.map(function (card) {
       const key = getCardDeptKey(card);
-      const image = card.querySelector("img");
-      if (!key || !image) return null;
+      let image = card.querySelector("img");
+      if (!key) return null;
 
-      const initialSrc = (image.getAttribute("src") || "").trim();
+      const fallbackList = FALLBACK_DEPT_IMAGES[key] || [];
       const deptList = Array.isArray(combinedMap[key]) ? combinedMap[key] : [];
-      const ownImages = Array.from(new Set([initialSrc, ...deptList].filter(Boolean)));
+      const initialSrc = (image && image.getAttribute("src") || "").trim();
+      const ownImages = Array.from(new Set([initialSrc, ...deptList, ...fallbackList].filter(Boolean)));
+
+      if (!ownImages.length) return null;
+
+      if (!image) {
+        image = document.createElement("img");
+        image.alt = (card.querySelector("strong")?.textContent || key);
+        image.src = ownImages[0];
+        card.insertBefore(image, card.firstChild);
+      } else if (!initialSrc) {
+        image.src = ownImages[0];
+      }
 
       combinedMap[key] = ownImages;
       urlsToCache.push.apply(urlsToCache, ownImages);
       preloadDeptImages(ownImages);
 
-      if (ownImages.length < 2) return null;
-
+      image.style.opacity = "1";
       image.style.transition = "opacity " + FADE_DURATION + "ms ease";
       image.decoding = "async";
       image.loading = "eager";
+
+      if (ownImages.length < 2) return null;
 
       return { image: image, images: ownImages, index: 0, busy: false };
     }).filter(Boolean);
@@ -1946,7 +1995,7 @@ html.lbm-light-theme .modal-content {
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("./sw.js?v=20261209-6-depts")
+                navigator.serviceWorker.register("./sw.js?v=20261209-6depts-safe")
                     .then(registration => {
                         console.log(
                             "LBM App Service Worker registered:",
@@ -2029,142 +2078,4 @@ html.lbm-light-theme .modal-content {
                 if (left < window.innerWidth * 0.35) {
                     panelLeft = left;
                 }
-                panelLeft = clamp(panelLeft, 8, Math.max(8, window.innerWidth - panelWidth - 8));
-
-                let panelTop;
-                if (openDownward) {
-                    panelTop = top + launcher.offsetHeight + 10;
-                    panelTop = clamp(panelTop, 8, Math.max(8, window.innerHeight - panelHeight - 8));
-                } else {
-                    panelTop = top - panelHeight - 10;
-                    panelTop = clamp(panelTop, 8, Math.max(8, window.innerHeight - panelHeight - 8));
-                }
-
-                panel.style.left = panelLeft + "px";
-                panel.style.top = panelTop + "px";
-                panel.style.right = "auto";
-                panel.style.bottom = "auto";
-            }
-
-            function applyPosition(left, top) {
-                const maxLeft = Math.max(8, window.innerWidth - launcher.offsetWidth - 8);
-                const maxTop = Math.max(8, window.innerHeight - launcher.offsetHeight - 8);
-                left = clamp(left, 8, maxLeft);
-                top = clamp(top, 8, maxTop);
-                positionPanelRelativeToLauncher(left, top);
-                try { localStorage.setItem(storageKey, JSON.stringify({left, top})); } catch (_) {}
-            }
-
-            function restorePosition() {
-                try {
-                    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-                    if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) applyPosition(saved.left, saved.top);
-                } catch (_) {}
-            }
-
-            function hideLauncher() {
-                panel.classList.remove("open");
-                launcher.hidden = true;
-                restoreButton.hidden = false;
-                launcher.setAttribute("aria-expanded", "false");
-                try { localStorage.setItem("lbmAssistantWidgetHidden", "1"); } catch (_) {}
-            }
-
-            function showLauncher() {
-                launcher.hidden = false;
-                restoreButton.hidden = true;
-                try { localStorage.setItem("lbmAssistantWidgetHidden", "0"); } catch (_) {}
-                restorePosition();
-            }
-
-            launcher.addEventListener("click", function () {
-                if (moved) { moved = false; return; }
-                const rect = launcher.getBoundingClientRect();
-                positionPanelRelativeToLauncher(rect.left, rect.top);
-                panel.classList.toggle("open");
-                launcher.setAttribute("aria-expanded", String(panel.classList.contains("open")));
-            });
-            closeButton.addEventListener("click", function () {
-                panel.classList.remove("open");
-                launcher.setAttribute("aria-expanded", "false");
-            });
-            restoreButton.addEventListener("click", showLauncher);
-
-            launcher.addEventListener("pointerdown", function (event) {
-                if (event.button !== 0) return;
-                drag = {x:event.clientX, y:event.clientY, left:launcher.getBoundingClientRect().left, top:launcher.getBoundingClientRect().top, id:event.pointerId};
-                moved = false;
-                launcher.setPointerCapture(event.pointerId);
-            });
-            launcher.addEventListener("pointermove", function (event) {
-                if (!drag || drag.id !== event.pointerId) return;
-                const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-                if (Math.abs(dx) + Math.abs(dy) > 7) moved = true;
-                if (moved) {
-                    applyPosition(drag.left + dx, drag.top + dy);
-                    panel.classList.remove("open");
-                    launcher.setAttribute("aria-expanded", "false");
-                }
-            });
-            function finishDrag(event) {
-                if (!drag || drag.id !== event.pointerId) return;
-                const rect = launcher.getBoundingClientRect();
-                const outside = event.clientX < -18 || event.clientX > window.innerWidth + 18 || event.clientY < -18 || event.clientY > window.innerHeight + 18;
-                if (outside) hideLauncher();
-                else if (moved) applyPosition(rect.left, rect.top);
-                drag = null;
-                if (moved) setTimeout(() => { moved = false; }, 80);
-            }
-            launcher.addEventListener("pointerup", finishDrag);
-            launcher.addEventListener("pointercancel", finishDrag);
-            launcher.addEventListener("dblclick", function (event) { event.preventDefault(); hideLauncher(); });
-            window.addEventListener("resize", function () {
-                if (!launcher.hidden) {
-                    const rect = launcher.getBoundingClientRect();
-                    applyPosition(rect.left, rect.top);
-                }
-            });
-            restorePosition();
-            try { if (localStorage.getItem("lbmAssistantWidgetHidden") === "1") hideLauncher(); } catch (_) {}
-        })();
-    </script>
-
-<script src="lbm-customer-behaviour-analytics.js?v=20261118-header-refresh" defer></script>
-<script src="payment-config.js?v=20261202-admin-controls"></script>
-<script>(function(){const title=document.getElementById("lbm-greeting-title");const message=document.getElementById("lbm-greeting-message");if(!title||!message)return;const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Lusaka",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());const hour=Number(parts.find(p=>p.type==="hour")?.value||0);const greeting=hour<12?"Good Morning":hour<18?"Good Afternoon":"Good Evening";title.textContent=greeting+"! Welcome to LBM Online Store.";message.textContent="We're glad you're here. Explore our collections and find a look that feels like you.";})();</script>
-<script id="lbm-homepage-theme-switch">
-(function(){
-  "use strict";
-  var root=document.documentElement;
-  var body=document.body;
-  var button=document.getElementById("lbm-theme-toggle");
-  var icon=document.getElementById("lbm-theme-icon");
-  if(!button||!icon)return;
-  var saved="light";
-  try{saved=localStorage.getItem("lbm-store-theme")||"light";}catch(e){}
-  function applyTheme(theme){
-    var dark=theme==="dark";
-    root.classList.toggle("lbm-dark-theme",dark);
-    root.classList.toggle("lbm-light-theme",!dark);
-    body.classList.toggle("lbm-dark-theme",dark);
-    body.classList.toggle("lbm-light-theme",!dark);
-    root.style.colorScheme=dark?"dark":"light";
-    body.style.colorScheme=dark?"dark":"light";
-    button.setAttribute("aria-pressed",String(dark));
-    var label=dark?"Switch to light mode":"Switch to dark mode";
-    button.setAttribute("aria-label",label);
-    button.setAttribute("title",label);
-    icon.innerHTML=dark
-      ?'<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>'
-      :'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
-  }
-  applyTheme(saved==="dark"?"dark":"light");
-  button.addEventListener("click",function(){
-    var next=body.classList.contains("lbm-dark-theme")?"light":"dark";
-    applyTheme(next);
-    try{localStorage.setItem("lbm-store-theme",next);}catch(e){}
-  });
-})();
-</script>
-</body>
-</html>
+                panelLeft = clamp(panelLeft, 8
