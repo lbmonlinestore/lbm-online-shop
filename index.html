@@ -1818,7 +1818,7 @@ html:not(.lbm-dark-theme) .modal-content {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="lbm-website-analytics.js?v=20261118-header-refresh" defer></script>
-<script src="category-storefront.js?v=20261209-dept-only" defer></script>
+<script src="category-storefront.js?v=20261209-gender-image-isolation" defer></script>
 
 <script>
 /* Strict per-department image rotation using ONLY department-owned media. */
@@ -1987,10 +1987,12 @@ html:not(.lbm-dark-theme) .modal-content {
       const image = card.querySelector("img");
       if (!key || !image) return null;
 
+      const strictGenderCategory = key === "mens-clothing" || key === "womens-clothing";
       const rawInitial = (image.getAttribute("src") || "").trim();
-      const initialSrc = isGenericPlaceholderUrl(rawInitial) ? "" : rawInitial;
-      const deptList = Array.isArray(combinedMap[key])
-        ? combinedMap[key].filter(function (u) { return u && !isGenericPlaceholderUrl(u); })
+      const initialSrc = strictGenderCategory || isGenericPlaceholderUrl(rawInitial) ? "" : rawInitial;
+      const sourceMap = strictGenderCategory ? liveMap : combinedMap;
+      const deptList = Array.isArray(sourceMap[key])
+        ? sourceMap[key].filter(function (u) { return u && !isGenericPlaceholderUrl(u); })
         : [];
       const ownImages = Array.from(new Set([initialSrc, ...deptList].filter(Boolean)));
 
