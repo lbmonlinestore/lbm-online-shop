@@ -4,6 +4,7 @@
   const SUPABASE_URL = "https://toovotqrcsulhgdrcsmn.supabase.co";
   const SUPABASE_KEY = "sb_publishable_aNXeSFItUW9hhq2iJ19tug_fvrvoXbg";
   const DEPT_MEDIA_STORAGE_KEY = "lbm_department_only_media_v1";
+  const CATEGORIES_CACHE_KEY = "lbm_cached_store_categories_v1";
 
   if (!window.supabase) return;
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -74,35 +75,22 @@
     return Array.from(new Set(urls));
   }
 
-  function readSavedDeptMedia() {
+  function readJson(key, fallback) {
     try {
-      const raw = localStorage.getItem(DEPT_MEDIA_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : {};
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
     } catch (_) {
-      return {};
+      return fallback;
     }
   }
 
-  function saveDeptMedia(map) {
+  function writeJson(key, value) {
     try {
-      localStorage.setItem(DEPT_MEDIA_STORAGE_KEY, JSON.stringify(map));
+      localStorage.setItem(key, JSON.stringify(value));
     } catch (_) {}
   }
 
-  async function load() {
-    const [{ data: setting, error: settingError }, { data: products, error: productsError }] =
-      await Promise.all([
-        db.from("site_settings").select("setting_value").eq("setting_key", "store_categories").maybeSingle(),
-        db.from("products").select("*")
-      ]);
-
-    if (settingError) throw settingError;
-    if (productsError) throw productsError;
-
-    let categories = [];
-    try {
-      categories = JSON.parse(setting?.setting_value || "[]");
-    } catch (_) {}
+  function renderUI(categories, mediaMap, counts) {
     if (!Array.isArray(categories) || !categories.length) return;
 
     const params = new URLSearchParams(location.search);
@@ -117,6 +105,74 @@
         document.title = selected.name + " | LBM Online Store";
       }
     }
+
+    const cards = document.querySelector(".category-tiles.lbm-department-grid");
+    if (cards) {
+      cards.innerHTML = categories.map((c, index) => {
+        const canonical = normalizeDeptKey(c.slug || slug(c.name) || c.name);
+        const deptPhotos = mediaMap[canonical] || [];
+        const primaryImage = (c.image_url && String(c.image_url).trim()) || deptPhotos[0] || "";
+        const imageTag = primaryImage
+          ? '<img src="' + safe(primaryImage) + '" alt="' + safe(c.name) + '" loading="eager" decoding="async" fetchpriority="' + (index < 2 ? "high" : "auto") + '">'
+          : "";
+        const count = (counts && counts[String(c.name).toLowerCase()]) || 0;
+        const paramValue = c.slug || slug(c.name);
+        return '<a class="category-tile lbm-department-card" data-lbm-dept="' + safe(canonical) + '" href="department.html?category=' + encodeURIComponent(paramValue) + '">' +
+          imageTag +
+          '<span>' + String(index + 1).padStart(2, "0") + '</span>' +
+          '<strong>' + safe(c.name.toUpperCase()) + '</strong>' +
+          '<small>' + safe(c.description || count + " product(s)") + '</small>' +
+          '</a>';
+      }).join("");
+    }
+
+    const departmentMenu = document.querySelector(".department-menu");
+    if (departmentMenu) {
+      departmentMenu.innerHTML = categories.map(c =>
+        '<a href="department.html?category=' + encodeURIComponent(c.slug || slug(c.name)) + '">' + safe(c.name) + '</a>'
+      ).join("") + '<a href="lay-bay/index.html">LBM Lay-Bay</a>';
+    }
+
+    const footer = document.querySelector(".lbm-footer-accordions details");
+    if (footer) {
+      const container = footer.querySelector("div");
+      if (container) {
+        container.innerHTML = categories.map(c =>
+          '<a href="department.html?category=' + encodeURIComponent(c.slug || slug(c.name)) + '">' + safe(c.name) + '</a>'
+        ).join("");
+      }
+    }
+
+    window.dispatchEvent(new Event("lbm:departments-ready"));
+  }
+
+  async function load() {
+    const cachedCategories = readJson(CATEGORIES_CACHE_KEY, []);
+    const cachedMedia = readJson(DEPT_MEDIA_STORAGE_KEY, {});
+    window.__lbmDeptOnlyImages = cachedMedia;
+
+    // 1. Instant first paint from cache
+    if (Array.isArray(cachedCategories) && cachedCategories.length) {
+      renderUI(cachedCategories, cachedMedia, {});
+    }
+
+    // 2. Fetch fresh data from Supabase
+    const [{ data: setting, error: settingError }, { data: products, error: productsError }] =
+      await Promise.all([
+        db.from("site_settings").select("setting_value").eq("setting_key", "store_categories").maybeSingle(),
+        db.from("products").select("category, image_url, image, thumbnail_url, photo_url, images")
+      ]);
+
+    if (settingError) throw settingError;
+    if (productsError) throw productsError;
+
+    let categories = [];
+    try {
+      categories = JSON.parse(setting?.setting_value || "[]");
+    } catch (_) {}
+    if (!Array.isArray(categories) || !categories.length) return;
+
+    writeJson(CATEGORIES_CACHE_KEY, categories);
 
     const counts = {};
     const liveDeptImages = {};
@@ -154,51 +210,15 @@
       }
     });
 
-    const mergedMap = readSavedDeptMedia();
+    const mergedMap = Object.assign({}, cachedMedia);
     Object.keys(liveDeptImages).forEach(key => {
       mergedMap[key] = Array.from(new Set(liveDeptImages[key]));
     });
-    saveDeptMedia(mergedMap);
+
+    writeJson(DEPT_MEDIA_STORAGE_KEY, mergedMap);
     window.__lbmDeptOnlyImages = mergedMap;
 
-    const cards = document.querySelector(".category-tiles.lbm-department-grid");
-    if (cards) {
-      cards.innerHTML = categories.map((c, index) => {
-        const canonical = normalizeDeptKey(c.slug || slug(c.name) || c.name);
-        const deptPhotos = mergedMap[canonical] || [];
-        const primaryImage = (c.image_url && String(c.image_url).trim()) || deptPhotos[0] || "";
-        const imageTag = primaryImage
-          ? '<img src="' + safe(primaryImage) + '" alt="' + safe(c.name) + '" loading="' + (index < 2 ? "eager" : "lazy") + '" decoding="async" fetchpriority="' + (index === 0 ? "high" : "auto") + '">'
-          : "";
-        const count = counts[String(c.name).toLowerCase()] || 0;
-        const paramValue = c.slug || slug(c.name);
-        return '<a class="category-tile lbm-department-card" data-lbm-dept="' + safe(canonical) + '" href="department.html?category=' + encodeURIComponent(paramValue) + '">' +
-          imageTag +
-          '<span>' + String(index + 1).padStart(2, "0") + '</span>' +
-          '<strong>' + safe(c.name.toUpperCase()) + '</strong>' +
-          '<small>' + safe(c.description || count + " product(s)") + '</small>' +
-          '</a>';
-      }).join("");
-    }
-
-    const departmentMenu = document.querySelector(".department-menu");
-    if (departmentMenu) {
-      departmentMenu.innerHTML = categories.map(c =>
-        '<a href="department.html?category=' + encodeURIComponent(c.slug || slug(c.name)) + '">' + safe(c.name) + '</a>'
-      ).join("") + '<a href="lay-bay/index.html">LBM Lay-Bay</a>';
-    }
-
-    const footer = document.querySelector(".lbm-footer-accordions details");
-    if (footer) {
-      const container = footer.querySelector("div");
-      if (container) {
-        container.innerHTML = categories.map(c =>
-          '<a href="department.html?category=' + encodeURIComponent(c.slug || slug(c.name)) + '">' + safe(c.name) + '</a>'
-        ).join("");
-      }
-    }
-
-    window.dispatchEvent(new Event("lbm:departments-ready"));
+    renderUI(categories, mergedMap, counts);
   }
 
   load().catch(error => console.warn("Managed store categories could not be displayed:", error));
