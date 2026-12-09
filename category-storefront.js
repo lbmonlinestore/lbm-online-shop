@@ -63,11 +63,20 @@
   }
 
   function normalizeDeptKey(input) {
-    return String(input || "")
+    const raw = String(input || "")
       .trim()
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
+
+    if (!raw) return "";
+    if (raw.includes("safety-boot") || raw.includes("steel-toe")) return "safety-boots-steel-toe";
+    if (raw === "accessory" || raw === "accessories" || raw.includes("accessor")) return "accessories";
+    if (raw.includes("mens-cloth") || raw === "men-clothing" || raw === "mens") return "mens-clothing";
+    if (raw.includes("womens-cloth") || raw === "women-clothing" || raw === "womens") return "womens-clothing";
+    if (raw.includes("kids-cloth") || raw === "kid-clothing" || raw.includes("children")) return "kids-clothing";
+    if (raw.includes("mens-shoe") || raw === "men-shoes" || raw.includes("footwear-men")) return "mens-shoes";
+    return raw;
   }
 
   function isGenericPlaceholderUrl(url) {
@@ -133,13 +142,30 @@
       const normKey = normalizeDeptKey(key);
       if (!normKey) return;
       const list = Array.isArray(rawMap[key]) ? rawMap[key] : [];
-      clean[normKey] = Array.from(new Set(list.filter(u => u && !isGenericPlaceholderUrl(u))));
+      clean[normKey] = Array.from(new Set([
+        ...(clean[normKey] || []),
+        ...list.filter(u => u && !isGenericPlaceholderUrl(u))
+      ]));
     });
     return clean;
   }
 
+  function captureExistingDomCardImages() {
+    const domMap = {};
+    document.querySelectorAll(".category-tiles.lbm-department-grid .lbm-department-card").forEach(card => {
+      const key = normalizeDeptKey(card.dataset?.lbmDept || card.querySelector("strong")?.textContent || "");
+      const src = (card.querySelector("img")?.getAttribute("src") || "").trim();
+      if (key && src && !isGenericPlaceholderUrl(src)) {
+        domMap[key] = domMap[key] || [];
+        if (!domMap[key].includes(src)) domMap[key].push(src);
+      }
+    });
+    return domMap;
+  }
+
   function renderUI(categories, mediaMap, counts) {
     const list = Array.isArray(categories) && categories.length ? categories : DEFAULT_DEPARTMENTS;
+    const domImages = captureExistingDomCardImages();
 
     const params = new URLSearchParams(location.search);
     const requestedSlug = params.get("category");
@@ -159,8 +185,9 @@
       cards.innerHTML = list.map((c, index) => {
         const canonical = normalizeDeptKey(c.slug || slug(c.name) || c.name);
         const deptPhotos = (mediaMap && mediaMap[canonical]) || [];
+        const domPhoto = (domImages[canonical] && domImages[canonical][0]) || "";
         const catImg = c.image_url && !isGenericPlaceholderUrl(c.image_url) ? String(c.image_url).trim() : "";
-        const primaryImage = catImg || deptPhotos[0] || "";
+        const primaryImage = deptPhotos[0] || catImg || domPhoto || "";
         const imageTag = primaryImage
           ? '<img src="' + safe(primaryImage) + '" alt="' + safe(c.name) + '" loading="eager" decoding="async" fetchpriority="' + (index < 2 ? "high" : "auto") + '">'
           : "";
@@ -196,14 +223,19 @@
   }
 
   async function load() {
+    const domSeedMap = sanitizeMediaMap(captureExistingDomCardImages());
     const cachedCategories = readJson(CATEGORIES_CACHE_KEY, []);
     const cachedMedia = sanitizeMediaMap(readJson(DEPT_MEDIA_STORAGE_KEY, {}));
+    const mergedInitialMedia = sanitizeMediaMap({
+      ...domSeedMap,
+      ...cachedMedia
+    });
     const initialCategories = Array.isArray(cachedCategories) && cachedCategories.length
       ? cachedCategories
       : DEFAULT_DEPARTMENTS;
 
-    window.__lbmDeptOnlyImages = cachedMedia;
-    renderUI(initialCategories, cachedMedia, {});
+    window.__lbmDeptOnlyImages = mergedInitialMedia;
+    renderUI(initialCategories, mergedInitialMedia, {});
 
     const [{ data: setting, error: settingError }, { data: products, error: productsError }] =
       await Promise.all([
@@ -225,7 +257,7 @@
     writeJson(CATEGORIES_CACHE_KEY, categories);
 
     const counts = {};
-    const liveDeptImages = {};
+    const liveDeptImages = { ...mergedInitialMedia };
     const aliasToCanonical = {};
 
     categories.forEach(c => {
@@ -236,7 +268,8 @@
       aliasToCanonical[normalizeDeptKey(c.name)] = canonical;
       aliasToCanonical[normalizeDeptKey(slug(c.name))] = canonical;
       if (c.image_url && !isGenericPlaceholderUrl(c.image_url)) {
-        liveDeptImages[canonical].push(String(c.image_url).trim());
+        const url = String(c.image_url).trim();
+        if (!liveDeptImages[canonical].includes(url)) liveDeptImages[canonical].push(url);
       }
     });
 
