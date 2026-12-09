@@ -6,6 +6,39 @@
   const DEPT_MEDIA_STORAGE_KEY = "lbm_department_only_media_v1";
   const CATEGORIES_CACHE_KEY = "lbm_cached_store_categories_v1";
 
+  const DEFAULT_DEPARTMENTS = [
+    {
+      name: "Men's Clothing",
+      slug: "mens-clothing",
+      description: "Clothing and outfits for men"
+    },
+    {
+      name: "Women's Clothing",
+      slug: "womens-clothing",
+      description: "Dresses, suits and women's fashion"
+    },
+    {
+      name: "Kids' Clothing",
+      slug: "kids-clothing",
+      description: "Clothing and outfits for children"
+    },
+    {
+      name: "Men's Shoes",
+      slug: "mens-shoes",
+      description: "Shoes and footwear for men"
+    },
+    {
+      name: "Safety Boots (Steel Toe)",
+      slug: "safety-boots-steel-toe",
+      description: "Shoes and footwear"
+    },
+    {
+      name: "Accessories",
+      slug: "accessories",
+      description: "Fashion accessories"
+    }
+  ];
+
   if (!window.supabase) return;
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -91,12 +124,12 @@
   }
 
   function renderUI(categories, mediaMap, counts) {
-    if (!Array.isArray(categories) || !categories.length) return;
+    const list = Array.isArray(categories) && categories.length ? categories : DEFAULT_DEPARTMENTS;
 
     const params = new URLSearchParams(location.search);
     const requestedSlug = params.get("category");
     if (requestedSlug) {
-      const selected = categories.find(item => String(item.slug || slug(item.name)) === requestedSlug);
+      const selected = list.find(item => String(item.slug || slug(item.name)) === requestedSlug);
       if (selected) {
         const heading = document.getElementById("department-title");
         const description = document.getElementById("department-description");
@@ -108,9 +141,9 @@
 
     const cards = document.querySelector(".category-tiles.lbm-department-grid");
     if (cards) {
-      cards.innerHTML = categories.map((c, index) => {
+      cards.innerHTML = list.map((c, index) => {
         const canonical = normalizeDeptKey(c.slug || slug(c.name) || c.name);
-        const deptPhotos = mediaMap[canonical] || [];
+        const deptPhotos = (mediaMap && mediaMap[canonical]) || [];
         const primaryImage = (c.image_url && String(c.image_url).trim()) || deptPhotos[0] || "";
         const imageTag = primaryImage
           ? '<img src="' + safe(primaryImage) + '" alt="' + safe(c.name) + '" loading="eager" decoding="async" fetchpriority="' + (index < 2 ? "high" : "auto") + '">'
@@ -128,7 +161,7 @@
 
     const departmentMenu = document.querySelector(".department-menu");
     if (departmentMenu) {
-      departmentMenu.innerHTML = categories.map(c =>
+      departmentMenu.innerHTML = list.map(c =>
         '<a href="department.html?category=' + encodeURIComponent(c.slug || slug(c.name)) + '">' + safe(c.name) + '</a>'
       ).join("") + '<a href="lay-bay/index.html">LBM Lay-Bay</a>';
     }
@@ -137,7 +170,7 @@
     if (footer) {
       const container = footer.querySelector("div");
       if (container) {
-        container.innerHTML = categories.map(c =>
+        container.innerHTML = list.map(c =>
           '<a href="department.html?category=' + encodeURIComponent(c.slug || slug(c.name)) + '">' + safe(c.name) + '</a>'
         ).join("");
       }
@@ -151,10 +184,11 @@
     const cachedMedia = readJson(DEPT_MEDIA_STORAGE_KEY, {});
     window.__lbmDeptOnlyImages = cachedMedia;
 
-    // 1. Instant first paint from cache
-    if (Array.isArray(cachedCategories) && cachedCategories.length) {
-      renderUI(cachedCategories, cachedMedia, {});
-    }
+    // 1. Instant first paint from cache or default 6 departments
+    const initialCategories = Array.isArray(cachedCategories) && cachedCategories.length
+      ? cachedCategories
+      : DEFAULT_DEPARTMENTS;
+    renderUI(initialCategories, cachedMedia, {});
 
     // 2. Fetch fresh data from Supabase
     const [{ data: setting, error: settingError }, { data: products, error: productsError }] =
@@ -170,7 +204,9 @@
     try {
       categories = JSON.parse(setting?.setting_value || "[]");
     } catch (_) {}
-    if (!Array.isArray(categories) || !categories.length) return;
+    if (!Array.isArray(categories) || !categories.length) {
+      categories = DEFAULT_DEPARTMENTS;
+    }
 
     writeJson(CATEGORIES_CACHE_KEY, categories);
 
