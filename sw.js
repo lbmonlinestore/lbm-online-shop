@@ -1,4 +1,4 @@
-const CACHE_NAME = "lbm-online-store-v9-dept-rotator-20261209";
+const CACHE_NAME = "lbm-online-store-v10-6depts-20261209";
 
 const APP_FILES = [
   "./",
@@ -43,7 +43,6 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
 
-  // Always fetch dynamic scripts fresh when online; do not intercept admin
   if (
     url.origin === self.location.origin &&
     (
