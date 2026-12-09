@@ -1730,60 +1730,60 @@ html.lbm-light-theme .modal-content {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="lbm-website-analytics.js?v=20261118-header-refresh" defer></script>
-<script src="category-storefront.js?v=20261201" defer></script>
+<script src="category-storefront.js?v=20261209-dept-media" defer></script>
 
 <script>
-/* Non-destructive homepage department image rotation (online & offline safe). */
+/* Strict per-department image rotation (online & offline safe, auto-adapting). */
 (function () {
   "use strict";
 
   const ROTATION_INTERVAL = 3000;
   const FADE_DURATION = 250;
   const CACHE_NAME = "lbm-online-store-v8-dept-rotator-20261209";
+  const DEPT_MEDIA_STORAGE_KEY = "lbm_department_only_media_v1";
   const reducedMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const departmentImages = {
-    men: [
-      "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=900&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=900&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=900&auto=format&fit=crop&q=80"
-    ],
-    women: [
-      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=900&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=900&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=900&auto=format&fit=crop&q=80"
-    ],
-    kids: [
-      "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=900&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=900&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=900&auto=format&fit=crop&q=80"
-    ],
-    footwear: [
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=900&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=900&auto=format&fit=crop&q=80"
-    ]
-  };
-
   let timerId = null;
 
-  function detectDeptKey(card) {
-    const href = (card.getAttribute("href") || "").toLowerCase();
-    const deptMatch = href.match(/[?&](?:department|category)=([^&]+)/i);
-    const raw = deptMatch ? decodeURIComponent(deptMatch[1]) : href;
-    const title = (card.querySelector("strong")?.textContent || "").toLowerCase();
-    const combined = raw + " " + title;
-
-    if (combined.includes("women") || combined.includes("lady") || combined.includes("ladies")) return "women";
-    if (combined.includes("kid") || combined.includes("child") || combined.includes("boy") || combined.includes("girl")) return "kids";
-    if (combined.includes("shoe") || combined.includes("foot") || combined.includes("slipper") || combined.includes("sneaker")) return "footwear";
-    if (combined.includes("men") || combined.includes("man")) return "men";
-    return "";
+  function normalizeKey(value) {
+    return String(value || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
   }
 
-  function warmCache(urls) {
-    if (!navigator.onLine || !("caches" in window)) return;
+  function getCardDeptKey(card) {
+    if (card.dataset && card.dataset.lbmDept) {
+      return normalizeKey(card.dataset.lbmDept);
+    }
+    const href = card.getAttribute("href") || "";
+    const match = href.match(/[?&](?:department|category)=([^&]+)/i);
+    if (match && match[1]) {
+      return normalizeKey(decodeURIComponent(match[1]));
+    }
+    const title = card.querySelector("strong")?.textContent || "";
+    return normalizeKey(title);
+  }
+
+  function readSavedDeptMedia() {
+    try {
+      const raw = localStorage.getItem(DEPT_MEDIA_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function writeSavedDeptMedia(map) {
+    try {
+      localStorage.setItem(DEPT_MEDIA_STORAGE_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+
+  function warmDeptCache(urls) {
+    if (!navigator.onLine || !("caches" in window) || !urls.length) return;
     caches.open(CACHE_NAME).then(function (cache) {
       urls.forEach(function (url) {
         fetch(url).then(function (res) {
@@ -1849,28 +1849,35 @@ html.lbm-light-theme .modal-content {
     const cards = Array.from(document.querySelectorAll(".lbm-department-card"));
     if (!cards.length || reducedMotion) return;
 
-    const allUrls = [];
+    const savedMap = readSavedDeptMedia();
+    const liveMap = window.__lbmDeptOnlyImages || {};
+    const combinedMap = Object.assign({}, savedMap, liveMap);
+    const urlsToCache = [];
+
     const states = cards.map(function (card) {
-      const key = detectDeptKey(card);
+      const key = getCardDeptKey(card);
       const image = card.querySelector("img");
       if (!key || !image) return null;
 
-      const list = Array.from(new Set([
-        image.getAttribute("src"),
-        ...(departmentImages[key] || [])
-      ].filter(Boolean)));
+      const initialSrc = (image.getAttribute("src") || "").trim();
+      const deptList = Array.isArray(combinedMap[key]) ? combinedMap[key] : [];
+      const ownImages = Array.from(new Set([initialSrc, ...deptList].filter(Boolean)));
 
-      if (list.length < 2) return null;
-      allUrls.push.apply(allUrls, list);
+      combinedMap[key] = ownImages;
+      urlsToCache.push.apply(urlsToCache, ownImages);
+
+      if (ownImages.length < 2) return null;
 
       image.style.transition = "opacity " + FADE_DURATION + "ms ease";
       image.decoding = "async";
       image.loading = "eager";
 
-      return { image: image, images: list, index: 0, busy: false };
+      return { image: image, images: ownImages, index: 0, busy: false };
     }).filter(Boolean);
 
-    warmCache(Array.from(new Set(allUrls)));
+    writeSavedDeptMedia(combinedMap);
+    warmDeptCache(Array.from(new Set(urlsToCache)));
+
     if (!states.length) return;
 
     timerId = window.setInterval(function () {
@@ -1884,6 +1891,8 @@ html.lbm-light-theme .modal-content {
   } else {
     initialise();
   }
+
+  window.addEventListener("lbm:departments-ready", initialise);
 
   const grid = document.querySelector(".category-tiles.lbm-department-grid");
   if (grid && "MutationObserver" in window) {
