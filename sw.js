@@ -1,4 +1,4 @@
-const CACHE_NAME = "lbm-online-store-v10-6depts-20261209";
+const CACHE_NAME = "lbm-online-store-v11-6depts-safe-20261209";
 
 const APP_FILES = [
   "./",
