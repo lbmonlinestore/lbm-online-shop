@@ -284,6 +284,9 @@
       ...domSeedMap,
       ...cachedMedia
     });
+    // Men's and Women's Clothing wait for fresh, category-matched Supabase images.
+    delete mergedInitialMedia["mens-clothing"];
+    delete mergedInitialMedia["womens-clothing"];
     const initialCategories = Array.isArray(cachedCategories) && cachedCategories.length
       ? cachedCategories
       : DEFAULT_DEPARTMENTS;
@@ -348,6 +351,7 @@
 
     // Keep live Supabase images first; fall back to cached/DOM images only if a dept has none yet
     Object.keys(mergedInitialMedia).forEach(key => {
+      if (key === "mens-clothing" || key === "womens-clothing") return;
       const existingLive = liveDeptImages[key] || [];
       if (!existingLive.length && mergedInitialMedia[key]?.length) {
         liveDeptImages[key] = mergedInitialMedia[key].slice();
