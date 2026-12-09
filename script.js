@@ -745,7 +745,7 @@ function searchProducts(searchTerm) {
         .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const isBag = product => /\b(bag|handbag|purse)\b/.test(productName(product));
     const selectedCategory = storeCategories.find(category =>
-        String(category.slug || slugify(category.name)).toLowerCase() === categorySlug
+        slugify(category.slug || category.name) === slugify(categorySlug)
     );
     const legacyRules = {
         men: product => ["men's clothing", "men's shoes"].includes(categoryOf(product)),
@@ -757,8 +757,12 @@ function searchProducts(searchTerm) {
     };
     let baseProducts = products;
     if (categorySlug) {
+        // Match normalized category names/slugs rather than exact display text.
+        const selectedNames = selectedCategory
+            ? new Set([slugify(selectedCategory.name), slugify(selectedCategory.slug)].filter(Boolean))
+            : new Set();
         baseProducts = selectedCategory
-            ? products.filter(product => categoryOf(product) === String(selectedCategory.name).trim().toLowerCase())
+            ? products.filter(product => selectedNames.has(slugify(product.category)))
             : [];
     } else if (legacyRules[department]) {
         baseProducts = products.filter(legacyRules[department]);
