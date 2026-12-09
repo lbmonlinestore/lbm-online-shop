@@ -474,7 +474,6 @@
             font-weight: 700;
         }
 
-        /* Customer account and announcement controls */
         .header-account-tools{display:flex;align-items:center;gap:10px;margin-left:2px}
         .header-icon-button{position:relative;display:inline-flex;align-items:center;justify-content:center;
             width:42px;height:42px;border:1px solid #D4AF37;border-radius:50%;
@@ -492,7 +491,6 @@
     </style>
 
 <style>
-/* Homepage corrections: match approved Fresh & Bright reference */
 .site-header-stack{position:relative;top:auto;transform:none!important;will-change:auto}
 .site-header-stack .topbar{position:relative!important;top:auto;display:flex;align-items:center;flex-wrap:nowrap;gap:clamp(8px,1.5vw,20px);padding:12px 3.5%;min-height:76px}
 .site-header-stack .topbar .navigation{flex:1;gap:clamp(10px,1.8vw,25px);min-width:0}
@@ -520,11 +518,6 @@
 .hero-primary-action{background:#f2c52f;color:#111;box-shadow:0 5px 14px #1112}
 .hero-secondary-action{border:1px solid #111;color:#111;background:#ffffff80}
 .hero-fresh .hero-small-note{font-size:11px;color:#4d6474;margin-top:12px}
-
-.hero-laybay-callout{display:inline-flex;flex-direction:column;gap:7px;width:min(100%,260px);margin:18px 0 0;padding:15px;border-radius:10px;background:#f2c52f;color:#111;box-shadow:0 8px 24px #0002;font-size:12px;font-weight:700;text-decoration:none}
-.hero-laybay-callout strong{font-size:18px;line-height:1.1;margin-bottom:3px}
-.hero-laybay-callout span:before{content:"✓";font-weight:900;margin-right:6px}
-.hero-laybay-callout b{margin-top:4px;padding:10px 8px;background:#111;color:#f2c52f;border-radius:20px;text-align:center;font-size:10px}
 @media(max-width:900px){
  .site-header-stack .topbar{flex-wrap:wrap}
  .site-header-stack .topbar .navigation{order:4;flex:1 0 100%;justify-content:center;flex-wrap:wrap}
@@ -682,7 +675,6 @@
  .lbm-menu-toggle{width:34px;height:34px;flex-basis:34px}
 }
 
-/* Final header and welcome placement correction */
 .site-header-stack .topbar{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;flex-wrap:nowrap!important;min-height:64px!important;padding:8px clamp(9px,2.5vw,24px)!important}
 .site-header-stack .topbar .brand{position:static!important;left:auto!important;top:auto!important;transform:none!important;display:block!important;flex:0 0 auto!important;margin:0!important;font-size:clamp(16px,2vw,21px)!important;letter-spacing:1px!important;white-space:nowrap!important}
 .site-header-stack .topbar .brand span{display:none!important}
@@ -711,7 +703,6 @@
 }
 .lbm-welcome-guide{margin:16px auto 10px!important}
 
-/* LBM approved two-row header */
 .site-header-stack .topbar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:12px clamp(12px,3vw,28px)!important;min-height:0!important}
 .lbm-header-brand-row{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:42px}
 .lbm-header-brand-row .brand{font-family:Georgia,serif!important;font-size:clamp(25px,5vw,34px)!important;font-weight:900!important;letter-spacing:2px!important;color:#D4AF37!important;text-decoration:none!important}
@@ -1574,21 +1565,23 @@ html.lbm-light-theme .modal-content {
                 <p>Go straight to the styles and products you are looking for.</p>
             </div>
             <div class="category-tiles lbm-department-grid">
-                <a class="category-tile lbm-department-card" href="department.html?department=men">
-                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&auto=format&fit=crop" alt="Men's formal fashion" loading="eager">
-                    <span>01</span><strong>MEN'S WEAR</strong><small>Suits, shirts &amp; everyday style</small>
+                <a class="category-tile lbm-department-card" data-lbm-dept="mens-clothing" href="department.html?category=mens-clothing">
+                    <span>01</span><strong>MEN'S CLOTHING</strong><small>Clothing and outfits for men</small>
                 </a>
-                <a class="category-tile lbm-department-card" href="department.html?department=women">
-                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop" alt="Women's fashion dress" loading="eager">
-                    <span>02</span><strong>WOMEN'S WEAR</strong><small>Dresses, suits &amp; more</small>
+                <a class="category-tile lbm-department-card" data-lbm-dept="womens-clothing" href="department.html?category=womens-clothing">
+                    <span>02</span><strong>WOMEN'S CLOTHING</strong><small>Dresses, suits and women's fashion</small>
                 </a>
-                <a class="category-tile lbm-department-card" href="department.html?department=kids">
-                    <img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=800&auto=format&fit=crop" alt="Children's clothing" loading="eager">
-                    <span>03</span><strong>KIDS' WEAR</strong><small>Styles for little ones</small>
+                <a class="category-tile lbm-department-card" data-lbm-dept="kids-clothing" href="department.html?category=kids-clothing">
+                    <span>03</span><strong>KIDS' CLOTHING</strong><small>Clothing and outfits for children</small>
                 </a>
-                <a class="category-tile lbm-department-card" href="department.html?department=footwear">
-                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop" alt="Fashion footwear" loading="eager">
-                    <span>04</span><strong>SHOES &amp; SLIPPERS</strong><small>Step out with confidence</small>
+                <a class="category-tile lbm-department-card" data-lbm-dept="mens-shoes" href="department.html?category=mens-shoes">
+                    <span>04</span><strong>MEN'S SHOES</strong><small>Shoes and footwear for men</small>
+                </a>
+                <a class="category-tile lbm-department-card" data-lbm-dept="safety-boots-steel-toe" href="department.html?category=safety-boots-steel-toe">
+                    <span>05</span><strong>SAFETY BOOTS (STEEL TOE)</strong><small>Shoes and footwear</small>
+                </a>
+                <a class="category-tile lbm-department-card" data-lbm-dept="accessories" href="department.html?category=accessories">
+                    <span>06</span><strong>ACCESSORIES</strong><small>Fashion accessories</small>
                 </a>
             </div>
         </section>
@@ -1657,7 +1650,7 @@ html.lbm-light-theme .modal-content {
         <p>MTN • Airtel • Zamtel Mobile Money</p>
 
         <div class="lbm-footer-accordions">
-            <details><summary>SHOP CATEGORIES</summary><div><a href="department.html?department=men">Men</a><a href="department.html?department=women">Women</a><a href="department.html?department=kids">Kids</a><a href="department.html?department=footwear">Shoes &amp; Slippers</a></div></details>
+            <details><summary>SHOP CATEGORIES</summary><div><a href="department.html?category=mens-clothing">Men's Clothing</a><a href="department.html?category=womens-clothing">Women's Clothing</a><a href="department.html?category=kids-clothing">Kids' Clothing</a><a href="department.html?category=mens-shoes">Men's Shoes</a><a href="department.html?category=safety-boots-steel-toe">Safety Boots (Steel Toe)</a><a href="department.html?category=accessories">Accessories</a></div></details>
             <details><summary>CUSTOMER CARE</summary><div><a href="customer-guide.html">Customer Guide</a><a href="customer-guide.html#delivery">Delivery Information</a><a href="returns.html">Returns &amp; Exchanges</a><a href="customer-guide.html#faq">Shopping FAQs</a><a href="https://wa.me/260969034955" target="_blank" rel="noopener noreferrer">Contact / WhatsApp</a></div></details>
             <details><summary>MORE FROM LBM</summary><div><a href="customer-guide.html#about">About LBM</a><a href="lay-bay/index.html">LBM Lay-Bay</a><a href="technical-assistant.html">Technical Assistant</a></div></details>
         </div>
@@ -1726,7 +1719,7 @@ html.lbm-light-theme .modal-content {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="lbm-website-analytics.js?v=20261118-header-refresh" defer></script>
-<script src="category-storefront.js?v=20261209-fast-dept-media" defer></script>
+<script src="category-storefront.js?v=20261209-6-depts" defer></script>
 
 <script>
 /* Fast strict per-department image rotation (online & offline safe, auto-adapting). */
@@ -1735,7 +1728,7 @@ html.lbm-light-theme .modal-content {
 
   const ROTATION_INTERVAL = 2200;
   const FADE_DURATION = 180;
-  const CACHE_NAME = "lbm-online-store-v9-dept-rotator-20261209";
+  const CACHE_NAME = "lbm-online-store-v10-6depts-20261209";
   const DEPT_MEDIA_STORAGE_KEY = "lbm_department_only_media_v1";
   const reducedMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1801,22 +1794,44 @@ html.lbm-light-theme .modal-content {
   }
 
   function swapImage(state, nextIndex, nextUrl) {
-    state.image.style.opacity = "0";
+    const img = state.image;
+    img.style.opacity = "0";
+
     window.setTimeout(function () {
-      state.image.onload = function () {
-        state.image.style.opacity = "1";
-        state.index = nextIndex;
+      let settled = false;
+
+      function finish(success) {
+        if (settled) return;
+        settled = true;
+        img.onload = null;
+        img.onerror = null;
+        if (success) {
+          state.index = nextIndex;
+        }
+        img.style.opacity = "1";
         state.busy = false;
-        state.image.onload = null;
-        state.image.onerror = null;
+      }
+
+      const safetyTimer = window.setTimeout(function () {
+        finish(true);
+      }, 1200);
+
+      img.onload = function () {
+        window.clearTimeout(safetyTimer);
+        finish(true);
       };
-      state.image.onerror = function () {
-        state.image.style.opacity = "1";
-        state.busy = false;
-        state.image.onload = null;
-        state.image.onerror = null;
+
+      img.onerror = function () {
+        window.clearTimeout(safetyTimer);
+        finish(false);
       };
-      state.image.src = nextUrl;
+
+      img.src = nextUrl;
+
+      if (img.complete && img.naturalWidth > 0) {
+        window.clearTimeout(safetyTimer);
+        finish(true);
+      }
     }, FADE_DURATION);
   }
 
@@ -1931,7 +1946,7 @@ html.lbm-light-theme .modal-content {
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("./sw.js?v=20261209-fast-dept-rotator")
+                navigator.serviceWorker.register("./sw.js?v=20261209-6-depts")
                     .then(registration => {
                         console.log(
                             "LBM App Service Worker registered:",
