@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "lbm-online-store-v7-checkout-images-20261202";
+const CACHE_NAME = "lbm-online-store-v8-dept-rotator-20261209";
 
 const APP_FILES = [
   "./",
@@ -18,7 +17,6 @@ self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES))
   );
-
   self.skipWaiting();
 });
 
@@ -32,42 +30,37 @@ self.addEventListener("activate", event => {
       )
     )
   );
-
   self.clients.claim();
 });
 
 self.addEventListener("fetch", event => {
   const request = event.request;
-
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
 
-  if (url.origin !== self.location.origin) return;
-
-  // Always fetch the product gallery script fresh; do not serve an old cached copy.
+  // Always fetch dynamic scripts fresh when online; do not intercept admin
   if (
-    url.pathname.endsWith("/script.js") ||
-    url.pathname.endsWith("/bank-transfer.js") ||
-    url.pathname.endsWith("/features.js") ||
-    url.pathname.endsWith("/lbm-website-analytics.js") ||
-    url.pathname.endsWith("/lbm-customer-behaviour-analytics.js")
-  ) return;
-
-  // Do not intercept navigation to admin pages
-  if (url.pathname.endsWith("/admin.html")) return;
+    url.origin === self.location.origin &&
+    (
+      url.pathname.endsWith("/script.js") ||
+      url.pathname.endsWith("/bank-transfer.js") ||
+      url.pathname.endsWith("/features.js") ||
+      url.pathname.endsWith("/lbm-website-analytics.js") ||
+      url.pathname.endsWith("/lbm-customer-behaviour-analytics.js") ||
+      url.pathname.endsWith("/admin.html")
+    )
+  ) {
+    return;
+  }
 
   event.respondWith(
     fetch(request)
       .then(response => {
-        if (response && response.status === 200) {
+        if (response && (response.status === 200 || response.type === "opaque")) {
           const copy = response.clone();
-
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(request, copy);
-          });
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
         }
-
         return response;
       })
       .catch(() => caches.match(request))
