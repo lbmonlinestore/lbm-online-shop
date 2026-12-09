@@ -283,6 +283,11 @@
       aliasToCanonical[canonical] = canonical;
       aliasToCanonical[normalizeDeptKey(c.name)] = canonical;
       aliasToCanonical[normalizeDeptKey(slug(c.name))] = canonical;
+      // Product records may use the shorter legacy label "Safety Boots".
+      if (canonical === "safety-boots-steel-toe") {
+        ["safety-boots", "safety-boot", "steel-toe-boots", "safety-boots-steeltoe"]
+          .forEach(alias => { aliasToCanonical[normalizeDeptKey(alias)] = canonical; });
+      }
       if (c.image_url && String(c.image_url).trim()) {
         liveDeptImages[canonical].push(String(c.image_url).trim());
       }
