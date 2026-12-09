@@ -3,7 +3,6 @@
 
   const SUPABASE_URL = "https://toovotqrcsulhgdrcsmn.supabase.co";
   const SUPABASE_KEY = "sb_publishable_aNXeSFItUW9hhq2iJ19tug_fvrvoXbg";
-  const DEPT_MEDIA_STORAGE_KEY = "lbm_department_only_media_v1";
   const CATEGORIES_CACHE_KEY = "lbm_cached_store_categories_v1";
 
   const DEFAULT_DEPARTMENTS = [
@@ -191,7 +190,9 @@
     const params = new URLSearchParams(location.search);
     const requestedSlug = params.get("category");
     if (requestedSlug) {
-      const selected = list.find(item => String(item.slug || slug(item.name)) === requestedSlug);
+      const selected = list.find(item =>
+        normalizeDeptKey(item.slug || slug(item.name)) === normalizeDeptKey(requestedSlug)
+      );
       if (selected) {
         const heading = document.getElementById("department-title");
         const description = document.getElementById("department-description");
@@ -243,11 +244,11 @@
 
   async function load() {
     const cachedCategories = readJson(CATEGORIES_CACHE_KEY, []);
-    const cachedMedia = readJson(DEPT_MEDIA_STORAGE_KEY, {});
     const initialCategories = Array.isArray(cachedCategories) && cachedCategories.length
       ? cachedCategories
       : DEFAULT_DEPARTMENTS;
-    const initialMedia = buildMediaMapWithFallbacks(initialCategories, cachedMedia);
+    // Ignore legacy browser media caches; they may contain cross-department images.
+    const initialMedia = buildMediaMapWithFallbacks(initialCategories, {});
 
     window.__lbmDeptOnlyImages = initialMedia;
     renderUI(initialCategories, initialMedia, {});
@@ -309,7 +310,8 @@
 
     const finalMediaMap = buildMediaMapWithFallbacks(categories, liveDeptImages);
 
-    writeJson(DEPT_MEDIA_STORAGE_KEY, finalMediaMap);
+    // Rebuilt from the current category image and products assigned to that category.
+    // Intentionally not persisted, so stale associations cannot return.
     window.__lbmDeptOnlyImages = finalMediaMap;
 
     renderUI(categories, finalMediaMap, counts);
