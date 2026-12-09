@@ -30,12 +30,12 @@
     {
       name: "Safety Boots (Steel Toe)",
       slug: "safety-boots-steel-toe",
-      description: "Shoes and footwear"
+      description: "Heavy-duty steel toe safety boots"
     },
     {
       name: "Accessories",
       slug: "accessories",
-      description: "Fashion accessories"
+      description: "Handbags, belts and fashion accessories"
     }
   ];
 
@@ -70,12 +70,34 @@
       .replace(/^-|-$/g, "");
 
     if (!raw) return "";
-    if (raw.includes("safety-boot") || raw.includes("steel-toe")) return "safety-boots-steel-toe";
-    if (raw === "accessory" || raw === "accessories" || raw.includes("accessor")) return "accessories";
-    if (raw.includes("mens-cloth") || raw === "men-clothing" || raw === "mens") return "mens-clothing";
-    if (raw.includes("womens-cloth") || raw === "women-clothing" || raw === "womens") return "womens-clothing";
-    if (raw.includes("kids-cloth") || raw === "kid-clothing" || raw.includes("children")) return "kids-clothing";
-    if (raw.includes("mens-shoe") || raw === "men-shoes" || raw.includes("footwear-men")) return "mens-shoes";
+    if (
+      raw.includes("safety-boot") ||
+      raw.includes("steel-toe") ||
+      raw === "safety-boots-steel-toe" ||
+      raw === "safety-boots"
+    ) {
+      return "safety-boots-steel-toe";
+    }
+    if (
+      raw === "accessory" ||
+      raw === "accessories" ||
+      raw.includes("accessor") ||
+      raw.includes("handbag")
+    ) {
+      return "accessories";
+    }
+    if (raw.includes("mens-cloth") || raw === "men-clothing" || raw === "mens") {
+      return "mens-clothing";
+    }
+    if (raw.includes("womens-cloth") || raw === "women-clothing" || raw === "womens") {
+      return "womens-clothing";
+    }
+    if (raw.includes("kids-cloth") || raw === "kid-clothing" || raw === "children") {
+      return "kids-clothing";
+    }
+    if (raw.includes("mens-shoe") || raw === "men-shoes" || raw === "footwear-men") {
+      return "mens-shoes";
+    }
     return raw;
   }
 
@@ -83,42 +105,60 @@
     return /images\.unsplash\.com/i.test(String(url || ""));
   }
 
+  function isValidImageCandidate(str) {
+    const s = String(str || "").trim();
+    if (!s || isGenericPlaceholderUrl(s)) return false;
+    return (
+      s.startsWith("http://") ||
+      s.startsWith("https://") ||
+      s.startsWith("./") ||
+      s.startsWith("../") ||
+      s.startsWith("/") ||
+      s.startsWith("assets/") ||
+      s.startsWith("data:image/")
+    );
+  }
+
+  function collectUrlsFromEntry(entry, out) {
+    if (!entry) return;
+    if (Array.isArray(entry)) {
+      entry.forEach(item => collectUrlsFromEntry(item, out));
+      return;
+    }
+    if (typeof entry === "object") {
+      ["url", "src", "image_url", "image", "publicUrl", "public_url", "path"].forEach(k => {
+        if (entry[k]) collectUrlsFromEntry(entry[k], out);
+      });
+      return;
+    }
+    if (typeof entry === "string") {
+      const trimmed = entry.trim();
+      if (!trimmed) return;
+      if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+        try {
+          collectUrlsFromEntry(JSON.parse(trimmed), out);
+          return;
+        } catch (_) {}
+      }
+      if (trimmed.includes(",") && !trimmed.startsWith("data:")) {
+        trimmed.split(",").forEach(part => {
+          if (isValidImageCandidate(part)) out.push(part.trim());
+        });
+        return;
+      }
+      if (isValidImageCandidate(trimmed)) out.push(trimmed);
+    }
+  }
+
   function extractImagesFromProduct(product) {
     if (!product || typeof product !== "object") return [];
-    const candidates = [
-      product.image_url,
-      product.image,
-      product.thumbnail_url,
-      product.photo_url,
-      product.images
-    ];
     const urls = [];
-
-    candidates.forEach(entry => {
-      if (!entry) return;
-      if (Array.isArray(entry)) {
-        entry.forEach(item => {
-          if (typeof item === "string" && item.trim()) urls.push(item.trim());
-          else if (item && typeof item.url === "string" && item.url.trim()) urls.push(item.url.trim());
-        });
-      } else if (typeof entry === "string") {
-        const trimmed = entry.trim();
-        if (trimmed.startsWith("[")) {
-          try {
-            const parsed = JSON.parse(trimmed);
-            if (Array.isArray(parsed)) {
-              parsed.forEach(u => {
-                if (typeof u === "string" && u.trim()) urls.push(u.trim());
-              });
-              return;
-            }
-          } catch (_) {}
-        }
-        if (trimmed) urls.push(trimmed);
+    Object.keys(product).forEach(key => {
+      if (/(image|img|photo|pic|thumbnail|gallery|media|avatar|banner|url)/i.test(key)) {
+        collectUrlsFromEntry(product[key], urls);
       }
     });
-
-    return Array.from(new Set(urls.filter(u => !isGenericPlaceholderUrl(u))));
+    return Array.from(new Set(urls));
   }
 
   function readJson(key, fallback) {
@@ -144,7 +184,7 @@
       const list = Array.isArray(rawMap[key]) ? rawMap[key] : [];
       clean[normKey] = Array.from(new Set([
         ...(clean[normKey] || []),
-        ...list.filter(u => u && !isGenericPlaceholderUrl(u))
+        ...list.filter(isValidImageCandidate)
       ]));
     });
     return clean;
@@ -155,7 +195,7 @@
     document.querySelectorAll(".category-tiles.lbm-department-grid .lbm-department-card").forEach(card => {
       const key = normalizeDeptKey(card.dataset?.lbmDept || card.querySelector("strong")?.textContent || "");
       const src = (card.querySelector("img")?.getAttribute("src") || "").trim();
-      if (key && src && !isGenericPlaceholderUrl(src)) {
+      if (key && isValidImageCandidate(src)) {
         domMap[key] = domMap[key] || [];
         if (!domMap[key].includes(src)) domMap[key].push(src);
       }
@@ -163,14 +203,28 @@
     return domMap;
   }
 
-  function renderUI(categories, mediaMap, counts) {
+  function formatDeptSubtitle(category, canonicalKey, countsByKey, photoCount) {
+    const itemCount = (countsByKey && countsByKey[canonicalKey]) || 0;
+    const baseDesc = String(category.description || "").trim();
+    if (itemCount > 0) {
+      return itemCount === 1 ? "1 item available" : itemCount + " items available";
+    }
+    if (baseDesc) return baseDesc;
+    return photoCount > 0 ? "Department collection" : "Coming soon";
+  }
+
+  function renderUI(categories, mediaMap, countsByKey) {
     const list = Array.isArray(categories) && categories.length ? categories : DEFAULT_DEPARTMENTS;
     const domImages = captureExistingDomCardImages();
 
     const params = new URLSearchParams(location.search);
     const requestedSlug = params.get("category");
     if (requestedSlug) {
-      const selected = list.find(item => String(item.slug || slug(item.name)) === requestedSlug);
+      const normReq = normalizeDeptKey(requestedSlug);
+      const selected = list.find(item =>
+        String(item.slug || slug(item.name)) === requestedSlug ||
+        normalizeDeptKey(item.slug || item.name) === normReq
+      );
       if (selected) {
         const heading = document.getElementById("department-title");
         const description = document.getElementById("department-description");
@@ -186,18 +240,18 @@
         const canonical = normalizeDeptKey(c.slug || slug(c.name) || c.name);
         const deptPhotos = (mediaMap && mediaMap[canonical]) || [];
         const domPhoto = (domImages[canonical] && domImages[canonical][0]) || "";
-        const catImg = c.image_url && !isGenericPlaceholderUrl(c.image_url) ? String(c.image_url).trim() : "";
+        const catImg = isValidImageCandidate(c.image_url) ? String(c.image_url).trim() : "";
         const primaryImage = deptPhotos[0] || catImg || domPhoto || "";
         const imageTag = primaryImage
           ? '<img src="' + safe(primaryImage) + '" alt="' + safe(c.name) + '" loading="eager" decoding="async" fetchpriority="' + (index < 2 ? "high" : "auto") + '">'
           : "";
-        const count = (counts && counts[String(c.name).toLowerCase()]) || 0;
+        const subtitle = formatDeptSubtitle(c, canonical, countsByKey, deptPhotos.length);
         const paramValue = c.slug || slug(c.name);
         return '<a class="category-tile lbm-department-card" data-lbm-dept="' + safe(canonical) + '" href="department.html?category=' + encodeURIComponent(paramValue) + '">' +
           imageTag +
           '<span>' + String(index + 1).padStart(2, "0") + '</span>' +
           '<strong>' + safe(c.name.toUpperCase()) + '</strong>' +
-          '<small>' + safe(c.description || count + " product(s)") + '</small>' +
+          '<small>' + safe(subtitle) + '</small>' +
           '</a>';
       }).join("");
     }
@@ -240,7 +294,7 @@
     const [{ data: setting, error: settingError }, { data: products, error: productsError }] =
       await Promise.all([
         db.from("site_settings").select("setting_value").eq("setting_key", "store_categories").maybeSingle(),
-        db.from("products").select("category, image_url, image, thumbnail_url, photo_url, images")
+        db.from("products").select("*")
       ]);
 
     if (settingError) throw settingError;
@@ -256,8 +310,8 @@
 
     writeJson(CATEGORIES_CACHE_KEY, categories);
 
-    const counts = {};
-    const liveDeptImages = { ...mergedInitialMedia };
+    const countsByKey = {};
+    const liveDeptImages = {};
     const aliasToCanonical = {};
 
     categories.forEach(c => {
@@ -267,20 +321,19 @@
       aliasToCanonical[canonical] = canonical;
       aliasToCanonical[normalizeDeptKey(c.name)] = canonical;
       aliasToCanonical[normalizeDeptKey(slug(c.name))] = canonical;
-      if (c.image_url && !isGenericPlaceholderUrl(c.image_url)) {
+      if (isValidImageCandidate(c.image_url)) {
         const url = String(c.image_url).trim();
         if (!liveDeptImages[canonical].includes(url)) liveDeptImages[canonical].push(url);
       }
     });
 
     (products || []).forEach(p => {
-      const rawCat = String(p.category || "").trim();
-      const lowerCat = rawCat.toLowerCase();
-      if (lowerCat) counts[lowerCat] = (counts[lowerCat] || 0) + 1;
-
+      const rawCat = String(p.category || p.department || p.category_name || "").trim();
       const normCat = normalizeDeptKey(rawCat);
       const targetKey = aliasToCanonical[normCat] || normCat;
       if (!targetKey) return;
+
+      countsByKey[targetKey] = (countsByKey[targetKey] || 0) + 1;
 
       const prodImgs = extractImagesFromProduct(p);
       if (prodImgs.length) {
@@ -293,12 +346,20 @@
       }
     });
 
+    // Keep live Supabase images first; fall back to cached/DOM images only if a dept has none yet
+    Object.keys(mergedInitialMedia).forEach(key => {
+      const existingLive = liveDeptImages[key] || [];
+      if (!existingLive.length && mergedInitialMedia[key]?.length) {
+        liveDeptImages[key] = mergedInitialMedia[key].slice();
+      }
+    });
+
     const cleanLiveMap = sanitizeMediaMap(liveDeptImages);
 
     writeJson(DEPT_MEDIA_STORAGE_KEY, cleanLiveMap);
     window.__lbmDeptOnlyImages = cleanLiveMap;
 
-    renderUI(categories, cleanLiveMap, counts);
+    renderUI(categories, cleanLiveMap, countsByKey);
   }
 
   load().catch(error => console.warn("Managed store categories could not be displayed:", error));
