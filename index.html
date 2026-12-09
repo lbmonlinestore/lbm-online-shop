@@ -506,7 +506,6 @@
 .site-header-stack #lbm-clear-search{width:24px;height:24px;background:#24211a;color:#D4AF37;font-size:18px}
 .site-header-stack #lbm-search-results{position:absolute;z-index:20;margin:3px 0 0;color:#d6cda9;font-size:10px}
 .hero-image-section{width:100%;margin:0;padding:0;background:#eef7fc;line-height:0;overflow:visible}
-/* Keep the former illustrated hero artwork from appearing alongside the standalone photo. */
 .hero-sky-art{display:none!important}
 .hero-model-photo{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;border:0;border-radius:0;mix-blend-mode:normal}
 .hero-fresh{display:block;min-height:0;padding:38px 5%;background:#fff;color:#111;overflow:visible}
@@ -745,7 +744,6 @@ body.lbm-light-theme .lbm-greeting-area{background:#fff;color:#171717;border-col
 .lbm-customer-guide-strip a{display:inline-block;color:#4b3910;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 </style>
 <style id="lbm-homepage-findability">
-/* Focused homepage UX refinement: put shopping actions ahead of repeated explanations. */
 .hero-image-section{max-height:330px;overflow:hidden}
 .hero-model-photo{display:block;width:100%;height:clamp(190px,28vw,330px);max-height:330px;object-fit:cover;object-position:center 35%}
 .hero-fresh{padding-top:28px;padding-bottom:28px}
@@ -792,7 +790,6 @@ html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!imp
 </style>
 
 <style>
-/* High-contrast LBM wordmark: clear on the light storefront header */
 .site-header-stack .lbm-header-brand-row .brand{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;min-width:max-content!important;color:#171717!important;text-decoration:none!important;line-height:1!important;font-family:Arial,Helvetica,sans-serif!important;font-weight:900!important;letter-spacing:0!important;text-shadow:none!important}
 .site-header-stack .lbm-header-brand-row .brand .brand-name{display:block!important;color:#171717!important;font-size:clamp(27px,5.5vw,35px)!important;font-weight:900!important;letter-spacing:1.1px!important;line-height:.95!important}
 .site-header-stack .lbm-header-brand-row .brand .brand-subtitle{display:block!important;margin:0!important;padding:0 0 0 2px!important;color:#805B00!important;font-family:Arial,Helvetica,sans-serif!important;font-size:10px!important;font-weight:800!important;letter-spacing:3.1px!important;line-height:1.2!important}
@@ -823,7 +820,6 @@ html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!imp
 .site-header-stack .lbm-menu-panel .lbm-menu-link:hover,.site-header-stack .lbm-menu-panel .lbm-menu-link:focus-visible{color:#F3D77E!important;background:#ffffff0d!important}
 .site-header-stack .lbm-menu-panel .lbm-menu-divider{height:1px!important;margin:12px 0!important;background:#D4AF3766!important}
 .site-header-stack .lbm-customer-menu-section{padding:10px!important;border:1px solid #D4AF3766!important;border-radius:9px!important;background:#ffffff0b!important}
-/* Compact, single-row mobile money app directory */
 .lbm-payment-directory .lbm-payment-apps{
     display:grid!important;
     grid-template-columns:repeat(3,minmax(0,1fr))!important;
@@ -1579,19 +1575,19 @@ html.lbm-light-theme .modal-content {
             </div>
             <div class="category-tiles lbm-department-grid">
                 <a class="category-tile lbm-department-card" href="department.html?department=men">
-                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&auto=format&fit=crop" alt="Men's formal fashion" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&auto=format&fit=crop" alt="Men's formal fashion" loading="eager">
                     <span>01</span><strong>MEN'S WEAR</strong><small>Suits, shirts &amp; everyday style</small>
                 </a>
                 <a class="category-tile lbm-department-card" href="department.html?department=women">
-                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop" alt="Women's fashion dress" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop" alt="Women's fashion dress" loading="eager">
                     <span>02</span><strong>WOMEN'S WEAR</strong><small>Dresses, suits &amp; more</small>
                 </a>
                 <a class="category-tile lbm-department-card" href="department.html?department=kids">
-                    <img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=800&auto=format&fit=crop" alt="Children's clothing" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=800&auto=format&fit=crop" alt="Children's clothing" loading="eager">
                     <span>03</span><strong>KIDS' WEAR</strong><small>Styles for little ones</small>
                 </a>
                 <a class="category-tile lbm-department-card" href="department.html?department=footwear">
-                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop" alt="Fashion footwear" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop" alt="Fashion footwear" loading="eager">
                     <span>04</span><strong>SHOES &amp; SLIPPERS</strong><small>Step out with confidence</small>
                 </a>
             </div>
@@ -1730,16 +1726,16 @@ html.lbm-light-theme .modal-content {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="lbm-website-analytics.js?v=20261118-header-refresh" defer></script>
-<script src="category-storefront.js?v=20261209-dept-media" defer></script>
+<script src="category-storefront.js?v=20261209-fast-dept-media" defer></script>
 
 <script>
-/* Strict per-department image rotation (online & offline safe, auto-adapting). */
+/* Fast strict per-department image rotation (online & offline safe, auto-adapting). */
 (function () {
   "use strict";
 
-  const ROTATION_INTERVAL = 3000;
-  const FADE_DURATION = 250;
-  const CACHE_NAME = "lbm-online-store-v8-dept-rotator-20261209";
+  const ROTATION_INTERVAL = 2200;
+  const FADE_DURATION = 180;
+  const CACHE_NAME = "lbm-online-store-v9-dept-rotator-20261209";
   const DEPT_MEDIA_STORAGE_KEY = "lbm_department_only_media_v1";
   const reducedMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1780,6 +1776,15 @@ html.lbm-light-theme .modal-content {
     try {
       localStorage.setItem(DEPT_MEDIA_STORAGE_KEY, JSON.stringify(map));
     } catch (_) {}
+  }
+
+  function preloadDeptImages(urls) {
+    urls.forEach(function (url) {
+      if (!url) return;
+      const img = new Image();
+      img.decoding = "async";
+      img.src = url;
+    });
   }
 
   function warmDeptCache(urls) {
@@ -1825,6 +1830,7 @@ html.lbm-light-theme .modal-content {
 
       state.busy = true;
       const preloader = new Image();
+      preloader.decoding = "async";
       preloader.onload = function () {
         if (document.hidden) {
           state.busy = false;
@@ -1865,6 +1871,7 @@ html.lbm-light-theme .modal-content {
 
       combinedMap[key] = ownImages;
       urlsToCache.push.apply(urlsToCache, ownImages);
+      preloadDeptImages(ownImages);
 
       if (ownImages.length < 2) return null;
 
@@ -1924,7 +1931,7 @@ html.lbm-light-theme .modal-content {
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("./sw.js?v=20261209-dept-rotator")
+                navigator.serviceWorker.register("./sw.js?v=20261209-fast-dept-rotator")
                     .then(registration => {
                         console.log(
                             "LBM App Service Worker registered:",
