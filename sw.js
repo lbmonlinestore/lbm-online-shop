@@ -1,4 +1,4 @@
-const CACHE_NAME = "lbm-online-store-v8-dept-rotator-20261209";
+const CACHE_NAME = "lbm-online-store-v9-dept-rotator-20261209";
 
 const APP_FILES = [
   "./",
@@ -8,6 +8,7 @@ const APP_FILES = [
   "./theme.css",
   "./bank-transfer.js",
   "./features.js",
+  "./category-storefront.js",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"
