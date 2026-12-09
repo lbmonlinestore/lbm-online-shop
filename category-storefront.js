@@ -71,26 +71,33 @@
 
     if (!raw) return "";
 
-    // Safety boots & accessories first
-    if (raw.includes("safety-boot") || raw.includes("steel-toe") || raw === "safety-boots") {
+    if (
+      raw.includes("safety-boot") ||
+      raw.includes("steel-toe") ||
+      raw === "safety-boots-steel-toe" ||
+      raw === "safety-boots"
+    ) {
       return "safety-boots-steel-toe";
     }
-    if (raw === "accessory" || raw === "accessories" || raw.includes("accessor")) {
+
+    if (
+      raw === "accessory" ||
+      raw === "accessories" ||
+      raw.includes("accessor") ||
+      raw.includes("handbag")
+    ) {
       return "accessories";
     }
 
-    // Exclude non-clothing/kids/footwear tokens from clothing buckets
     const hasKids = /(^|-)(kids?|children|child|boys?|girls?)(-|$)/.test(raw);
     const hasFootwear = /(^|-)(shoes?|boots?|footwear|sneakers?|heels?|sandals?)(-|$)/.test(raw);
     const hasWomen = /(^|-)(womens?|women|woman|ladies|lady)(-|$)/.test(raw);
     const hasMen = /(^|-)(mens?|men|man)(-|$)/.test(raw);
 
-    // Strict Women's Clothing match (must explicitly indicate women/ladies, not men/kids/shoes)
     if (hasWomen && !hasMen && !hasKids && !hasFootwear) {
       return "womens-clothing";
     }
 
-    // Strict Men's Clothing match (must explicitly indicate men, not women/kids/shoes)
     if (hasMen && !hasWomen && !hasKids && !hasFootwear) {
       return "mens-clothing";
     }
@@ -192,17 +199,6 @@
         ...list.filter(isValidImageCandidate)
       ]));
     });
-
-    // Prevent exact duplicate arrays between 01 (mens-clothing) and 02 (womens-clothing)
-    if (
-      Array.isArray(clean["mens-clothing"]) &&
-      Array.isArray(clean["womens-clothing"]) &&
-      clean["mens-clothing"].length > 0 &&
-      JSON.stringify(clean["mens-clothing"]) === JSON.stringify(clean["womens-clothing"])
-    ) {
-      clean["mens-clothing"] = [];
-    }
-
     return clean;
   }
 
@@ -328,6 +324,7 @@
 
     const countsByKey = {};
     const liveDeptImages = {};
+    const hasSupabaseImagesForKey = {};
     const aliasToCanonical = {};
 
     categories.forEach(c => {
@@ -339,7 +336,10 @@
       aliasToCanonical[normalizeDeptKey(slug(c.name))] = canonical;
       if (isValidImageCandidate(c.image_url)) {
         const url = String(c.image_url).trim();
-        if (!liveDeptImages[canonical].includes(url)) liveDeptImages[canonical].push(url);
+        if (!liveDeptImages[canonical].includes(url)) {
+          liveDeptImages[canonical].push(url);
+          hasSupabaseImagesForKey[canonical] = true;
+        }
       }
     });
 
@@ -354,6 +354,7 @@
       const prodImgs = extractImagesFromProduct(p);
       if (prodImgs.length) {
         liveDeptImages[targetKey] = liveDeptImages[targetKey] || [];
+        hasSupabaseImagesForKey[targetKey] = true;
         prodImgs.forEach(url => {
           if (!liveDeptImages[targetKey].includes(url)) {
             liveDeptImages[targetKey].push(url);
@@ -362,11 +363,11 @@
       }
     });
 
-    // Only fill a department from cache/DOM if Supabase returned zero images for that specific key
     Object.keys(mergedInitialMedia).forEach(key => {
-      const existingLive = liveDeptImages[key] || [];
-      if (!existingLive.length && mergedInitialMedia[key]?.length) {
-        liveDeptImages[key] = mergedInitialMedia[key].slice();
+      if (!hasSupabaseImagesForKey[key] && !(liveDeptImages[key] && liveDeptImages[key].length)) {
+        if (mergedInitialMedia[key]?.length) {
+          liveDeptImages[key] = mergedInitialMedia[key].slice();
+        }
       }
     });
 
