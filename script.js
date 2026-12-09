@@ -744,9 +744,13 @@ function searchProducts(searchTerm) {
     const slugify = value => String(value || "").toLowerCase().normalize("NFKD")
         .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const isBag = product => /\b(bag|handbag|purse)\b/.test(productName(product));
-    const selectedCategory = storeCategories.find(category =>
-        slugify(category.slug || category.name) === slugify(categorySlug)
-    );
+    const selectedCategory = storeCategories.find(category => {
+        const requested = slugify(categorySlug);
+        return [
+            slugify(category.slug),
+            slugify(category.name)
+        ].filter(Boolean).includes(requested);
+    });
     const legacyRules = {
         men: product => ["men's clothing", "men's shoes"].includes(categoryOf(product)),
         women: product => categoryOf(product) === "women's clothing",
@@ -761,9 +765,14 @@ function searchProducts(searchTerm) {
         const selectedNames = selectedCategory
             ? new Set([slugify(selectedCategory.name), slugify(selectedCategory.slug)].filter(Boolean))
             : new Set();
-        if (selectedCategory && slugify(selectedCategory.slug || selectedCategory.name) === "safety-boots-steel-toe") {
-            ["safety-boots", "safety-boot", "steel-toe-boots", "safety-boots-steeltoe"]
-                .forEach(alias => selectedNames.add(slugify(alias)));
+        if (selectedCategory && /safety[ -]?boots?/i.test(selectedCategory.name || "")) {
+            [
+                "safety-boots",
+                "safety-boot",
+                "steel-toe-boots",
+                "safety-boots-steeltoe",
+                "shoes"
+            ].forEach(alias => selectedNames.add(slugify(alias)));
         }
         baseProducts = selectedCategory
             ? products.filter(product => selectedNames.has(slugify(product.category)))
