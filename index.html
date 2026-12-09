@@ -1843,8 +1843,8 @@ html.lbm-light-theme .modal-content {
     }
 
     const safetyTimer = window.setTimeout(function () {
-      finish(true);
-    }, 1500);
+      finish(false);
+    }, 5000);
 
     img.style.opacity = "0.25";
 
@@ -1906,9 +1906,10 @@ html.lbm-light-theme .modal-content {
     const cards = Array.from(document.querySelectorAll(".lbm-department-card"));
     if (!cards.length || reducedMotion) return;
 
-    const savedMap = readSavedDeptMedia();
+    // Use current department-keyed media only. Do not reuse saved browser lists:
+    // older versions could preserve contaminated cross-department image arrays.
     const liveMap = window.__lbmDeptOnlyImages || {};
-    const combinedMap = Object.assign({}, FALLBACK_DEPT_IMAGES, savedMap, liveMap);
+    const combinedMap = Object.assign({}, FALLBACK_DEPT_IMAGES, liveMap);
     const urlsToCache = [];
 
     const states = cards.map(function (card) {
@@ -1946,7 +1947,7 @@ html.lbm-light-theme .modal-content {
       return { image: image, images: ownImages, index: 0, busy: false };
     }).filter(Boolean);
 
-    writeSavedDeptMedia(combinedMap);
+    // Rotation lists are rebuilt from current department data, never persisted.
     warmDeptCache(Array.from(new Set(urlsToCache)));
 
     if (!states.length) return;
