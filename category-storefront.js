@@ -70,34 +70,39 @@
       .replace(/^-|-$/g, "");
 
     if (!raw) return "";
-    if (
-      raw.includes("safety-boot") ||
-      raw.includes("steel-toe") ||
-      raw === "safety-boots-steel-toe" ||
-      raw === "safety-boots"
-    ) {
+
+    // Safety boots & accessories first
+    if (raw.includes("safety-boot") || raw.includes("steel-toe") || raw === "safety-boots") {
       return "safety-boots-steel-toe";
     }
-    if (
-      raw === "accessory" ||
-      raw === "accessories" ||
-      raw.includes("accessor") ||
-      raw.includes("handbag")
-    ) {
+    if (raw === "accessory" || raw === "accessories" || raw.includes("accessor")) {
       return "accessories";
     }
-    if (raw.includes("mens-cloth") || raw === "men-clothing" || raw === "mens") {
-      return "mens-clothing";
-    }
-    if (raw.includes("womens-cloth") || raw === "women-clothing" || raw === "womens") {
+
+    // Exclude non-clothing/kids/footwear tokens from clothing buckets
+    const hasKids = /(^|-)(kids?|children|child|boys?|girls?)(-|$)/.test(raw);
+    const hasFootwear = /(^|-)(shoes?|boots?|footwear|sneakers?|heels?|sandals?)(-|$)/.test(raw);
+    const hasWomen = /(^|-)(womens?|women|woman|ladies|lady)(-|$)/.test(raw);
+    const hasMen = /(^|-)(mens?|men|man)(-|$)/.test(raw);
+
+    // Strict Women's Clothing match (must explicitly indicate women/ladies, not men/kids/shoes)
+    if (hasWomen && !hasMen && !hasKids && !hasFootwear) {
       return "womens-clothing";
     }
-    if (raw.includes("kids-cloth") || raw === "kid-clothing" || raw === "children") {
+
+    // Strict Men's Clothing match (must explicitly indicate men, not women/kids/shoes)
+    if (hasMen && !hasWomen && !hasKids && !hasFootwear) {
+      return "mens-clothing";
+    }
+
+    if (hasKids && !hasFootwear) {
       return "kids-clothing";
     }
-    if (raw.includes("mens-shoe") || raw === "men-shoes" || raw === "footwear-men") {
+
+    if (hasFootwear && hasMen && !hasWomen && !hasKids) {
       return "mens-shoes";
     }
+
     return raw;
   }
 
@@ -187,6 +192,17 @@
         ...list.filter(isValidImageCandidate)
       ]));
     });
+
+    // Prevent exact duplicate arrays between 01 (mens-clothing) and 02 (womens-clothing)
+    if (
+      Array.isArray(clean["mens-clothing"]) &&
+      Array.isArray(clean["womens-clothing"]) &&
+      clean["mens-clothing"].length > 0 &&
+      JSON.stringify(clean["mens-clothing"]) === JSON.stringify(clean["womens-clothing"])
+    ) {
+      clean["mens-clothing"] = [];
+    }
+
     return clean;
   }
 
@@ -284,9 +300,6 @@
       ...domSeedMap,
       ...cachedMedia
     });
-    // Men's and Women's Clothing wait for fresh, category-matched Supabase images.
-    delete mergedInitialMedia["mens-clothing"];
-    delete mergedInitialMedia["womens-clothing"];
     const initialCategories = Array.isArray(cachedCategories) && cachedCategories.length
       ? cachedCategories
       : DEFAULT_DEPARTMENTS;
@@ -349,9 +362,8 @@
       }
     });
 
-    // Keep live Supabase images first; fall back to cached/DOM images only if a dept has none yet
+    // Only fill a department from cache/DOM if Supabase returned zero images for that specific key
     Object.keys(mergedInitialMedia).forEach(key => {
-      if (key === "mens-clothing" || key === "womens-clothing") return;
       const existingLive = liveDeptImages[key] || [];
       if (!existingLive.length && mergedInitialMedia[key]?.length) {
         liveDeptImages[key] = mergedInitialMedia[key].slice();
