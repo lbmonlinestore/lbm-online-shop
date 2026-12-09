@@ -623,8 +623,6 @@
 .product-card .product-price{color:#E7CC78!important;font-weight:900}
 .lbm-spotlight-banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(1120px,92%);margin:12px auto 35px}
 .lbm-spotlight-banner{min-height:205px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;padding:22px;border-radius:10px;overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 8px 22px #0002}
-.lbm-formal-banner{background:linear-gradient(110deg,#090909eF,#09090960),url('https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=1000&auto=format&fit=crop') center/cover}
-.lbm-casual-banner{background:linear-gradient(110deg,#090909eF,#09090960),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000&auto=format&fit=crop') center/cover}
 .lbm-spotlight-banner span{color:#E7CC78;font-size:9px;font-weight:900;letter-spacing:1.5px}
 .lbm-spotlight-banner strong{max-width:360px;font-family:Georgia,serif;font-size:clamp(19px,3vw,27px);line-height:1.15}
 .lbm-spotlight-banner small{color:#eee;font-size:11px;line-height:1.5}
@@ -888,7 +886,9 @@ html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!imp
 
 <style id="lbm-theme-contrast-complete">
 html.lbm-light-theme,
-body.lbm-light-theme {
+body.lbm-light-theme,
+html:not(.lbm-dark-theme),
+body:not(.lbm-dark-theme) {
     background-color: #ffffff !important;
     color: #171717 !important;
 }
@@ -905,9 +905,18 @@ body.lbm-dark-theme main {
     color: #f5f0e3 !important;
 }
 
+html:not(.lbm-dark-theme) main,
+body:not(.lbm-dark-theme) main {
+    background-color: #ffffff !important;
+    color: #171717 !important;
+}
+
 html.lbm-light-theme .site-header-stack,
 html.lbm-light-theme .site-header-stack .topbar,
-html.lbm-light-theme .site-header-stack .lbm-header-reordered.topbar {
+html.lbm-light-theme .site-header-stack .lbm-header-reordered.topbar,
+html:not(.lbm-dark-theme) .site-header-stack,
+html:not(.lbm-dark-theme) .site-header-stack .topbar,
+html:not(.lbm-dark-theme) .site-header-stack .lbm-header-reordered.topbar {
     background: #ffffff !important;
     background-color: #ffffff !important;
     color: #142B4A !important;
@@ -915,7 +924,9 @@ html.lbm-light-theme .site-header-stack .lbm-header-reordered.topbar {
 }
 
 html.lbm-light-theme .site-header-stack .lbm-header-toolbar .lbm-menu-toggle,
-html.lbm-light-theme .site-header-stack .lbm-header-toolbar .header-icon-button {
+html.lbm-light-theme .site-header-stack .lbm-header-toolbar .header-icon-button,
+html:not(.lbm-dark-theme) .site-header-stack .lbm-header-toolbar .lbm-menu-toggle,
+html:not(.lbm-dark-theme) .site-header-stack .lbm-header-toolbar .header-icon-button {
     background: #ffffff !important;
     border-color: #142B4A !important;
     color: #142B4A !important;
@@ -929,17 +940,20 @@ html.lbm-light-theme .site-header-stack .lbm-header-toolbar .header-icon-button:
     color: #ffffff !important;
 }
 
-html.lbm-light-theme .site-header-stack .lbm-header-toolbar .cart-button {
+html.lbm-light-theme .site-header-stack .lbm-header-toolbar .cart-button,
+html:not(.lbm-dark-theme) .site-header-stack .lbm-header-toolbar .cart-button {
     background: #142B4A !important;
     border-color: #142B4A !important;
     color: #ffffff !important;
 }
 
-html.lbm-light-theme .site-header-stack .lbm-header-brand-row-centered .brand .brand-name {
+html.lbm-light-theme .site-header-stack .lbm-header-brand-row-centered .brand .brand-name,
+html:not(.lbm-dark-theme) .site-header-stack .lbm-header-brand-row-centered .brand .brand-name {
     color: #142B4A !important;
 }
 
-html.lbm-light-theme .site-header-stack .lbm-header-brand-row-centered .brand .brand-subtitle {
+html.lbm-light-theme .site-header-stack .lbm-header-brand-row-centered .brand .brand-subtitle,
+html:not(.lbm-dark-theme) .site-header-stack .lbm-header-brand-row-centered .brand .brand-subtitle {
     color: #9A741B !important;
 }
 
@@ -987,30 +1001,28 @@ html.lbm-dark-theme .site-header-stack .lbm-header-brand-row-centered .brand .br
     color: #e8e2d5 !important;
 }
 
-html.lbm-light-theme .site-header-stack .lbm-menu-panel {
+html.lbm-light-theme .site-header-stack .lbm-menu-panel,
+html:not(.lbm-dark-theme) .site-header-stack .lbm-menu-panel {
     background: #ffffff !important;
     border-color: #c9a44c !important;
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16) !important;
 }
 
-html.lbm-light-theme .site-header-stack .lbm-customer-menu-section {
+html.lbm-light-theme .site-header-stack .lbm-customer-menu-section,
+html:not(.lbm-dark-theme) .site-header-stack .lbm-customer-menu-section {
     background: #faf8f2 !important;
     border-color: #dfd3b5 !important;
 }
 
-html.lbm-light-theme .site-header-stack .lbm-menu-panel .lbm-menu-kicker {
+html.lbm-light-theme .site-header-stack .lbm-menu-panel .lbm-menu-kicker,
+html:not(.lbm-dark-theme) .site-header-stack .lbm-menu-panel .lbm-menu-kicker {
     color: #805B00 !important;
 }
 
-html.lbm-light-theme .site-header-stack .lbm-menu-panel .lbm-menu-link {
+html.lbm-light-theme .site-header-stack .lbm-menu-panel .lbm-menu-link,
+html:not(.lbm-dark-theme) .site-header-stack .lbm-menu-panel .lbm-menu-link {
     color: #142B4A !important;
     border-bottom-color: #ece6d8 !important;
-}
-
-html.lbm-light-theme .site-header-stack .lbm-menu-panel .lbm-menu-link:hover,
-html.lbm-light-theme .site-header-stack .lbm-menu-panel .lbm-menu-link:focus-visible {
-    color: #805B00 !important;
-    background: #f5f0e3 !important;
 }
 
 html.lbm-dark-theme .site-header-stack .lbm-menu-panel {
@@ -1102,35 +1114,42 @@ html.lbm-dark-theme .home-categories .home-section-heading > p:last-child {
     color: #f2ece0 !important;
 }
 
-html.lbm-light-theme .home-catalogue-preview details {
+html.lbm-light-theme .home-catalogue-preview details,
+html:not(.lbm-dark-theme) .home-catalogue-preview details {
     background: #ffffff !important;
     color: #171717 !important;
     border-color: #cbb882 !important;
 }
 
-html.lbm-light-theme .home-catalogue-preview summary {
+html.lbm-light-theme .home-catalogue-preview summary,
+html:not(.lbm-dark-theme) .home-catalogue-preview summary {
     color: #805B00 !important;
 }
 
-html.lbm-light-theme .home-catalogue-preview summary span {
+html.lbm-light-theme .home-catalogue-preview summary span,
+html:not(.lbm-dark-theme) .home-catalogue-preview summary span {
     color: #595349 !important;
 }
 
-html.lbm-light-theme .catalogue-preview-note {
+html.lbm-light-theme .catalogue-preview-note,
+html:not(.lbm-dark-theme) .catalogue-preview-note {
     color: #4a453d !important;
 }
 
-html.lbm-light-theme .product-card {
+html.lbm-light-theme .product-card,
+html:not(.lbm-dark-theme) .product-card {
     background: #ffffff !important;
     border-color: #dfd5bc !important;
     color: #171717 !important;
 }
 
-html.lbm-light-theme .product-card h3 {
+html.lbm-light-theme .product-card h3,
+html:not(.lbm-dark-theme) .product-card h3 {
     color: #171717 !important;
 }
 
-html.lbm-light-theme .product-card .product-price {
+html.lbm-light-theme .product-card .product-price,
+html:not(.lbm-dark-theme) .product-card .product-price {
     color: #805B00 !important;
 }
 
@@ -1166,7 +1185,8 @@ html.lbm-dark-theme .product-card .product-price {
     color: #f2d46e !important;
 }
 
-html.lbm-light-theme .cart-section {
+html.lbm-light-theme .cart-section,
+html:not(.lbm-dark-theme) .cart-section {
     background: #ffffff !important;
     color: #171717 !important;
     border-color: #d8d0be !important;
@@ -1175,15 +1195,23 @@ html.lbm-light-theme .cart-section {
 html.lbm-light-theme .cart-section h2,
 html.lbm-light-theme .cart-section h3,
 html.lbm-light-theme .cart-items,
-html.lbm-light-theme .cart-items p {
+html.lbm-light-theme .cart-items p,
+html:not(.lbm-dark-theme) .cart-section h2,
+html:not(.lbm-dark-theme) .cart-section h3,
+html:not(.lbm-dark-theme) .cart-items,
+html:not(.lbm-dark-theme) .cart-items p {
     color: #171717 !important;
 }
 
-html.lbm-light-theme .cart-status {
+html.lbm-light-theme .cart-status,
+html:not(.lbm-dark-theme) .cart-status {
     color: #4a453d !important;
+    background: #faf8f2 !important;
+    border-color: #dfd3b5 !important;
 }
 
-html.lbm-light-theme .close-cart {
+html.lbm-light-theme .close-cart,
+html:not(.lbm-dark-theme) .close-cart {
     background: #f5f2ea !important;
     border: 1px solid #cbbd99 !important;
     border-radius: 6px !important;
@@ -1229,18 +1257,65 @@ html.lbm-light-theme #cart-section [class*="cancel"],
 html.lbm-light-theme .cart-section [class*="cancel"],
 html.lbm-light-theme .order-cancel-box,
 html.lbm-light-theme .cancel-order-section,
-html.lbm-light-theme [data-order-cancel] {
+html.lbm-light-theme [data-order-cancel],
+html:not(.lbm-dark-theme) #cart-section [class*="cancel"],
+html:not(.lbm-dark-theme) .cart-section [class*="cancel"],
+html:not(.lbm-dark-theme) .order-cancel-box,
+html:not(.lbm-dark-theme) .cancel-order-section,
+html:not(.lbm-dark-theme) [data-order-cancel] {
     background: #faf8f2 !important;
     color: #171717 !important;
     border-color: #dfd3b5 !important;
 }
 
+html.lbm-light-theme #cart-section [class*="cancel"] h3,
 html.lbm-light-theme #cart-section [class*="cancel"] p,
+html.lbm-light-theme .cart-section [class*="cancel"] h3,
 html.lbm-light-theme .cart-section [class*="cancel"] p,
 html.lbm-light-theme .order-cancel-box p,
 html.lbm-light-theme .cancel-order-section p,
-html.lbm-light-theme [data-order-cancel] p {
-    color: #4a453d !important;
+html.lbm-light-theme [data-order-cancel] p,
+html:not(.lbm-dark-theme) #cart-section [class*="cancel"] h3,
+html:not(.lbm-dark-theme) #cart-section [class*="cancel"] p,
+html:not(.lbm-dark-theme) .cart-section [class*="cancel"] h3,
+html:not(.lbm-dark-theme) .cart-section [class*="cancel"] p,
+html:not(.lbm-dark-theme) .order-cancel-box p,
+html:not(.lbm-dark-theme) .cancel-order-section p,
+html:not(.lbm-dark-theme) [data-order-cancel] p {
+    color: #171717 !important;
+}
+
+/* Light mode override for Customer Reviews, Returns & Exchanges, and feature panels */
+html.lbm-light-theme main section:not(.collection-heading):not(.benefits-strip),
+html:not(.lbm-dark-theme) main section:not(.collection-heading):not(.benefits-strip) {
+    background-color: #ffffff !important;
+    color: #171717 !important;
+}
+
+html.lbm-light-theme [class*="review"] details,
+html.lbm-light-theme [class*="return"] details,
+html.lbm-light-theme [id*="review"] details,
+html.lbm-light-theme [id*="return"] details,
+html.lbm-light-theme .lbm-feature-card,
+html:not(.lbm-dark-theme) [class*="review"] details,
+html:not(.lbm-dark-theme) [class*="return"] details,
+html:not(.lbm-dark-theme) [id*="review"] details,
+html:not(.lbm-dark-theme) [id*="return"] details,
+html:not(.lbm-dark-theme) .lbm-feature-card {
+    background: #ffffff !important;
+    color: #171717 !important;
+    border-color: #d6ccb4 !important;
+}
+
+html.lbm-light-theme [class*="review"] summary,
+html.lbm-light-theme [class*="return"] summary,
+html.lbm-light-theme [id*="review"] summary,
+html.lbm-light-theme [id*="return"] summary,
+html:not(.lbm-dark-theme) [class*="review"] summary,
+html:not(.lbm-dark-theme) [class*="return"] summary,
+html:not(.lbm-dark-theme) [id*="review"] summary,
+html:not(.lbm-dark-theme) [id*="return"] summary {
+    color: #142B4A !important;
 }
 
 html.lbm-dark-theme #cart-section [class*="cancel"] p,
@@ -1251,12 +1326,14 @@ html.lbm-dark-theme [data-order-cancel] p {
     color: #ddd6c7 !important;
 }
 
-html.lbm-light-theme .lbm-customer-guide-strip {
+html.lbm-light-theme .lbm-customer-guide-strip,
+html:not(.lbm-dark-theme) .lbm-customer-guide-strip {
     background: #f5f3ed !important;
     border-top-color: #e6dcc0 !important;
 }
 
-html.lbm-light-theme .lbm-customer-guide-strip a {
+html.lbm-light-theme .lbm-customer-guide-strip a,
+html:not(.lbm-dark-theme) .lbm-customer-guide-strip a {
     color: #4b3910 !important;
 }
 
@@ -1269,30 +1346,36 @@ html.lbm-dark-theme .lbm-customer-guide-strip a {
     color: #f2d46e !important;
 }
 
-html.lbm-light-theme .payment-section.lbm-payment-directory {
+html.lbm-light-theme .payment-section.lbm-payment-directory,
+html:not(.lbm-dark-theme) .payment-section.lbm-payment-directory {
     background: #f7f7f7 !important;
     color: #171717 !important;
 }
 
-html.lbm-light-theme .payment-section.lbm-payment-directory h2 {
+html.lbm-light-theme .payment-section.lbm-payment-directory h2,
+html:not(.lbm-dark-theme) .payment-section.lbm-payment-directory h2 {
     color: #171717 !important;
 }
 
-html.lbm-light-theme .payment-section.lbm-payment-directory > p {
+html.lbm-light-theme .payment-section.lbm-payment-directory > p,
+html:not(.lbm-dark-theme) .payment-section.lbm-payment-directory > p {
     color: #444444 !important;
 }
 
-html.lbm-light-theme .lbm-payment-directory .lbm-payment-brand {
+html.lbm-light-theme .lbm-payment-directory .lbm-payment-brand,
+html:not(.lbm-dark-theme) .lbm-payment-directory .lbm-payment-brand {
     background: #ffffff !important;
     border-color: #dedede !important;
     color: #171717 !important;
 }
 
-html.lbm-light-theme .lbm-payment-directory .lbm-payment-brand strong {
+html.lbm-light-theme .lbm-payment-directory .lbm-payment-brand strong,
+html:not(.lbm-dark-theme) .lbm-payment-directory .lbm-payment-brand strong {
     color: #171717 !important;
 }
 
-html.lbm-light-theme .lbm-payment-directory .lbm-payment-brand small {
+html.lbm-light-theme .lbm-payment-directory .lbm-payment-brand small,
+html:not(.lbm-dark-theme) .lbm-payment-directory .lbm-payment-brand small {
     color: #555555 !important;
 }
 
@@ -1324,29 +1407,35 @@ html.lbm-dark-theme .lbm-payment-directory .lbm-payment-brand small {
     color: #cbc4b6 !important;
 }
 
-html.lbm-light-theme .footer {
+html.lbm-light-theme .footer,
+html:not(.lbm-dark-theme) .footer {
     background: #f4f1ea !important;
     color: #222222 !important;
     border-top: 1px solid #e2dac6 !important;
 }
 
-html.lbm-light-theme .footer .footer-brand {
+html.lbm-light-theme .footer .footer-brand,
+html:not(.lbm-dark-theme) .footer .footer-brand {
     color: #142B4A !important;
 }
 
-html.lbm-light-theme .footer > p {
+html.lbm-light-theme .footer > p,
+html:not(.lbm-dark-theme) .footer > p {
     color: #3d3932 !important;
 }
 
-html.lbm-light-theme .lbm-footer-accordions details {
+html.lbm-light-theme .lbm-footer-accordions details,
+html:not(.lbm-dark-theme) .lbm-footer-accordions details {
     border-color: #d9cfb8 !important;
 }
 
-html.lbm-light-theme .lbm-footer-accordions summary {
+html.lbm-light-theme .lbm-footer-accordions summary,
+html:not(.lbm-dark-theme) .lbm-footer-accordions summary {
     color: #755817 !important;
 }
 
-html.lbm-light-theme .lbm-footer-accordions a {
+html.lbm-light-theme .lbm-footer-accordions a,
+html:not(.lbm-dark-theme) .lbm-footer-accordions a {
     color: #2c2924 !important;
 }
 
@@ -1354,24 +1443,30 @@ html.lbm-light-theme .lbm-footer-accordions a:hover {
     color: #805B00 !important;
 }
 
-html.lbm-light-theme .footer .social-icon-link {
+html.lbm-light-theme .footer .social-icon-link,
+html:not(.lbm-dark-theme) .footer .social-icon-link {
     border-color: rgba(20, 43, 74, 0.28) !important;
 }
 
-html.lbm-light-theme .footer .copyright {
+html.lbm-light-theme .footer .copyright,
+html:not(.lbm-dark-theme) .footer .copyright {
     color: #4a453d !important;
 }
 
-html.lbm-light-theme .footer .developer-credit {
+html.lbm-light-theme .footer .developer-credit,
+html:not(.lbm-dark-theme) .footer .developer-credit {
     color: #555047 !important;
 }
 
-html.lbm-light-theme .footer .developer-credit strong {
+html.lbm-light-theme .footer .developer-credit strong,
+html:not(.lbm-dark-theme) .footer .developer-credit strong {
     color: #805B00 !important;
 }
 
 html.lbm-light-theme .footer .admin-access,
-html.lbm-light-theme .footer .admin-access a {
+html.lbm-light-theme .footer .admin-access a,
+html:not(.lbm-dark-theme) .footer .admin-access,
+html:not(.lbm-dark-theme) .footer .admin-access a {
     color: #142B4A !important;
 }
 
@@ -1446,7 +1541,8 @@ html.lbm-dark-theme .footer .admin-access a {
 
 @media (max-width: 600px) {
     html.lbm-dark-theme main,
-    html.lbm-light-theme main {
+    html.lbm-light-theme main,
+    html:not(.lbm-dark-theme) main {
         padding-bottom: 84px !important;
     }
 
@@ -1475,7 +1571,10 @@ html.lbm-dark-theme .modal-content * {
 
 html.lbm-light-theme dialog,
 html.lbm-light-theme [role="dialog"]:not(.lbm-assistant-panel),
-html.lbm-light-theme .modal-content {
+html.lbm-light-theme .modal-content,
+html:not(.lbm-dark-theme) dialog,
+html:not(.lbm-dark-theme) [role="dialog"]:not(.lbm-assistant-panel),
+html:not(.lbm-dark-theme) .modal-content {
     background: #ffffff !important;
     color: #171717 !important;
     border-color: #d6ccb4 !important;
@@ -1566,27 +1665,21 @@ html.lbm-light-theme .modal-content {
             </div>
             <div class="category-tiles lbm-department-grid">
                 <a class="category-tile lbm-department-card" data-lbm-dept="mens-clothing" href="department.html?category=mens-clothing">
-                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&auto=format&fit=crop" alt="Men's Clothing" loading="eager">
                     <span>01</span><strong>MEN'S CLOTHING</strong><small>Clothing and outfits for men</small>
                 </a>
                 <a class="category-tile lbm-department-card" data-lbm-dept="womens-clothing" href="department.html?category=womens-clothing">
-                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop" alt="Women's Clothing" loading="eager">
                     <span>02</span><strong>WOMEN'S CLOTHING</strong><small>Dresses, suits and women's fashion</small>
                 </a>
                 <a class="category-tile lbm-department-card" data-lbm-dept="kids-clothing" href="department.html?category=kids-clothing">
-                    <img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=800&auto=format&fit=crop" alt="Kids' Clothing" loading="eager">
                     <span>03</span><strong>KIDS' CLOTHING</strong><small>Clothing and outfits for children</small>
                 </a>
                 <a class="category-tile lbm-department-card" data-lbm-dept="mens-shoes" href="department.html?category=mens-shoes">
-                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop" alt="Men's Shoes" loading="eager">
                     <span>04</span><strong>MEN'S SHOES</strong><small>Shoes and footwear for men</small>
                 </a>
                 <a class="category-tile lbm-department-card" data-lbm-dept="safety-boots-steel-toe" href="department.html?category=safety-boots-steel-toe">
-                    <img src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&auto=format&fit=crop" alt="Safety Boots (Steel Toe)" loading="eager">
                     <span>05</span><strong>SAFETY BOOTS (STEEL TOE)</strong><small>Shoes and footwear</small>
                 </a>
                 <a class="category-tile lbm-department-card" data-lbm-dept="accessories" href="department.html?category=accessories">
-                    <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&auto=format&fit=crop" alt="Accessories" loading="eager">
                     <span>06</span><strong>ACCESSORIES</strong><small>Fashion accessories</small>
                 </a>
             </div>
@@ -1725,46 +1818,19 @@ html.lbm-light-theme .modal-content {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="lbm-website-analytics.js?v=20261118-header-refresh" defer></script>
-<script src="category-storefront.js?v=20261209-6depts-safe" defer></script>
+<script src="category-storefront.js?v=20261209-dept-only" defer></script>
 
 <script>
-/* Fast strict per-department image rotation (online & offline safe, auto-adapting). */
+/* Strict per-department image rotation using ONLY department-owned media. */
 (function () {
   "use strict";
 
   const ROTATION_INTERVAL = 2200;
   const FADE_DURATION = 180;
-  const CACHE_NAME = "lbm-online-store-v12-dept-media-isolation-20261209";
+  const CACHE_NAME = "lbm-online-store-v12-dept-only-20261209";
   const DEPT_MEDIA_STORAGE_KEY = "lbm_department_only_media_v1";
   const reducedMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const FALLBACK_DEPT_IMAGES = {
-    "mens-clothing": [
-      "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=800&auto=format&fit=crop"
-    ],
-    "womens-clothing": [
-      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&auto=format&fit=crop"
-    ],
-    "kids-clothing": [
-      "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=800&auto=format&fit=crop"
-    ],
-    "mens-shoes": [
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800&auto=format&fit=crop"
-    ],
-    "safety-boots-steel-toe": [
-      "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=800&auto=format&fit=crop"
-    ],
-    "accessories": [
-      "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&auto=format&fit=crop"
-    ]
-  };
 
   let timerId = null;
 
@@ -1774,6 +1840,10 @@ html.lbm-light-theme .modal-content {
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
+  }
+
+  function isGenericPlaceholderUrl(url) {
+    return /images\.unsplash\.com/i.test(String(url || ""));
   }
 
   function getCardDeptKey(card) {
@@ -1843,8 +1913,8 @@ html.lbm-light-theme .modal-content {
     }
 
     const safetyTimer = window.setTimeout(function () {
-      finish(false);
-    }, 5000);
+      finish(true);
+    }, 1500);
 
     img.style.opacity = "0.25";
 
@@ -1877,7 +1947,7 @@ html.lbm-light-theme .modal-content {
     for (let step = 1; step <= count; step++) {
       const nextIndex = (state.index + step) % count;
       const nextUrl = state.images[nextIndex];
-      if (!nextUrl) continue;
+      if (!nextUrl || nextUrl === state.image.currentSrc) continue;
 
       state.busy = true;
       const preloader = new Image();
@@ -1906,34 +1976,31 @@ html.lbm-light-theme .modal-content {
     const cards = Array.from(document.querySelectorAll(".lbm-department-card"));
     if (!cards.length || reducedMotion) return;
 
-    // Use current department-keyed media only. Do not reuse saved browser lists:
-    // older versions could preserve contaminated cross-department image arrays.
+    const savedMap = readSavedDeptMedia();
     const liveMap = window.__lbmDeptOnlyImages || {};
-    const combinedMap = Object.assign({}, FALLBACK_DEPT_IMAGES, liveMap);
+    const combinedMap = Object.assign({}, savedMap, liveMap);
+    const cleanMap = {};
     const urlsToCache = [];
 
     const states = cards.map(function (card) {
       const key = getCardDeptKey(card);
-      let image = card.querySelector("img");
-      if (!key) return null;
+      const image = card.querySelector("img");
+      if (!key || !image) return null;
 
-      const fallbackList = FALLBACK_DEPT_IMAGES[key] || [];
-      const deptList = Array.isArray(combinedMap[key]) ? combinedMap[key] : [];
-      const initialSrc = (image && image.getAttribute("src") || "").trim();
-      const ownImages = Array.from(new Set([initialSrc, ...deptList, ...fallbackList].filter(Boolean)));
+      const rawInitial = (image.getAttribute("src") || "").trim();
+      const initialSrc = isGenericPlaceholderUrl(rawInitial) ? "" : rawInitial;
+      const deptList = Array.isArray(combinedMap[key])
+        ? combinedMap[key].filter(function (u) { return u && !isGenericPlaceholderUrl(u); })
+        : [];
+      const ownImages = Array.from(new Set([initialSrc, ...deptList].filter(Boolean)));
 
+      cleanMap[key] = ownImages;
       if (!ownImages.length) return null;
 
-      if (!image) {
-        image = document.createElement("img");
-        image.alt = (card.querySelector("strong")?.textContent || key);
-        image.src = ownImages[0];
-        card.insertBefore(image, card.firstChild);
-      } else if (!initialSrc) {
+      if (!image.getAttribute("src") || isGenericPlaceholderUrl(image.getAttribute("src"))) {
         image.src = ownImages[0];
       }
 
-      combinedMap[key] = ownImages;
       urlsToCache.push.apply(urlsToCache, ownImages);
       preloadDeptImages(ownImages);
 
@@ -1947,7 +2014,7 @@ html.lbm-light-theme .modal-content {
       return { image: image, images: ownImages, index: 0, busy: false };
     }).filter(Boolean);
 
-    // Rotation lists are rebuilt from current department data, never persisted.
+    writeSavedDeptMedia(cleanMap);
     warmDeptCache(Array.from(new Set(urlsToCache)));
 
     if (!states.length) return;
@@ -1996,7 +2063,7 @@ html.lbm-light-theme .modal-content {
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("./sw.js?v=20261209-6depts-safe")
+                navigator.serviceWorker.register("./sw.js?v=20261209-dept-only")
                     .then(registration => {
                         console.log(
                             "LBM App Service Worker registered:",
@@ -2079,4 +2146,142 @@ html.lbm-light-theme .modal-content {
                 if (left < window.innerWidth * 0.35) {
                     panelLeft = left;
                 }
-                panelLeft = clamp(panelLeft, 8
+                panelLeft = clamp(panelLeft, 8, Math.max(8, window.innerWidth - panelWidth - 8));
+
+                let panelTop;
+                if (openDownward) {
+                    panelTop = top + launcher.offsetHeight + 10;
+                    panelTop = clamp(panelTop, 8, Math.max(8, window.innerHeight - panelHeight - 8));
+                } else {
+                    panelTop = top - panelHeight - 10;
+                    panelTop = clamp(panelTop, 8, Math.max(8, window.innerHeight - panelHeight - 8));
+                }
+
+                panel.style.left = panelLeft + "px";
+                panel.style.top = panelTop + "px";
+                panel.style.right = "auto";
+                panel.style.bottom = "auto";
+            }
+
+            function applyPosition(left, top) {
+                const maxLeft = Math.max(8, window.innerWidth - launcher.offsetWidth - 8);
+                const maxTop = Math.max(8, window.innerHeight - launcher.offsetHeight - 8);
+                left = clamp(left, 8, maxLeft);
+                top = clamp(top, 8, maxTop);
+                positionPanelRelativeToLauncher(left, top);
+                try { localStorage.setItem(storageKey, JSON.stringify({left, top})); } catch (_) {}
+            }
+
+            function restorePosition() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+                    if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) applyPosition(saved.left, saved.top);
+                } catch (_) {}
+            }
+
+            function hideLauncher() {
+                panel.classList.remove("open");
+                launcher.hidden = true;
+                restoreButton.hidden = false;
+                launcher.setAttribute("aria-expanded", "false");
+                try { localStorage.setItem("lbmAssistantWidgetHidden", "1"); } catch (_) {}
+            }
+
+            function showLauncher() {
+                launcher.hidden = false;
+                restoreButton.hidden = true;
+                try { localStorage.setItem("lbmAssistantWidgetHidden", "0"); } catch (_) {}
+                restorePosition();
+            }
+
+            launcher.addEventListener("click", function () {
+                if (moved) { moved = false; return; }
+                const rect = launcher.getBoundingClientRect();
+                positionPanelRelativeToLauncher(rect.left, rect.top);
+                panel.classList.toggle("open");
+                launcher.setAttribute("aria-expanded", String(panel.classList.contains("open")));
+            });
+            closeButton.addEventListener("click", function () {
+                panel.classList.remove("open");
+                launcher.setAttribute("aria-expanded", "false");
+            });
+            restoreButton.addEventListener("click", showLauncher);
+
+            launcher.addEventListener("pointerdown", function (event) {
+                if (event.button !== 0) return;
+                drag = {x:event.clientX, y:event.clientY, left:launcher.getBoundingClientRect().left, top:launcher.getBoundingClientRect().top, id:event.pointerId};
+                moved = false;
+                launcher.setPointerCapture(event.pointerId);
+            });
+            launcher.addEventListener("pointermove", function (event) {
+                if (!drag || drag.id !== event.pointerId) return;
+                const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+                if (Math.abs(dx) + Math.abs(dy) > 7) moved = true;
+                if (moved) {
+                    applyPosition(drag.left + dx, drag.top + dy);
+                    panel.classList.remove("open");
+                    launcher.setAttribute("aria-expanded", "false");
+                }
+            });
+            function finishDrag(event) {
+                if (!drag || drag.id !== event.pointerId) return;
+                const rect = launcher.getBoundingClientRect();
+                const outside = event.clientX < -18 || event.clientX > window.innerWidth + 18 || event.clientY < -18 || event.clientY > window.innerHeight + 18;
+                if (outside) hideLauncher();
+                else if (moved) applyPosition(rect.left, rect.top);
+                drag = null;
+                if (moved) setTimeout(() => { moved = false; }, 80);
+            }
+            launcher.addEventListener("pointerup", finishDrag);
+            launcher.addEventListener("pointercancel", finishDrag);
+            launcher.addEventListener("dblclick", function (event) { event.preventDefault(); hideLauncher(); });
+            window.addEventListener("resize", function () {
+                if (!launcher.hidden) {
+                    const rect = launcher.getBoundingClientRect();
+                    applyPosition(rect.left, rect.top);
+                }
+            });
+            restorePosition();
+            try { if (localStorage.getItem("lbmAssistantWidgetHidden") === "1") hideLauncher(); } catch (_) {}
+        })();
+    </script>
+
+<script src="lbm-customer-behaviour-analytics.js?v=20261118-header-refresh" defer></script>
+<script src="payment-config.js?v=20261202-admin-controls"></script>
+<script>(function(){const title=document.getElementById("lbm-greeting-title");const message=document.getElementById("lbm-greeting-message");if(!title||!message)return;const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Lusaka",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());const hour=Number(parts.find(p=>p.type==="hour")?.value||0);const greeting=hour<12?"Good Morning":hour<18?"Good Afternoon":"Good Evening";title.textContent=greeting+"! Welcome to LBM Online Store.";message.textContent="We're glad you're here. Explore our collections and find a look that feels like you.";})();</script>
+<script id="lbm-homepage-theme-switch">
+(function(){
+  "use strict";
+  var root=document.documentElement;
+  var body=document.body;
+  var button=document.getElementById("lbm-theme-toggle");
+  var icon=document.getElementById("lbm-theme-icon");
+  if(!button||!icon)return;
+  var saved="light";
+  try{saved=localStorage.getItem("lbm-store-theme")||"light";}catch(e){}
+  function applyTheme(theme){
+    var dark=theme==="dark";
+    root.classList.toggle("lbm-dark-theme",dark);
+    root.classList.toggle("lbm-light-theme",!dark);
+    body.classList.toggle("lbm-dark-theme",dark);
+    body.classList.toggle("lbm-light-theme",!dark);
+    root.style.colorScheme=dark?"dark":"light";
+    body.style.colorScheme=dark?"dark":"light";
+    button.setAttribute("aria-pressed",String(dark));
+    var label=dark?"Switch to light mode":"Switch to dark mode";
+    button.setAttribute("aria-label",label);
+    button.setAttribute("title",label);
+    icon.innerHTML=dark
+      ?'<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>'
+      :'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+  }
+  applyTheme(saved==="dark"?"dark":"light");
+  button.addEventListener("click",function(){
+    var next=body.classList.contains("lbm-dark-theme")?"light":"dark";
+    applyTheme(next);
+    try{localStorage.setItem("lbm-store-theme",next);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
