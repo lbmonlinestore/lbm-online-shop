@@ -900,12 +900,6 @@ html.lbm-dark-theme .home-categories{background:#111!important;color:#f5f0e3!imp
 </style>
 
 <style id="lbm-theme-contrast-complete">
-/* ==========================================================================
-   COMPLETE LIGHT & DARK MODE CONTRAST SYSTEM
-   Ensures full dark/light switching and high text legibility across all sections.
-   ========================================================================== */
-
-/* 1. Base Page & Main Surfaces */
 html.lbm-light-theme,
 body.lbm-light-theme {
     background-color: #ffffff !important;
@@ -924,7 +918,6 @@ body.lbm-dark-theme main {
     color: #f5f0e3 !important;
 }
 
-/* 2. Storefront Header & Toolbar (Light & Dark) */
 html.lbm-light-theme .site-header-stack,
 html.lbm-light-theme .site-header-stack .topbar,
 html.lbm-light-theme .site-header-stack .lbm-header-reordered.topbar {
@@ -1007,7 +1000,6 @@ html.lbm-dark-theme .site-header-stack .lbm-header-brand-row-centered .brand .br
     color: #e8e2d5 !important;
 }
 
-/* 3. Slide-Out Store Menu */
 html.lbm-light-theme .site-header-stack .lbm-menu-panel {
     background: #ffffff !important;
     border-color: #c9a44c !important;
@@ -1047,7 +1039,6 @@ html.lbm-dark-theme .site-header-stack .lbm-menu-panel .lbm-menu-link {
     color: #f5f0e3 !important;
 }
 
-/* 4. Hero & Department Cards */
 html.lbm-dark-theme .hero-image-section {
     background: #080808 !important;
 }
@@ -1124,7 +1115,6 @@ html.lbm-dark-theme .home-categories .home-section-heading > p:last-child {
     color: #f2ece0 !important;
 }
 
-/* 5. Optional Catalogue Preview & Product Cards */
 html.lbm-light-theme .home-catalogue-preview details {
     background: #ffffff !important;
     color: #171717 !important;
@@ -1189,7 +1179,6 @@ html.lbm-dark-theme .product-card .product-price {
     color: #f2d46e !important;
 }
 
-/* 6. Shopping Cart Drawer / Section & Order Cancellation Card */
 html.lbm-light-theme .cart-section {
     background: #ffffff !important;
     color: #171717 !important;
@@ -1275,7 +1264,6 @@ html.lbm-dark-theme [data-order-cancel] p {
     color: #ddd6c7 !important;
 }
 
-/* 7. Customer Guide Strip */
 html.lbm-light-theme .lbm-customer-guide-strip {
     background: #f5f3ed !important;
     border-top-color: #e6dcc0 !important;
@@ -1294,7 +1282,6 @@ html.lbm-dark-theme .lbm-customer-guide-strip a {
     color: #f2d46e !important;
 }
 
-/* 8. Mobile Money Apps Directory */
 html.lbm-light-theme .payment-section.lbm-payment-directory {
     background: #f7f7f7 !important;
     color: #171717 !important;
@@ -1350,7 +1337,6 @@ html.lbm-dark-theme .lbm-payment-directory .lbm-payment-brand small {
     color: #cbc4b6 !important;
 }
 
-/* 9. Footer & Footer Accordions */
 html.lbm-light-theme .footer {
     background: #f4f1ea !important;
     color: #222222 !important;
@@ -1453,7 +1439,6 @@ html.lbm-dark-theme .footer .admin-access a {
     color: #f2d46e !important;
 }
 
-/* Official brand colors on Facebook, Instagram & WhatsApp social buttons */
 .social-icon-link.facebook {
     color: #1877F2 !important;
     background: #ffffff !important;
@@ -1472,7 +1457,6 @@ html.lbm-dark-theme .footer .admin-access a {
     border-color: #25D366 !important;
 }
 
-/* 10. Floating Assistant Clearance on Mobile */
 @media (max-width: 600px) {
     html.lbm-dark-theme main,
     html.lbm-light-theme main {
@@ -1488,7 +1472,6 @@ html.lbm-dark-theme .footer .admin-access a {
     }
 }
 
-/* 11. Dynamic Dialogs / Announcements / Checkout Modals */
 html.lbm-dark-theme dialog,
 html.lbm-dark-theme [role="dialog"]:not(.lbm-assistant-panel),
 html.lbm-dark-theme .modal-content {
@@ -1750,13 +1733,13 @@ html.lbm-light-theme .modal-content {
 <script src="category-storefront.js?v=20261201" defer></script>
 
 <script>
-/* LBM homepage department image rotation.
-   Each card keeps its original destination and text. */
+/* Non-destructive homepage department image rotation (online & offline safe). */
 (function () {
   "use strict";
 
   const ROTATION_INTERVAL = 3000;
   const FADE_DURATION = 250;
+  const CACHE_NAME = "lbm-online-store-v8-dept-rotator-20261209";
   const reducedMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1783,75 +1766,116 @@ html.lbm-light-theme .modal-content {
     ]
   };
 
-  function initialise() {
-    const cards = Array.from(document.querySelectorAll(".lbm-department-card"));
-    if (cards.length < 1 || reducedMotion) return;
+  let timerId = null;
 
-    const states = cards.map(function (card) {
-      const match = (card.getAttribute("href") || "").match(/[?&]department=([^&]+)/i);
-      const key = match ? decodeURIComponent(match[1]).toLowerCase() : "";
-      const images = departmentImages[key];
-      const image = card.querySelector("img");
-      if (!images || !image || images.length < 2) return null;
+  function detectDeptKey(card) {
+    const href = (card.getAttribute("href") || "").toLowerCase();
+    const deptMatch = href.match(/[?&](?:department|category)=([^&]+)/i);
+    const raw = deptMatch ? decodeURIComponent(deptMatch[1]) : href;
+    const title = (card.querySelector("strong")?.textContent || "").toLowerCase();
+    const combined = raw + " " + title;
 
-      image.style.transition = "opacity " + FADE_DURATION + "ms ease";
-      image.decoding = "async";
-      image.dataset.lbmDepartmentImage = key;
-      image.alt = ({
-        men: "Men's fashion collection",
-        women: "Women's fashion collection",
-        kids: "Children's fashion collection",
-        footwear: "Shoes and footwear collection"
-      })[key] || image.alt;
+    if (combined.includes("women") || combined.includes("lady") || combined.includes("ladies")) return "women";
+    if (combined.includes("kid") || combined.includes("child") || combined.includes("boy") || combined.includes("girl")) return "kids";
+    if (combined.includes("shoe") || combined.includes("foot") || combined.includes("slipper") || combined.includes("sneaker")) return "footwear";
+    if (combined.includes("men") || combined.includes("man")) return "men";
+    return "";
+  }
 
-      return { image: image, images: images, index: 0, busy: false };
-    }).filter(Boolean);
+  function warmCache(urls) {
+    if (!navigator.onLine || !("caches" in window)) return;
+    caches.open(CACHE_NAME).then(function (cache) {
+      urls.forEach(function (url) {
+        fetch(url).then(function (res) {
+          if (res && (res.ok || res.type === "opaque")) {
+            cache.put(url, res);
+          }
+        }).catch(function () {});
+      });
+    }).catch(function () {});
+  }
 
-    if (!states.length) return;
+  function swapImage(state, nextIndex, nextUrl) {
+    state.image.style.opacity = "0";
+    window.setTimeout(function () {
+      state.image.onload = function () {
+        state.image.style.opacity = "1";
+        state.index = nextIndex;
+        state.busy = false;
+        state.image.onload = null;
+        state.image.onerror = null;
+      };
+      state.image.onerror = function () {
+        state.image.style.opacity = "1";
+        state.busy = false;
+        state.image.onload = null;
+        state.image.onerror = null;
+      };
+      state.image.src = nextUrl;
+    }, FADE_DURATION);
+  }
 
-    function rotate(state) {
-      if (state.busy || document.hidden) return;
-
-      const nextIndex = (state.index + 1) % state.images.length;
+  function rotateCard(state) {
+    if (state.busy || document.hidden) return;
+    const count = state.images.length;
+    for (let step = 1; step <= count; step++) {
+      const nextIndex = (state.index + step) % count;
       const nextUrl = state.images[nextIndex];
-      const preload = new Image();
-      state.busy = true;
+      if (!nextUrl || nextUrl === state.image.currentSrc) continue;
 
-      preload.onload = function () {
+      state.busy = true;
+      const preloader = new Image();
+      preloader.onload = function () {
         if (document.hidden) {
           state.busy = false;
           return;
         }
-
-        state.image.style.opacity = "0";
-        window.setTimeout(function () {
-          state.image.onload = function () {
-            state.image.style.opacity = "1";
-            state.index = nextIndex;
-            state.busy = false;
-            state.image.onload = null;
-            state.image.onerror = null;
-          };
-          state.image.onerror = function () {
-            state.image.style.opacity = "1";
-            state.busy = false;
-            state.image.onload = null;
-            state.image.onerror = null;
-          };
-          state.image.src = nextUrl;
-        }, FADE_DURATION);
+        swapImage(state, nextIndex, nextUrl);
       };
-
-      preload.onerror = function () {
+      preloader.onerror = function () {
         state.busy = false;
       };
+      preloader.src = nextUrl;
+      return;
+    }
+  }
 
-      preload.src = nextUrl;
+  function initialise() {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
     }
 
-    window.setInterval(function () {
+    const cards = Array.from(document.querySelectorAll(".lbm-department-card"));
+    if (!cards.length || reducedMotion) return;
+
+    const allUrls = [];
+    const states = cards.map(function (card) {
+      const key = detectDeptKey(card);
+      const image = card.querySelector("img");
+      if (!key || !image) return null;
+
+      const list = Array.from(new Set([
+        image.getAttribute("src"),
+        ...(departmentImages[key] || [])
+      ].filter(Boolean)));
+
+      if (list.length < 2) return null;
+      allUrls.push.apply(allUrls, list);
+
+      image.style.transition = "opacity " + FADE_DURATION + "ms ease";
+      image.decoding = "async";
+      image.loading = "eager";
+
+      return { image: image, images: list, index: 0, busy: false };
+    }).filter(Boolean);
+
+    warmCache(Array.from(new Set(allUrls)));
+    if (!states.length) return;
+
+    timerId = window.setInterval(function () {
       if (document.hidden) return;
-      states.forEach(rotate);
+      states.forEach(rotateCard);
     }, ROTATION_INTERVAL);
   }
 
@@ -1859,6 +1883,13 @@ html.lbm-light-theme .modal-content {
     document.addEventListener("DOMContentLoaded", initialise, { once: true });
   } else {
     initialise();
+  }
+
+  const grid = document.querySelector(".category-tiles.lbm-department-grid");
+  if (grid && "MutationObserver" in window) {
+    new MutationObserver(function () {
+      initialise();
+    }).observe(grid, { childList: true });
   }
 })();
 </script>
@@ -1884,7 +1915,7 @@ html.lbm-light-theme .modal-content {
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("./sw.js?v=20261202-theme-payments")
+                navigator.serviceWorker.register("./sw.js?v=20261209-dept-rotator")
                     .then(registration => {
                         console.log(
                             "LBM App Service Worker registered:",
