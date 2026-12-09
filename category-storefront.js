@@ -1,44 +1,205 @@
-(function(){
-"use strict";
-const URL="https://toovotqrcsulhgdrcsmn.supabase.co";
-const KEY="sb_publishable_aNXeSFItUW9hhq2iJ19tug_fvrvoXbg";
-if(!window.supabase)return;
-const db=window.supabase.createClient(URL,KEY);
-function slug(name){return String(name||"").trim().toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
-function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
-async function load(){
- const [{data:setting,error:settingError},{data:products,error:productsError}]=await Promise.all([
-  db.from("site_settings").select("setting_value").eq("setting_key","store_categories").maybeSingle(),
-  db.from("products").select("category")
- ]);
- if(settingError)throw settingError;if(productsError)throw productsError;
- let categories=[];try{categories=JSON.parse(setting?.setting_value||"[]");}catch(_){}
- if(!Array.isArray(categories)||!categories.length)return;
- const params=new URLSearchParams(location.search);
- const requestedSlug=params.get("category");
- if(requestedSlug){
-  const selected=categories.find(item=>String(item.slug||slug(item.name))===requestedSlug);
-  if(selected){
-   const heading=document.getElementById("department-title");
-   const description=document.getElementById("department-description");
-   if(heading)heading.textContent=selected.name;
-   if(description)description.textContent=selected.description||"Explore products in this category.";
-   document.title=selected.name+" | LBM Online Store";
+(function () {
+  "use strict";
+
+  const SUPABASE_URL = "https://toovotqrcsulhgdrcsmn.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_aNXeSFItUW9hhq2iJ19tug_fvrvoXbg";
+  const DEPT_MEDIA_STORAGE_KEY = "lbm_department_only_media_v1";
+
+  if (!window.supabase) return;
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  function slug(name) {
+    return String(name || "")
+      .trim()
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
   }
- }
- const counts={};(products||[]).forEach(p=>{const key=String(p.category||"").toLowerCase();counts[key]=(counts[key]||0)+1;});
- const cards=document.querySelector(".category-tiles.lbm-department-grid");
- if(cards)cards.innerHTML=categories.map((c,index)=>{
-  const image=c.image_url?'<img src="'+safe(c.image_url)+'" alt="'+safe(c.name)+'" loading="'+(index<2?"eager":"lazy")+'" decoding="async" fetchpriority="'+(index===0?"high":"auto")+'">':"";
-  const count=counts[String(c.name).toLowerCase()]||0;
-  return '<a class="category-tile lbm-department-card" href="department.html?category='+encodeURIComponent(c.slug||slug(c.name))+'">'+image+'<span>'+String(index+1).padStart(2,"0")+'</span><strong>'+safe(c.name.toUpperCase())+'</strong><small>'+safe(c.description||count+" product(s)")+'</small></a>';
- }).join("");
- const departmentMenu=document.querySelector(".department-menu");
- if(departmentMenu){
-  departmentMenu.innerHTML=categories.map(c=>'<a href="department.html?category='+encodeURIComponent(c.slug||slug(c.name))+'">'+safe(c.name)+'</a>').join("")+'<a href="lay-bay/index.html">LBM Lay-Bay</a>';
- }
- const footer=document.querySelector(".lbm-footer-accordions details");
- if(footer){const container=footer.querySelector("div");if(container)container.innerHTML=categories.map(c=>'<a href="department.html?category='+encodeURIComponent(c.slug||slug(c.name))+'">'+safe(c.name)+'</a>').join("");}
-}
-load().catch(error=>console.warn("Managed store categories could not be displayed:",error));
+
+  function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char]));
+  }
+
+  function normalizeDeptKey(input) {
+    return String(input || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function extractImagesFromProduct(product) {
+    if (!product || typeof product !== "object") return [];
+    const candidates = [
+      product.image_url,
+      product.image,
+      product.thumbnail_url,
+      product.photo_url,
+      product.images
+    ];
+    const urls = [];
+
+    candidates.forEach(entry => {
+      if (!entry) return;
+      if (Array.isArray(entry)) {
+        entry.forEach(item => {
+          if (typeof item === "string" && item.trim()) urls.push(item.trim());
+          else if (item && typeof item.url === "string" && item.url.trim()) urls.push(item.url.trim());
+        });
+      } else if (typeof entry === "string") {
+        const trimmed = entry.trim();
+        if (trimmed.startsWith("[")) {
+          try {
+            const parsed = JSON.parse(trimmed);
+            if (Array.isArray(parsed)) {
+              parsed.forEach(u => {
+                if (typeof u === "string" && u.trim()) urls.push(u.trim());
+              });
+              return;
+            }
+          } catch (_) {}
+        }
+        if (trimmed) urls.push(trimmed);
+      }
+    });
+
+    return Array.from(new Set(urls));
+  }
+
+  function readSavedDeptMedia() {
+    try {
+      const raw = localStorage.getItem(DEPT_MEDIA_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveDeptMedia(map) {
+    try {
+      localStorage.setItem(DEPT_MEDIA_STORAGE_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+
+  async function load() {
+    const [{ data: setting, error: settingError }, { data: products, error: productsError }] =
+      await Promise.all([
+        db.from("site_settings").select("setting_value").eq("setting_key", "store_categories").maybeSingle(),
+        db.from("products").select("*")
+      ]);
+
+    if (settingError) throw settingError;
+    if (productsError) throw productsError;
+
+    let categories = [];
+    try {
+      categories = JSON.parse(setting?.setting_value || "[]");
+    } catch (_) {}
+    if (!Array.isArray(categories) || !categories.length) return;
+
+    const params = new URLSearchParams(location.search);
+    const requestedSlug = params.get("category");
+    if (requestedSlug) {
+      const selected = categories.find(item => String(item.slug || slug(item.name)) === requestedSlug);
+      if (selected) {
+        const heading = document.getElementById("department-title");
+        const description = document.getElementById("department-description");
+        if (heading) heading.textContent = selected.name;
+        if (description) description.textContent = selected.description || "Explore products in this category.";
+        document.title = selected.name + " | LBM Online Store";
+      }
+    }
+
+    const counts = {};
+    const liveDeptImages = {};
+    const aliasToCanonical = {};
+
+    categories.forEach(c => {
+      const canonical = normalizeDeptKey(c.slug || slug(c.name) || c.name);
+      if (!canonical) return;
+      liveDeptImages[canonical] = liveDeptImages[canonical] || [];
+      aliasToCanonical[canonical] = canonical;
+      aliasToCanonical[normalizeDeptKey(c.name)] = canonical;
+      aliasToCanonical[normalizeDeptKey(slug(c.name))] = canonical;
+      if (c.image_url && String(c.image_url).trim()) {
+        liveDeptImages[canonical].push(String(c.image_url).trim());
+      }
+    });
+
+    (products || []).forEach(p => {
+      const rawCat = String(p.category || "").trim();
+      const lowerCat = rawCat.toLowerCase();
+      if (lowerCat) counts[lowerCat] = (counts[lowerCat] || 0) + 1;
+
+      const normCat = normalizeDeptKey(rawCat);
+      const targetKey = aliasToCanonical[normCat] || normCat;
+      if (!targetKey) return;
+
+      const prodImgs = extractImagesFromProduct(p);
+      if (prodImgs.length) {
+        liveDeptImages[targetKey] = liveDeptImages[targetKey] || [];
+        prodImgs.forEach(url => {
+          if (!liveDeptImages[targetKey].includes(url)) {
+            liveDeptImages[targetKey].push(url);
+          }
+        });
+      }
+    });
+
+    const mergedMap = readSavedDeptMedia();
+    Object.keys(liveDeptImages).forEach(key => {
+      mergedMap[key] = Array.from(new Set(liveDeptImages[key]));
+    });
+    saveDeptMedia(mergedMap);
+    window.__lbmDeptOnlyImages = mergedMap;
+
+    const cards = document.querySelector(".category-tiles.lbm-department-grid");
+    if (cards) {
+      cards.innerHTML = categories.map((c, index) => {
+        const canonical = normalizeDeptKey(c.slug || slug(c.name) || c.name);
+        const deptPhotos = mergedMap[canonical] || [];
+        const primaryImage = (c.image_url && String(c.image_url).trim()) || deptPhotos[0] || "";
+        const imageTag = primaryImage
+          ? '<img src="' + safe(primaryImage) + '" alt="' + safe(c.name) + '" loading="' + (index < 2 ? "eager" : "lazy") + '" decoding="async" fetchpriority="' + (index === 0 ? "high" : "auto") + '">'
+          : "";
+        const count = counts[String(c.name).toLowerCase()] || 0;
+        const paramValue = c.slug || slug(c.name);
+        return '<a class="category-tile lbm-department-card" data-lbm-dept="' + safe(canonical) + '" href="department.html?category=' + encodeURIComponent(paramValue) + '">' +
+          imageTag +
+          '<span>' + String(index + 1).padStart(2, "0") + '</span>' +
+          '<strong>' + safe(c.name.toUpperCase()) + '</strong>' +
+          '<small>' + safe(c.description || count + " product(s)") + '</small>' +
+          '</a>';
+      }).join("");
+    }
+
+    const departmentMenu = document.querySelector(".department-menu");
+    if (departmentMenu) {
+      departmentMenu.innerHTML = categories.map(c =>
+        '<a href="department.html?category=' + encodeURIComponent(c.slug || slug(c.name)) + '">' + safe(c.name) + '</a>'
+      ).join("") + '<a href="lay-bay/index.html">LBM Lay-Bay</a>';
+    }
+
+    const footer = document.querySelector(".lbm-footer-accordions details");
+    if (footer) {
+      const container = footer.querySelector("div");
+      if (container) {
+        container.innerHTML = categories.map(c =>
+          '<a href="department.html?category=' + encodeURIComponent(c.slug || slug(c.name)) + '">' + safe(c.name) + '</a>'
+        ).join("");
+      }
+    }
+
+    window.dispatchEvent(new Event("lbm:departments-ready"));
+  }
+
+  load().catch(error => console.warn("Managed store categories could not be displayed:", error));
 })();
