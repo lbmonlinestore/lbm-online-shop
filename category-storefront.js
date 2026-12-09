@@ -10,34 +10,67 @@
     {
       name: "Men's Clothing",
       slug: "mens-clothing",
-      description: "Clothing and outfits for men"
+      description: "Clothing and outfits for men",
+      image_url: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&auto=format&fit=crop"
     },
     {
       name: "Women's Clothing",
       slug: "womens-clothing",
-      description: "Dresses, suits and women's fashion"
+      description: "Dresses, suits and women's fashion",
+      image_url: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop"
     },
     {
       name: "Kids' Clothing",
       slug: "kids-clothing",
-      description: "Clothing and outfits for children"
+      description: "Clothing and outfits for children",
+      image_url: "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=800&auto=format&fit=crop"
     },
     {
       name: "Men's Shoes",
       slug: "mens-shoes",
-      description: "Shoes and footwear for men"
+      description: "Shoes and footwear for men",
+      image_url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop"
     },
     {
       name: "Safety Boots (Steel Toe)",
       slug: "safety-boots-steel-toe",
-      description: "Shoes and footwear"
+      description: "Shoes and footwear",
+      image_url: "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&auto=format&fit=crop"
     },
     {
       name: "Accessories",
       slug: "accessories",
-      description: "Fashion accessories"
+      description: "Fashion accessories",
+      image_url: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&auto=format&fit=crop"
     }
   ];
+
+  const DEFAULT_DEPT_IMAGES = {
+    "mens-clothing": [
+      "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=800&auto=format&fit=crop"
+    ],
+    "womens-clothing": [
+      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&auto=format&fit=crop"
+    ],
+    "kids-clothing": [
+      "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=800&auto=format&fit=crop"
+    ],
+    "mens-shoes": [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800&auto=format&fit=crop"
+    ],
+    "safety-boots-steel-toe": [
+      "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=800&auto=format&fit=crop"
+    ],
+    "accessories": [
+      "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&auto=format&fit=crop"
+    ]
+  };
 
   if (!window.supabase) return;
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -123,6 +156,35 @@
     } catch (_) {}
   }
 
+  function buildMediaMapWithFallbacks(categories, sourceMap) {
+    const result = {};
+    Object.keys(DEFAULT_DEPT_IMAGES).forEach(key => {
+      result[key] = DEFAULT_DEPT_IMAGES[key].slice();
+    });
+
+    (categories || []).forEach(c => {
+      const canonical = normalizeDeptKey(c.slug || slug(c.name) || c.name);
+      if (!canonical) return;
+      const list = Array.isArray(result[canonical]) ? result[canonical].slice() : [];
+      if (c.image_url && String(c.image_url).trim()) {
+        list.unshift(String(c.image_url).trim());
+      }
+      result[canonical] = Array.from(new Set(list));
+    });
+
+    Object.keys(sourceMap || {}).forEach(key => {
+      const normKey = normalizeDeptKey(key);
+      if (!normKey) return;
+      const incoming = Array.isArray(sourceMap[key]) ? sourceMap[key].filter(Boolean) : [];
+      if (incoming.length) {
+        const existing = Array.isArray(result[normKey]) ? result[normKey] : [];
+        result[normKey] = Array.from(new Set([...incoming, ...existing]));
+      }
+    });
+
+    return result;
+  }
+
   function renderUI(categories, mediaMap, counts) {
     const list = Array.isArray(categories) && categories.length ? categories : DEFAULT_DEPARTMENTS;
 
@@ -143,7 +205,7 @@
     if (cards) {
       cards.innerHTML = list.map((c, index) => {
         const canonical = normalizeDeptKey(c.slug || slug(c.name) || c.name);
-        const deptPhotos = (mediaMap && mediaMap[canonical]) || [];
+        const deptPhotos = (mediaMap && mediaMap[canonical]) || DEFAULT_DEPT_IMAGES[canonical] || [];
         const primaryImage = (c.image_url && String(c.image_url).trim()) || deptPhotos[0] || "";
         const imageTag = primaryImage
           ? '<img src="' + safe(primaryImage) + '" alt="' + safe(c.name) + '" loading="eager" decoding="async" fetchpriority="' + (index < 2 ? "high" : "auto") + '">'
@@ -182,15 +244,14 @@
   async function load() {
     const cachedCategories = readJson(CATEGORIES_CACHE_KEY, []);
     const cachedMedia = readJson(DEPT_MEDIA_STORAGE_KEY, {});
-    window.__lbmDeptOnlyImages = cachedMedia;
-
-    // 1. Instant first paint from cache or default 6 departments
     const initialCategories = Array.isArray(cachedCategories) && cachedCategories.length
       ? cachedCategories
       : DEFAULT_DEPARTMENTS;
-    renderUI(initialCategories, cachedMedia, {});
+    const initialMedia = buildMediaMapWithFallbacks(initialCategories, cachedMedia);
 
-    // 2. Fetch fresh data from Supabase
+    window.__lbmDeptOnlyImages = initialMedia;
+    renderUI(initialCategories, initialMedia, {});
+
     const [{ data: setting, error: settingError }, { data: products, error: productsError }] =
       await Promise.all([
         db.from("site_settings").select("setting_value").eq("setting_key", "store_categories").maybeSingle(),
@@ -246,15 +307,12 @@
       }
     });
 
-    const mergedMap = Object.assign({}, cachedMedia);
-    Object.keys(liveDeptImages).forEach(key => {
-      mergedMap[key] = Array.from(new Set(liveDeptImages[key]));
-    });
+    const finalMediaMap = buildMediaMapWithFallbacks(categories, liveDeptImages);
 
-    writeJson(DEPT_MEDIA_STORAGE_KEY, mergedMap);
-    window.__lbmDeptOnlyImages = mergedMap;
+    writeJson(DEPT_MEDIA_STORAGE_KEY, finalMediaMap);
+    window.__lbmDeptOnlyImages = finalMediaMap;
 
-    renderUI(categories, mergedMap, counts);
+    renderUI(categories, finalMediaMap, counts);
   }
 
   load().catch(error => console.warn("Managed store categories could not be displayed:", error));
