@@ -761,6 +761,10 @@ function searchProducts(searchTerm) {
         const selectedNames = selectedCategory
             ? new Set([slugify(selectedCategory.name), slugify(selectedCategory.slug)].filter(Boolean))
             : new Set();
+        if (selectedCategory && slugify(selectedCategory.slug || selectedCategory.name) === "safety-boots-steel-toe") {
+            ["safety-boots", "safety-boot", "steel-toe-boots", "safety-boots-steeltoe"]
+                .forEach(alias => selectedNames.add(slugify(alias)));
+        }
         baseProducts = selectedCategory
             ? products.filter(product => selectedNames.has(slugify(product.category)))
             : [];
