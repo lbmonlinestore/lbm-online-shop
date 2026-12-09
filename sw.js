@@ -17,6 +17,7 @@ self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES))
   );
+
   self.skipWaiting();
 });
 
@@ -30,11 +31,13 @@ self.addEventListener("activate", event => {
       )
     )
   );
+
   self.clients.claim();
 });
 
 self.addEventListener("fetch", event => {
   const request = event.request;
+
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
@@ -59,8 +62,12 @@ self.addEventListener("fetch", event => {
       .then(response => {
         if (response && (response.status === 200 || response.type === "opaque")) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put(request, copy);
+          });
         }
+
         return response;
       })
       .catch(() => caches.match(request))
