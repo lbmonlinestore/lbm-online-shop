@@ -68,12 +68,12 @@ body.lbm-light-theme .department-account button {color:#755817!important;backgro
  function apply(title,description){document.title=title+" | LBM Online Store";document.getElementById("department-title").textContent=title;document.getElementById("department-description").textContent=description||"Explore products in this category.";}
  apply(fallback[0],fallback[1]);
 
- if(categorySlug&&window.supabase){const client=window.supabase.createClient("https://toovotqrcsulhgdrcsmn.supabase.co","sb_publishable_aNXeSFItUW9hhq2iJ19tug_fvrvoXbg");client.from("site_settings").select("setting_value").eq("setting_key","store_categories").maybeSingle().then(({data,error})=>{if(error)throw error;const list=JSON.parse(data?.setting_value||"[]");const item=(Array.isArray(list)?list:[]).find(c=>c.slug===categorySlug);if(item)apply(item.name,item.description);}).catch(e=>console.warn("Category details unavailable:",e));}
+ if(categorySlug&&window.supabase){const client=window.supabase.createClient("https://toovotqrcsulhgdrcsmn.supabase.co","sb_publishable_aNXeSFItUW9hhq2iJ19tug_fvrvoXbg");client.from("site_settings").select("setting_value").eq("setting_key","store_categories").maybeSingle().then(({data,error})=>{if(error)throw error;const list=JSON.parse(data?.setting_value||"[]");const normalise=value=>String(value||"").trim().toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");const item=(Array.isArray(list)?list:[]).find(c=>normalise(c.slug||c.name)===normalise(categorySlug)||normalise(c.name)===normalise(categorySlug));if(item)apply(item.name,item.description);}).catch(e=>console.warn("Category details unavailable:",e));}
 })();
 </script>
-<script src="category-storefront.js?v=20261202" defer></script>
+<script src="category-storefront.js?v=20261209-dept-images" defer></script>
 <script src="payment-config.js?v=20261202-admin-controls"></script>
 <script src="theme.js?v=20261202-admin-payment-controls"></script>
-<script src="script.js?v=20261118-2"></script>
+<script src="script.js?v=20261209-safety-boots"></script>
 <script src="bank-transfer.js?v=20261202-checkout-delegated-1"></script>
 </body></html>
