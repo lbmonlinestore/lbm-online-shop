@@ -3,73 +3,41 @@
 
   const SUPABASE_URL = "https://toovotqrcsulhgdrcsmn.supabase.co";
   const SUPABASE_KEY = "sb_publishable_aNXeSFItUW9hhq2iJ19tug_fvrvoXbg";
+  const DEPT_MEDIA_STORAGE_KEY = "lbm_department_only_media_v1";
   const CATEGORIES_CACHE_KEY = "lbm_cached_store_categories_v1";
 
   const DEFAULT_DEPARTMENTS = [
     {
       name: "Men's Clothing",
       slug: "mens-clothing",
-      description: "Clothing and outfits for men",
-      image_url: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&auto=format&fit=crop"
+      description: "Clothing and outfits for men"
     },
     {
       name: "Women's Clothing",
       slug: "womens-clothing",
-      description: "Dresses, suits and women's fashion",
-      image_url: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop"
+      description: "Dresses, suits and women's fashion"
     },
     {
       name: "Kids' Clothing",
       slug: "kids-clothing",
-      description: "Clothing and outfits for children",
-      image_url: "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=800&auto=format&fit=crop"
+      description: "Clothing and outfits for children"
     },
     {
       name: "Men's Shoes",
       slug: "mens-shoes",
-      description: "Shoes and footwear for men",
-      image_url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop"
+      description: "Shoes and footwear for men"
     },
     {
       name: "Safety Boots (Steel Toe)",
       slug: "safety-boots-steel-toe",
-      description: "Shoes and footwear",
-      image_url: "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&auto=format&fit=crop"
+      description: "Shoes and footwear"
     },
     {
       name: "Accessories",
       slug: "accessories",
-      description: "Fashion accessories",
-      image_url: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&auto=format&fit=crop"
+      description: "Fashion accessories"
     }
   ];
-
-  const DEFAULT_DEPT_IMAGES = {
-    "mens-clothing": [
-      "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=800&auto=format&fit=crop"
-    ],
-    "womens-clothing": [
-      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&auto=format&fit=crop"
-    ],
-    "kids-clothing": [
-      "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=800&auto=format&fit=crop"
-    ],
-    "mens-shoes": [
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800&auto=format&fit=crop"
-    ],
-    "safety-boots-steel-toe": [
-      "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=800&auto=format&fit=crop"
-    ],
-    "accessories": [
-      "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&auto=format&fit=crop"
-    ]
-  };
 
   if (!window.supabase) return;
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -100,6 +68,10 @@
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
+  }
+
+  function isGenericPlaceholderUrl(url) {
+    return /images\.unsplash\.com/i.test(String(url || ""));
   }
 
   function extractImagesFromProduct(product) {
@@ -137,7 +109,7 @@
       }
     });
 
-    return Array.from(new Set(urls));
+    return Array.from(new Set(urls.filter(u => !isGenericPlaceholderUrl(u))));
   }
 
   function readJson(key, fallback) {
@@ -155,33 +127,15 @@
     } catch (_) {}
   }
 
-  function buildMediaMapWithFallbacks(categories, sourceMap) {
-    const result = {};
-    Object.keys(DEFAULT_DEPT_IMAGES).forEach(key => {
-      result[key] = DEFAULT_DEPT_IMAGES[key].slice();
-    });
-
-    (categories || []).forEach(c => {
-      const canonical = normalizeDeptKey(c.slug || slug(c.name) || c.name);
-      if (!canonical) return;
-      const list = Array.isArray(result[canonical]) ? result[canonical].slice() : [];
-      if (c.image_url && String(c.image_url).trim()) {
-        list.unshift(String(c.image_url).trim());
-      }
-      result[canonical] = Array.from(new Set(list));
-    });
-
-    Object.keys(sourceMap || {}).forEach(key => {
+  function sanitizeMediaMap(rawMap) {
+    const clean = {};
+    Object.keys(rawMap || {}).forEach(key => {
       const normKey = normalizeDeptKey(key);
       if (!normKey) return;
-      const incoming = Array.isArray(sourceMap[key]) ? sourceMap[key].filter(Boolean) : [];
-      if (incoming.length) {
-        const existing = Array.isArray(result[normKey]) ? result[normKey] : [];
-        result[normKey] = Array.from(new Set([...incoming, ...existing]));
-      }
+      const list = Array.isArray(rawMap[key]) ? rawMap[key] : [];
+      clean[normKey] = Array.from(new Set(list.filter(u => u && !isGenericPlaceholderUrl(u))));
     });
-
-    return result;
+    return clean;
   }
 
   function renderUI(categories, mediaMap, counts) {
@@ -190,9 +144,7 @@
     const params = new URLSearchParams(location.search);
     const requestedSlug = params.get("category");
     if (requestedSlug) {
-      const selected = list.find(item =>
-        normalizeDeptKey(item.slug || slug(item.name)) === normalizeDeptKey(requestedSlug)
-      );
+      const selected = list.find(item => String(item.slug || slug(item.name)) === requestedSlug);
       if (selected) {
         const heading = document.getElementById("department-title");
         const description = document.getElementById("department-description");
@@ -206,8 +158,9 @@
     if (cards) {
       cards.innerHTML = list.map((c, index) => {
         const canonical = normalizeDeptKey(c.slug || slug(c.name) || c.name);
-        const deptPhotos = (mediaMap && mediaMap[canonical]) || DEFAULT_DEPT_IMAGES[canonical] || [];
-        const primaryImage = (c.image_url && String(c.image_url).trim()) || deptPhotos[0] || "";
+        const deptPhotos = (mediaMap && mediaMap[canonical]) || [];
+        const catImg = c.image_url && !isGenericPlaceholderUrl(c.image_url) ? String(c.image_url).trim() : "";
+        const primaryImage = catImg || deptPhotos[0] || "";
         const imageTag = primaryImage
           ? '<img src="' + safe(primaryImage) + '" alt="' + safe(c.name) + '" loading="eager" decoding="async" fetchpriority="' + (index < 2 ? "high" : "auto") + '">'
           : "";
@@ -244,14 +197,13 @@
 
   async function load() {
     const cachedCategories = readJson(CATEGORIES_CACHE_KEY, []);
+    const cachedMedia = sanitizeMediaMap(readJson(DEPT_MEDIA_STORAGE_KEY, {}));
     const initialCategories = Array.isArray(cachedCategories) && cachedCategories.length
       ? cachedCategories
       : DEFAULT_DEPARTMENTS;
-    // Ignore legacy browser media caches; they may contain cross-department images.
-    const initialMedia = buildMediaMapWithFallbacks(initialCategories, {});
 
-    window.__lbmDeptOnlyImages = initialMedia;
-    renderUI(initialCategories, initialMedia, {});
+    window.__lbmDeptOnlyImages = cachedMedia;
+    renderUI(initialCategories, cachedMedia, {});
 
     const [{ data: setting, error: settingError }, { data: products, error: productsError }] =
       await Promise.all([
@@ -283,12 +235,7 @@
       aliasToCanonical[canonical] = canonical;
       aliasToCanonical[normalizeDeptKey(c.name)] = canonical;
       aliasToCanonical[normalizeDeptKey(slug(c.name))] = canonical;
-      // Product records may use the shorter legacy label "Safety Boots".
-      if (canonical === "safety-boots-steel-toe") {
-        ["safety-boots", "safety-boot", "steel-toe-boots", "safety-boots-steeltoe"]
-          .forEach(alias => { aliasToCanonical[normalizeDeptKey(alias)] = canonical; });
-      }
-      if (c.image_url && String(c.image_url).trim()) {
+      if (c.image_url && !isGenericPlaceholderUrl(c.image_url)) {
         liveDeptImages[canonical].push(String(c.image_url).trim());
       }
     });
@@ -313,13 +260,12 @@
       }
     });
 
-    const finalMediaMap = buildMediaMapWithFallbacks(categories, liveDeptImages);
+    const cleanLiveMap = sanitizeMediaMap(liveDeptImages);
 
-    // Rebuilt from the current category image and products assigned to that category.
-    // Intentionally not persisted, so stale associations cannot return.
-    window.__lbmDeptOnlyImages = finalMediaMap;
+    writeJson(DEPT_MEDIA_STORAGE_KEY, cleanLiveMap);
+    window.__lbmDeptOnlyImages = cleanLiveMap;
 
-    renderUI(categories, finalMediaMap, counts);
+    renderUI(categories, cleanLiveMap, counts);
   }
 
   load().catch(error => console.warn("Managed store categories could not be displayed:", error));
